@@ -1,0 +1,189 @@
+/* Open World sound effects: real recordings from the sounds folder, plus beeps made live
+ * with the Web Audio API. Also phone vibration.
+ * Copyright (C) 2026 carol. GNU AGPL v3 or later.
+ */
+"use strict";
+window.Sfx = (() => {
+  let ctx = null, master = null, noiseBuf = null;
+  let eng = null; // {osc, osc2, filter, gain}
+  let enabled = true, vibrate = true;
+
+  function ac() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      loadAll();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+
+  function out(pan) {
+    if (ctx.createStereoPanner) {
+      const p = ctx.createStereoPanner();
+      p.pan.value = Math.max(-1, Math.min(1, pan || 0));
+      p.connect(master);
+      return p;
+    }
+    return master;
+  }
+
+  function tone(freq, ms = 70, pan = 0, vol = 0.3, wave = "sine", delay = 0) {
+    if (!enabled || !ac()) return;
+    const t = ctx.currentTime + delay / 1000;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = wave;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    g.gain.setValueAtTime(vol, t + ms / 1000 - 0.015);
+    g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+    o.connect(g).connect(out(pan));
+    o.start(t);
+    o.stop(t + ms / 1000 + 0.02);
+  }
+
+  function noise(ms, vol = 0.4, pan = 0, cutoff = 4000, delay = 0, type = "lowpass") {
+    if (!enabled || !ac()) return;
+    const t = ctx.currentTime + delay / 1000;
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf;
+    s.loop = true;
+    f.type = type;
+    f.frequency.value = cutoff;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + ms / 1000);
+    s.connect(f).connect(g).connect(out(pan));
+    s.start(t);
+    s.stop(t + ms / 1000 + 0.05);
+  }
+
+  function seq(notes, gap = 110, ms = 90, vol = 0.3, wave = "sine") {
+    notes.forEach((f, i) => { if (f) tone(f, ms, 0, vol, wave, i * gap); });
+  }
+
+  function buzz(pattern) {
+    if (vibrate && navigator.vibrate) {
+      try { navigator.vibrate(pattern); } catch (e) { /* not supported */ }
+    }
+  }
+
+  // ---- recordings -----------------------------------------------------
+  const NAMES = ["air_brake", "bank_atm", "bank_denied", "bank_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "cash", "chime", "computer_on", "couch_sit", "crash", "ding", "door_close", "door_lock", "door_open", "door_unlock", "drink", "drink_open", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "flash", "footstep", "gavel", "gear", "glug", "handcuff_unlock", "handcuffs", "horn", "hotwire", "indicator_off", "indicator_on", "indoor_step", "jail_door", "job_hired", "lease_sign", "lorry_beside", "menu_click", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "rumble", "siren", "smoke", "tv_on", "warning", "wedding_bells"];
+  const bufs = {};
+  let loading = false;
+  function loadAll() {
+    if (loading || !ctx) return;
+    loading = true;
+    for (const n of NAMES) {
+      fetch(`sounds/${n}.wav`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
+        .then(a => ctx.decodeAudioData(a)).then(b => { bufs[n] = b; })
+        .catch(() => console.error("sound missing: " + n));
+    }
+  }
+
+  function play(name, pan = 0, vol = 0.75) {
+    if (!enabled || !ac()) return false;
+    if (!bufs[name]) return false;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = bufs[name];
+    g.gain.value = vol;
+    s.connect(g).connect(out(pan));
+    s.start();
+    return true;
+  }
+
+  // ---- engine ---------------------------------------------------------
+  // Two looping recordings, idle and revving, mixed and sped up with the road speed.
+  const ENGINES = { truck: ["engine_idle", "engine_rev"], car: ["engine_car", "engine_car"], chevy: ["engine_chevy", "engine_chevy"],
+                    ford: ["engine_ford", "engine_ford"], corvette: ["engine_corvette", "engine_corvette"] };
+
+  function engineStart(kind) {
+    const [a, b] = ENGINES[kind];
+    if (!bufs[a] || !bufs[b]) return;
+    const filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+    filter.type = "lowpass"; filter.frequency.value = 900;
+    gain.gain.value = 0;
+    filter.connect(gain).connect(master);
+    const loop = n => {
+      const s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = bufs[n]; s.loop = true;
+      s.connect(g).connect(filter);
+      s.start();
+      return [s, g];
+    };
+    const [idle, idleG] = loop(a), [rev, revG] = loop(b);
+    eng = { kind, idle, idleG, rev, revG, filter, gain };
+  }
+
+  function engineKill() {
+    if (!eng) return;
+    const e = eng;
+    eng = null;
+    e.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+    e.idle.stop(ctx.currentTime + 0.4); e.rev.stop(ctx.currentTime + 0.4);
+  }
+
+  function engine(speed, throttle, on, kind = "truck") {
+    if (!ctx) return;
+    if (!on || !enabled) return engineKill();
+    if (!ENGINES[kind]) kind = "truck";
+    if (eng && eng.kind !== kind) engineKill();
+    if (!eng) engineStart(kind);
+    if (!eng) return;
+    const within = (speed % 22) / 22, t = ctx.currentTime;
+    const rate = 0.78 + Math.min(speed, 130) * 0.0028 + within * 0.30 + throttle * 0.08;
+    const mix = Math.min(1, 0.15 + 0.55 * throttle + 0.25 * within);
+    eng.idle.playbackRate.setTargetAtTime(rate, t, 0.05);
+    eng.rev.playbackRate.setTargetAtTime(rate * 0.92, t, 0.05);
+    eng.idleG.gain.setTargetAtTime(1 - mix, t, 0.08);
+    eng.revG.gain.setTargetAtTime(mix, t, 0.08);
+    // A little brighter than on the desktop, because phone speakers have no bass.
+    eng.filter.frequency.setTargetAtTime(Math.min(3500, 900 + throttle * 1000 + speed * 8), t, 0.1);
+    eng.gain.gain.setTargetAtTime(0.34 + 0.16 * throttle, t, 0.08);
+  }
+
+  function engineOff() {
+    engineKill();
+  }
+
+  return {
+    unlock() { ac(); },
+    setEnabled(v) { enabled = v; if (!v) engineOff(); },
+    setVibrate(v) { vibrate = v; },
+    tone, engine, engineOff, buzz, play,
+    loaded() { return NAMES.filter(n => bufs[n]).length + " of " + NAMES.length; },
+    startEngine(kind = "truck") { play(kind === "truck" ? "engine_start" : "engine_start_car"); buzz([60, 80, 60]); },
+    beep(gap) { tone(500 + (90 - gap) * 9, 55, 0, 0.32); if (gap < 30) buzz(30); },
+    sideKnock(dir, kind) { play(kind === "lorry" ? "lorry_beside" : "car_beside", 0.9 * dir, 0.52); },
+    indicator(dir) {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => play("indicator_on", 0.8 * dir, 0.65), i * 260);
+        setTimeout(() => play("indicator_off", 0.8 * dir, 0.55), i * 260 + 130);
+      }
+      buzz(25);
+    },
+    rumble(dir) { play("rumble", 0.8 * dir); buzz([40, 30, 40, 30, 40]); },
+    speedClick(v) { tone(500 + v * 4, 40, 0, 0.18); },
+    airBrake() { play("air_brake"); },
+    horn(kind = "truck") { play(kind === "truck" ? "horn" : "car_horn"); buzz(200); },
+    crash() { play("crash", 0, 0.85); buzz([300, 100, 200]); },
+    flash() { play("flash"); buzz([50, 50, 50]); },
+    gear() { play("gear", 0, 0.62); },
+    ding() { play("ding", 0, 0.55); },
+    warning() { play("warning"); buzz([150, 100, 150, 100, 150]); },
+    chime() { play("chime", 0, 0.65); },
+    glug() { setTimeout(() => play("glug", 0.6), 700); },
+    cash() { play("cash"); },
+    pause() { seq([660, 440], 120); },
+    click() { play("menu_click", 0, 0.45); },
+    error() { tone(160, 160, 0, 0.35, "triangle"); },
+  };
+})();
