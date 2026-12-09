@@ -1,6 +1,7 @@
+/* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World sound effects: real recordings from the sounds folder, plus beeps made live
  * with the Web Audio API. Also phone vibration.
- * Copyright (C) 2026 carol. GNU AGPL v3 or later.
+ * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
 window.Sfx = (() => {
@@ -76,7 +77,7 @@ window.Sfx = (() => {
   }
 
   // ---- recordings -----------------------------------------------------
-  const NAMES = ["air_brake", "bank_atm", "bank_denied", "bank_open", "cab_close", "cab_close_2", "cab_close_3", "cab_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "carpet_step", "carpet_step_2", "carpet_step_3", "cash", "chime", "computer_on", "couch_sit", "crash", "crash_2", "crash_3", "ding", "door_close", "door_close_2", "door_close_3", "door_close_4", "door_lock", "door_open", "door_open_2", "door_unlock", "drink", "drink_open", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "flash", "footstep", "footstep_2", "footstep_3", "footstep_4", "footstep_5", "gavel", "gavel_2", "gavel_3", "gear", "glug", "grass_step", "grass_step_2", "grass_step_3", "grass_step_4", "grass_step_5", "handcuff_unlock", "handcuffs", "horn", "hotwire", "indicator_off", "indicator_on", "indoor_step", "indoor_step_2", "indoor_step_3", "indoor_step_4", "indoor_step_5", "jail_door", "job_hired", "lease_sign", "lorry_beside", "menu_click", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "rumble", "siren", "smoke", "tv_on", "warning", "wedding_bells"];
+  const NAMES = ["air_brake", "applause", "bank_atm", "bank_denied", "bank_open", "cab_close", "cab_close_2", "cab_close_3", "cab_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "carpet_step", "carpet_step_2", "carpet_step_3", "cash", "chime", "computer_on", "computer_on_2", "computer_on_3", "couch_sit", "crash", "crash_2", "crash_3", "ding", "dog_bark", "dog_bark_2", "door_close", "door_close_2", "door_close_3", "door_close_4", "door_lock", "door_open", "door_open_2", "door_unlock", "drink", "drink_open", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "flash", "footstep", "footstep_2", "footstep_3", "footstep_4", "footstep_5", "gavel", "gavel_2", "gavel_3", "gear", "glug", "grass_step", "grass_step_2", "grass_step_3", "grass_step_4", "grass_step_5", "handcuff_unlock", "handcuffs", "horn", "hotwire", "indicator_off", "indicator_on", "indoor_step", "indoor_step_2", "indoor_step_3", "indoor_step_4", "indoor_step_5", "jail_door", "job_hired", "lease_sign", "lorry_beside", "menu_click", "outdoors", "outdoors_2", "page_bank", "page_court", "page_friends", "page_garage", "page_jail", "page_jobs", "page_map", "page_school", "page_store", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "place_beach", "place_city", "place_city_2", "place_desert", "place_farm", "place_farm_2", "place_forest", "place_forest_2", "place_harbor", "place_lake", "place_mountain", "place_stream", "rain", "room_desk", "room_desk_2", "room_hall", "room_kitchen", "room_kitchen_2", "room_living", "room_living_2", "room_living_3", "rumble", "seat_belt", "siren", "skid", "skid_2", "smoke", "thunder", "thunder_2", "tv_on", "warning", "wedding_bells"];
   const bufs = {};
   let loading = false;
   // Some sounds have several recordings (footstep, footstep_2, ...). Pick one at random,
@@ -110,7 +111,27 @@ window.Sfx = (() => {
     g.gain.value = vol;
     s.connect(g).connect(out(pan));
     s.start();
+    if (name === "rain") chans.weather = s;
     return true;
+  }
+
+  // Background sounds. Each channel plays one at a time: a new one replaces the old one.
+  const chans = {};
+  function hush(chan) {
+    if (!chans[chan]) return;
+    try { chans[chan].stop(); } catch (e) { /* already finished */ }
+    delete chans[chan];
+  }
+  function scene(chan, name, vol = 0.6) {
+    hush(chan);
+    if (!enabled || !ac()) return;
+    name = pick(name);
+    if (!bufs[name]) return;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = bufs[name]; g.gain.value = vol;
+    s.connect(g).connect(master);
+    s.start();
+    chans[chan] = s;
   }
 
   // ---- engine ---------------------------------------------------------
@@ -165,13 +186,14 @@ window.Sfx = (() => {
 
   function engineOff() {
     engineKill();
+    hush("weather"); hush("zone");
   }
 
   return {
     unlock() { ac(); },
-    setEnabled(v) { enabled = v; if (!v) engineOff(); },
+    setEnabled(v) { enabled = v; if (!v) { engineOff(); hush("room"); } },
     setVibrate(v) { vibrate = v; },
-    tone, engine, engineOff, buzz, play,
+    tone, engine, engineOff, buzz, play, scene, hush,
     loaded() { return NAMES.filter(n => bufs[n]).length + " of " + NAMES.length; },
     startEngine(kind = "truck") { play(kind === "truck" ? "engine_start" : "engine_start_car"); buzz([60, 80, 60]); },
     beep(gap) { tone(500 + (90 - gap) * 9, 55, 0, 0.32); if (gap < 30) buzz(30); },

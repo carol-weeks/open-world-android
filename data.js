@@ -1,5 +1,6 @@
+/* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World data: shops, homes, jobs, lessons and people. Taken from open_road_trucker.py.
- * Copyright (C) 2026 carol. GNU AGPL v3 or later. */
+ * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later. */
 "use strict";
 const SCHOOL_LESSONS = [
  {
@@ -125,8 +126,37 @@ const HOMES = [
   "city": "Sunvale",
   "price": 18000,
   "desc": "House 2: A spacious modern house with a large living room and big garage."
- }
+ },
+ {"id": "loft", "name": "Ironport Loft", "city": "Ironport", "price": 9500, "desc": "A brick loft above the busy streets of Ironport."},
+ {"id": "cabin", "name": "Cedar Falls Cabin", "city": "Cedar Falls", "price": 12000, "desc": "A wooden cabin beside the running water at Cedar Falls."},
+ {"id": "boat", "name": "Harbor Point Houseboat", "city": "Harbor Point", "price": 24000, "desc": "A houseboat in the harbor, with gulls and ship horns."},
+ {"id": "log", "name": "Pine Junction Log Home", "city": "Pine Junction", "price": 28000, "desc": "A log home deep in the pine forest, full of birdsong."},
+ {"id": "ranch", "name": "Redstone Ranch", "city": "Redstone", "price": 32000, "desc": "A desert ranch where the wind blows over the red rocks."},
+ {"id": "farm", "name": "Westbrook Farmhouse", "city": "Westbrook", "price": 45000, "desc": "A farmhouse with roosters and sheep outside."},
+ {"id": "homestead", "name": "Willow Farm Homestead", "city": "Willow Farm", "price": 60000, "desc": "A big country homestead with fields all around."},
+ {"id": "villa", "name": "Desert Springs Villa", "city": "Desert Springs", "price": 140000, "desc": "A quiet villa in the warm desert."},
+ {"id": "penthouse", "name": "Granite City Penthouse", "city": "Granite City", "price": 185000, "desc": "The top floor of a tower, high over the city traffic."},
+ {"id": "chalet", "name": "Snowpeak Chalet", "city": "Snowpeak", "price": 275000, "desc": "A ski chalet high in the windy mountains."},
+ {"id": "beach", "name": "Ocean Bay Beach House", "city": "Ocean Bay", "price": 320000, "desc": "A beach house with the waves at your door."},
+ {"id": "mansion", "name": "Ocean Bay Mansion", "city": "Ocean Bay", "price": 1500000, "desc": "The grandest home in Open World, on its own private beach."}
 ];
+// Which recording is heard outdoors in each place.
+const PLACE_SOUNDS = {
+ "Maple Ridge": "place_forest",
+ "Ironport": "place_city",
+ "Cedar Falls": "place_stream",
+ "Sunvale": "place_city",
+ "Harbor Point": "place_harbor",
+ "Redstone": "place_desert",
+ "Lakeshore": "place_lake",
+ "Pine Junction": "place_forest",
+ "Granite City": "place_city",
+ "Westbrook": "place_farm",
+ "Ocean Bay": "place_beach",
+ "Snowpeak": "place_mountain",
+ "Willow Farm": "place_farm",
+ "Desert Springs": "place_desert"
+};
 const HOME_ROOMS = [
  "Front Door Hallway",
  "Living Room",

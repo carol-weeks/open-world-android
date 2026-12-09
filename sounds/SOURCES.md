@@ -26,7 +26,6 @@ All sound assets in this directory are mastered from Creative Commons Zero (CC0 
 - `warning.wav`: `free-sfx-library` (`plinkfx/alert/warning-1.wav`, CC0 1.0).
 - `menu_click.wav`: `free-sfx-library` (`soundkit/sfx/soft-ui-button-click.wav`, CC0 1.0).
 - `tv_on.wav`: `free-sfx-library` (`kenney-interface-sounds/switch_001.wav`, CC0 1.0) and Wikimedia Commons `File:Bauchamp - noise and tv.ogg` (CC0).
-- `computer_on.wav`: `free-sfx-library` (`switch_001.wav`, `NazdyNate - Computer Monitor 1.wav`, and `fs-447909-keyboard-typing.ogg`, CC0 1.0).
 - `smoke.wav`: Wikimedia Commons `File:Son d'ouverture, d'allumage et de fermeture d'un briquet Zippo.ogg` (CC BY-SA 3.0) and `free-sfx-library` (`soundkit/sfx/breath-whoosh.wav`, CC0 1.0).
 - `drink_open.wav`, `drink.wav`: `free-sfx-library` (`fs-447910-plop.ogg`, `potion-drink-1.wav`, CC0 1.0).
 - `wedding_bells.wav`: Wikimedia Commons `File:Samariter Church Bell I (Es).ogg` (CC BY-SA 4.0).
@@ -53,3 +52,23 @@ From Kenney (www.kenney.nl), CC0 1.0. A number on the end of a name is another r
 - RPG Audio pack: `door_open*.wav`, `door_close*.wav`, `door_lock.wav`, `door_unlock.wav`, `cab_open.wav`, `couch_sit.wav`, `lease_sign.wav`.
 - Both packs: `cab_close*.wav`, `car_breakin.wav`, `jail_door.wav`.
 - `crash*.wav`: Impact Sounds metal and glass layered over the crash listed above.
+
+## Home, weather and road sounds (2.4.0)
+
+All CC0 1.0, from `free-sfx-library` (github.com/Robj1925/free-sfx-library).
+
+- `computer_on*.wav`, `room_living*.wav`, `room_desk*.wav`: lavender-cc0-sounds `bb - Keyboard Sounds` and `bb - Fans and Drones`, with sfx-kit mouse click and chime and a soundkit beep.
+- `room_kitchen*.wav`: `bb - Fans and Drones` (fridge, tap, microwave) and `100-CC0-SFX` (microwave door).
+- `room_hall.wav`, `applause.wav`: sfx-kit.
+- `thunder*.wav`: sfx-kit and `100-cc0-sfx-2`. `rain.wav`: `40-cc0-water-splash-slime-sfx`. `dog_bark*.wav`: `80-CC0-creature-SFX`.
+- `outdoors*.wav`, `skid*.wav`: plinkfx.
+- `seat_belt.wav`: Kenney RPG Audio.
+
+## Places and screens
+
+- `place_forest*.wav`, `place_stream.wav`: Wikimedia Commons `Waidachswald Oberschefflenz Abend`, `363120 fractalstudios water-trickle` (CC0).
+- `place_city*.wav`, `place_farm*.wav`: Wikimedia Commons `Sunday in the city street noise1`, `Medium rooster crowing`, `Sheep bleating`, `Corner of a sheep field in summer` (Public Domain).
+- `place_harbor.wav`, `place_beach.wav`: Wikimedia Commons `Gull 1` (Public Domain), `Cruise ship Albatros ship horn` (CC0), and plinkfx waves (CC0).
+- `place_lake.wav`: water-trickle above with plinkfx frogs and birds (CC0).
+- `place_mountain.wav`, `place_desert.wav`: redeclipse-ambience `eerie_wind` (CC0).
+- `page_*.wav`: Kenney Impact Sounds and RPG Audio, and the sfx-kit doorbell (CC0).

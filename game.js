@@ -1,7 +1,8 @@
+/* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World for phones - screens, controls, speech and drawing.
  * Works with TalkBack (Android) and other screen readers, the phone's own voice,
  * on-screen buttons, swipes and hardware keyboards.
- * Copyright (C) 2026 carol. GNU AGPL v3 or later.
+ * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
 
@@ -97,6 +98,7 @@ function keepAwake(on) {
 const snd = () => data.settings.sounds;
 
 // ---------------------------------------------------------------- pages
+const PAGE_SOUNDS = ["jobs", "store", "bank", "friends", "garage", "school", "jail", "court", "map"];
 function show(name, announce = true) {
   page = name;
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== "page-" + name; });
@@ -115,6 +117,9 @@ function show(name, announce = true) {
   if (name === "map") drawMap();
   if (name === "drive") resizeRoad();
   if (snd()) Sfx.click();
+  Sfx.hush("room");
+  if (snd() && PAGE_SOUNDS.includes(name)) Sfx.scene("room", "page_" + name, 0.5);
+  else if (name === "home" && announce) roomSound(300);
   const h = document.querySelector("#page-" + name + " h2");
   if (h && announce) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   window.scrollTo(0, 0);
@@ -181,6 +186,8 @@ function acceptJob(i) {
   const est = job.km * truckStats().lpk * (0.6 + 0.8 * job.weight) * 0.8;
   data.jobs.splice(i, 1);
   beginTrip(new Trip(job, truckStats(), data.settings, data.fuel));
+  Sfx.hush("room");
+  if (snd()) Sfx.play("seat_belt");
   if (snd()) Sfx.startEngine(soundKind());
   const extra = [];
   if (trip.rain) extra.push("It is raining, so braking takes longer.");
@@ -420,7 +427,7 @@ function changeSpeed(step) {
 function brake() {
   if (!atWheel()) return;
   trip.target = 0;
-  if (snd()) Sfx.airBrake();
+  if (snd()) { Sfx.airBrake(); if (trip.speed > 60) Sfx.play("skid", 0, 0.55); }
   if (trip.speed > 60 && trip.job.fragile) {
     trip.damageCargo = Math.min(100, trip.damageCargo + 4);
     say("Hard braking! The fragile cargo shifted.");
@@ -540,13 +547,30 @@ function frame(now) {
     if (trip) {
       const s = data.settings;
       Sfx.engine(trip.speed, trip.throttle, s.engine && s.sounds && !trip.outside, soundKind());
-      if (s.sounds) trafficSounds(dt);
+      if (s.sounds) { trafficSounds(dt); weatherSounds(dt); zoneSounds(); }
       hudTimer += dt;
       if (hudTimer > 0.25) { hudTimer = 0; updateHud(); }
     }
   }
   if (page === "drive") drawRoad();
   requestAnimationFrame(frame);
+}
+
+// Rain is a recording that fades in and out, started again before it ends so it never stops.
+let rainTimer = 0, thunderTimer = 15, lastZone = "";
+// Street noise as you drive into a town, farm animals in a village.
+function zoneSounds() {
+  const z = trip.zoneLabel(trip.pos);
+  if (z === lastZone) return;
+  lastZone = z;
+  if (z === "town") Sfx.scene("zone", "place_city", 0.3);
+  else if (z === "village") Sfx.scene("zone", "place_farm", 0.3);
+}
+function weatherSounds(dt) {
+  if (!trip.rain) { rainTimer = 0; return; }
+  rainTimer -= dt; thunderTimer -= dt;
+  if (rainTimer <= 0) { Sfx.play("rain", 0, trip.outside ? 0.5 : 0.25); rainTimer = 6; }
+  if (thunderTimer <= 0) { Sfx.play("thunder", Math.random() * 1.4 - 0.7, 0.4); thunderTimer = 30 + Math.random() * 40; }
 }
 
 function trafficSounds(dt) {
@@ -643,6 +667,7 @@ function finishTrip() {
   lines.push(`You now have ${money(data.money)}. Open the job board for new jobs.`);
   endTrip();
   sfx("air_brake"); sfx("fanfare", 800); sfx("cash", 1800);
+  roomSound(3000);
   newJobs(); save(); refreshAll();
   say(lines.join(" "));
   const b = document.querySelector("#no-job button");
@@ -878,9 +903,10 @@ function setupInput() {
   $("start-game").addEventListener("click", () => {
     Sfx.unlock();
     data.driver = $("driver-name").value.trim() || "Driver";
+    const gift = grantMoney(data);
     save(); refreshAll();
     show("home", false);
-    say(`Hi ${data.driver}! This is the Home screen. Rent your apartment here, get hired on the Jobs screen, then open a bank account. Or go to Jobs and start driving. The Help screen explains everything.`);
+    say(`Hi ${data.driver}! ${gift}This is the Home screen. Rent your apartment here, get hired on the Jobs screen, then open a bank account. Or go to Jobs and start driving. The Help screen explains everything.`);
   });
 
   // Swipes on the road for sighted players.
@@ -958,8 +984,10 @@ function start() {
     show("welcome", false);
     say("Welcome to Open World! Type your player name, then tap Start.");
   } else {
+    const gift = grantMoney(data);
+    if (gift) { save(); refreshAll(); }
     show("jobs", false);
-    say(`Welcome back, ${data.driver}. You are in ${data.city} with ${money(data.money)}.`);
+    say(`Welcome back, ${data.driver}. ${gift}You are in ${data.city} with ${money(data.money)}.`);
   }
   requestAnimationFrame(frame);
 }

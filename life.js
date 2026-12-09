@@ -1,6 +1,7 @@
+/* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World for phones - life outside driving: home, store, work, bank, phone, friends,
  * driving school, police, jail and courthouse. The rules match open_road_trucker.py.
- * Copyright (C) 2026 carol. GNU AGPL v3 or later.
+ * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
 
@@ -31,6 +32,15 @@ function sfx(name, delay = 0, pan = 0) {
   if (!snd()) return;
   if (delay) setTimeout(() => { if (snd()) Sfx.play(name, pan); }, delay);
   else Sfx.play(name, pan);
+}
+const ROOM_SOUNDS = ["room_hall", "room_living", "room_desk", "room_kitchen"];
+// The sound of where you are: a room at home, or outdoors.
+function roomSound(delay) {
+  const start = JSON.stringify([data.home.inside, data.home.room]);
+  setTimeout(() => {
+    if (!snd() || trip || start !== JSON.stringify([data.home.inside, data.home.room])) return;
+    Sfx.scene("room", data.home.inside ? ROOM_SOUNDS[data.home.room] : PLACE_SOUNDS[data.city] || "outdoors");
+  }, delay);
 }
 function done(msg, ok = true) { save(); refreshAll(); say(msg); return ok; }
 function no(msg) { say(msg); return false; }
@@ -121,6 +131,7 @@ function toggleInside() {
   h.inside = !h.inside;
   h.room = 0;
   sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
+  Sfx.hush("room"); roomSound(1700);
   return done(h.inside ? `You step inside ${activeHome().name} and close the door.`
                        : "You step outside onto the porch. Lock your door before leaving to drive!");
 }
@@ -129,6 +140,7 @@ function walkRoom() {
   const h = data.home;
   if (!h.inside) return no("Unlock and enter your home first to walk through the rooms.");
   h.room = (h.room + 1) % HOME_ROOMS.length;
+  Sfx.hush("room"); roomSound(700);
   // Soft carpet in the living room, wooden floor in the others.
   if (HOME_ROOMS[h.room] === "Living Room") { sfx("carpet_step"); sfx("carpet_step", 380); }
   else { sfx("indoor_step"); sfx("indoor_step", 380); }
@@ -146,7 +158,7 @@ function useFurniture(id) {
     return done("You sit down on your Leather Couch and relax. Feeling refreshed!");
   }
   if (id === "tv") { sfx("tv_on"); say("You switch on your 4K Smart TV and watch the Open World news and weather."); }
-  else { sfx("computer_on"); say(`You sit at your Home Computer, check jobs in ${data.city}, and message friends.`); }
+  else { if (snd()) Sfx.scene("room", "computer_on", 0.7); say(`You sit at your Home Computer, check jobs in ${data.city}, and message friends.`); }
   return true;
 }
 
@@ -165,6 +177,7 @@ function buyHome(hs) {
   Object.assign(h, { active: hs.id, inside: true, locked: true, room: 0 });
   data.city = hs.city;
   newJobs();
+  roomSound(1200);
   return done(msg + `You are now inside ${hs.name} with the front door locked.`);
 }
 
@@ -410,7 +423,7 @@ function marry(p) {
   if (!data.friends.includes(p.name)) return no(`Become friends with ${p.name} first!`);
   if (!data.inventory.marriage_license) return no("You need a Marriage License first! Buy one for $75 at the Store or Courthouse.");
   data.spouse = p.name;
-  sfx("wedding_bells"); sfx("fanfare", 1200);
+  sfx("wedding_bells"); sfx("fanfare", 1200); sfx("applause", 2600);
   return done(`Congratulations! You and ${p.name} are now married in Open World!`);
 }
 
@@ -464,7 +477,7 @@ function canReachStreet() {
 function breakIn(v, roll = Math.random()) {
   if (!canReachStreet()) return false;
   if (data.broken_in.includes(v.id)) return no(`The ${v.name} is already open. Hotwire it.`);
-  sfx("car_breakin");
+  sfx("car_breakin"); sfx("dog_bark", 1300);
   data.broken_in.push(v.id);
   if (roll < v.alarm_risk) {
     sfx("car_alarm", 250);
@@ -682,7 +695,7 @@ function answer(i) {
   if (score >= 5) {
     if (!data.school.written) { data.school.written = true; data.money += it.reward; msg += ` You passed and earned a ${money(it.reward)} bonus!`; }
     else msg += " You passed again!";
-    sfx("fanfare"); sfx("cash", 1000);
+    sfx("fanfare"); sfx("cash", 1000); sfx("applause", 1400);
   } else msg += " You need 5 correct to pass. Try again any time.";
   show("school", false);
   return done(msg);
@@ -696,6 +709,8 @@ function toggleCab() {
   if (t.refuelling > 0) return no("Wait for the fuel to finish.");
   t.outside = !t.outside;
   sfx("cab_open"); if (t.outside) sfx("footstep", 500); sfx("cab_close", 850);
+  if (!t.outside) sfx("seat_belt", 1500);
+  else if (!t.rain && !t.night) sfx("outdoors", 1500);
   if (t.outside) { t.walkX = -1; t.walkY = 0; Sfx.engineOff(); }
   refreshAll();
   $(t.outside ? "w-in" : "c-faster").focus();

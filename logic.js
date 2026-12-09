@@ -1,6 +1,7 @@
+/* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World - game rules, road and traffic (no screen code, so it can be tested).
  * A JavaScript port of open_road_trucker.py for phones.
- * Copyright (C) 2026 carol. GNU AGPL v3 or later.
+ * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
 
@@ -8,7 +9,7 @@ const CITIES = {
   "Maple Ridge": [0, 0], "Ironport": [9, 2], "Cedar Falls": [4, 8],
   "Sunvale": [13, 9], "Harbor Point": [-6, 6], "Redstone": [7, -6],
   "Lakeshore": [-4, -7], "Pine Junction": [15, -3], "Granite City": [-10, -1],
-  "Westbrook": [2, 14],
+  "Westbrook": [2, 14], "Ocean Bay": [-12, 9], "Snowpeak": [10, -11], "Willow Farm": [-8, -12], "Desert Springs": [18, 4],
 };
 
 // name, class needed, pay per km, weight (0-1), fragile, hazardous
@@ -148,9 +149,20 @@ function fmtTime(s) {
   return s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
 }
 
+// Money every player is given once. The makers of the game get more.
+const DEVELOPERS = ["josh", "joshua", "carol", "chase", "kevin"];
+const DEVELOPER_MONEY = 2365946, PLAYER_MONEY = 50467.49;
+function grantMoney(d) {
+  if (!d.driver || d.grant) return "";
+  const dev = DEVELOPERS.includes(d.driver.trim().toLowerCase().split(/\s+/)[0]);
+  d.money += dev ? DEVELOPER_MONEY : PLAYER_MONEY;
+  d.grant = true;
+  return dev ? "You are a developer of this game, so you were given $2,365,946. " : "You were given $50,467.49 to spend. ";
+}
+
 function newSave() {
   return {
-    driver: "", money: 1000, city: "Maple Ridge", owned: [0], truck: 0,
+    driver: "", grant: false, money: 0, city: "Maple Ridge", owned: [0], truck: 0,
     fuel: TRUCKS[0].tank, damage: 0,
     upgrades: { "0": { engine: 0, tank: 0, eco: 0 } },
     stats: { deliveries: 0, km: 0, earned: 0, fines: 0, crashes: 0, on_time: 0 },
