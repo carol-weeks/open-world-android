@@ -1,5 +1,5 @@
 /* Primary owners: Carol Weeks and Joshua Hildebrand */
-/* Open World data: shops, homes, jobs, lessons and people. Taken from open_road_trucker.py.
+/* Open World data: shops, mall, homes, jobs, lessons and people. Taken from open_world.py.
  * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later. */
 "use strict";
 const SCHOOL_LESSONS = [
@@ -111,34 +111,34 @@ const HOMES = [
   "name": "Starter Apartment",
   "city": "Maple Ridge",
   "price": 0,
-  "desc": "Your starter apartment in Maple Ridge. Remember to unlock to step out and lock before leaving."
+  "desc": "Your starter apartment in Maple Ridge with a full-size kitchen, Coffee Pot, and Fridge. Remember to unlock to step out and lock before leaving."
  },
  {
   "id": "house1",
   "name": "Lakeside Cottage",
   "city": "Lakeshore",
   "price": 6500,
-  "desc": "House 1: A cozy 2-bedroom lakeside house with a front porch and driveway."
+  "desc": "House 1: A cozy 2-bedroom lakeside house with a full-size kitchen, Coffee Pot, Fridge, front porch, and driveway."
  },
  {
   "id": "house2",
   "name": "Sunvale Estate",
   "city": "Sunvale",
   "price": 18000,
-  "desc": "House 2: A spacious modern house with a large living room and big garage."
+  "desc": "House 2: A spacious modern house with a full-size kitchen, Coffee Pot, Fridge, large living room, and big garage."
  },
- {"id": "loft", "name": "Ironport Loft", "city": "Ironport", "price": 9500, "desc": "A brick loft above the busy streets of Ironport."},
- {"id": "cabin", "name": "Cedar Falls Cabin", "city": "Cedar Falls", "price": 12000, "desc": "A wooden cabin beside the running water at Cedar Falls."},
- {"id": "boat", "name": "Harbor Point Houseboat", "city": "Harbor Point", "price": 24000, "desc": "A houseboat in the harbor, with gulls and ship horns."},
- {"id": "log", "name": "Pine Junction Log Home", "city": "Pine Junction", "price": 28000, "desc": "A log home deep in the pine forest, full of birdsong."},
- {"id": "ranch", "name": "Redstone Ranch", "city": "Redstone", "price": 32000, "desc": "A desert ranch where the wind blows over the red rocks."},
- {"id": "farm", "name": "Westbrook Farmhouse", "city": "Westbrook", "price": 45000, "desc": "A farmhouse with roosters and sheep outside."},
- {"id": "homestead", "name": "Willow Farm Homestead", "city": "Willow Farm", "price": 60000, "desc": "A big country homestead with fields all around."},
- {"id": "villa", "name": "Desert Springs Villa", "city": "Desert Springs", "price": 140000, "desc": "A quiet villa in the warm desert."},
- {"id": "penthouse", "name": "Granite City Penthouse", "city": "Granite City", "price": 185000, "desc": "The top floor of a tower, high over the city traffic."},
- {"id": "chalet", "name": "Snowpeak Chalet", "city": "Snowpeak", "price": 275000, "desc": "A ski chalet high in the windy mountains."},
- {"id": "beach", "name": "Ocean Bay Beach House", "city": "Ocean Bay", "price": 320000, "desc": "A beach house with the waves at your door."},
- {"id": "mansion", "name": "Ocean Bay Mansion", "city": "Ocean Bay", "price": 1500000, "desc": "The grandest home in Open World, on its own private beach."}
+ {"id": "loft", "name": "Ironport Loft", "city": "Ironport", "price": 9500, "desc": "A brick loft above the busy streets of Ironport with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "cabin", "name": "Cedar Falls Cabin", "city": "Cedar Falls", "price": 12000, "desc": "A wooden cabin beside the running water at Cedar Falls with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "boat", "name": "Harbor Point Houseboat", "city": "Harbor Point", "price": 24000, "desc": "A houseboat in the harbor with gulls, ship horns, and a full-size galley kitchen, Coffee Pot, and Fridge."},
+ {"id": "log", "name": "Pine Junction Log Home", "city": "Pine Junction", "price": 28000, "desc": "A log home deep in the pine forest with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "ranch", "name": "Redstone Ranch", "city": "Redstone", "price": 32000, "desc": "A desert ranch where the wind blows over red rocks, with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "farm", "name": "Westbrook Farmhouse", "city": "Westbrook", "price": 45000, "desc": "A farmhouse with roosters and sheep outside and a full-size country kitchen, Coffee Pot, and Fridge."},
+ {"id": "homestead", "name": "Willow Farm Homestead", "city": "Willow Farm", "price": 60000, "desc": "A big country homestead with fields all around and a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "villa", "name": "Desert Springs Villa", "city": "Desert Springs", "price": 140000, "desc": "A quiet villa in the warm desert with a full-size chef kitchen, Coffee Pot, and Fridge."},
+ {"id": "penthouse", "name": "Granite City Penthouse", "city": "Granite City", "price": 185000, "desc": "The top floor of a tower above city traffic with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "chalet", "name": "Snowpeak Chalet", "city": "Snowpeak", "price": 275000, "desc": "A ski chalet high in the windy mountains with a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "beach", "name": "Ocean Bay Beach House", "city": "Ocean Bay", "price": 320000, "desc": "A beach house with waves at your door and a full-size kitchen, Coffee Pot, and Fridge."},
+ {"id": "mansion", "name": "Ocean Bay Mansion", "city": "Ocean Bay", "price": 1500000, "desc": "The grandest home in Open World with a private beach and a full-size gourmet kitchen, Coffee Pot, and Fridge."}
 ];
 // Which recording is heard outdoors in each place.
 const PLACE_SOUNDS = {
@@ -161,8 +161,29 @@ const HOME_ROOMS = [
  "Front Door Hallway",
  "Living Room",
  "Desk Corner",
- "Kitchen"
+ "Full-Size Kitchen (Coffee Pot & Fridge)"
 ];
+const MALL_AREAS = [
+ "Main Atrium",
+ "Fresh Mart Grocery Store",
+ "Clothing & Tech Shops",
+ "Food Court"
+];
+const MALL_ITEMS = [
+ {"id": "coffee_beans", "name": "Bag of Ground Coffee (10 pots)", "price": 14, "kind": "coffee", "qty": 10, "desc": "Fresh roast coffee for your home full-size kitchen Coffee Pot."},
+ {"id": "milk_eggs", "name": "Milk, Eggs & Bacon Pack (6 meals)", "price": 22, "kind": "grocery", "qty": 6, "desc": "Fresh breakfast groceries to stock your full-size Fridge."},
+ {"id": "fresh_produce", "name": "Fresh Fruit & Veggies Basket (6 meals)", "price": 18, "kind": "grocery", "qty": 6, "desc": "Crisp apples, greens, and fresh produce for your Fridge."},
+ {"id": "steak_dinner", "name": "Prime Steak & Pasta Box (4 meals)", "price": 34, "kind": "grocery", "qty": 4, "desc": "Hearty dinner ingredients ready to store in your full-size Fridge."},
+ {"id": "fridge_restock", "name": "Full Weekly Grocery & Coffee Restock (12 meals, 6 drinks, 10 coffee)", "price": 55, "kind": "grocery_bundle", "groceries": 12, "drinks": 6, "coffee": 10, "desc": "Everything needed to stock your full-size kitchen Coffee Pot and Fridge."},
+ {"id": "sneakers", "name": "Running Sneakers", "price": 120, "kind": "mall_gear", "desc": "Comfortable walking sneakers from the Mall athletic shop."},
+ {"id": "jacket", "name": "Leather Driving Jacket", "price": 240, "kind": "mall_gear", "desc": "Classic black leather jacket from the Mall boutique."},
+ {"id": "watch", "name": "Talking Chrono Watch", "price": 350, "kind": "mall_gear", "desc": "Accessible talking wristwatch from the Mall jewelry counter."},
+ {"id": "headphones", "name": "3D Spatial Headphones", "price": 290, "kind": "mall_gear", "desc": "Studio-grade spatial headphones from the Mall tech shop."},
+ {"id": "espresso_kit", "name": "Gourmet Espresso Roaster Kit", "price": 180, "kind": "mall_gear", "desc": "Upgrades your home Coffee Pot for rich espresso and latte brews."},
+ {"id": "gift_basket", "name": "Mall Gift Basket", "price": 85, "kind": "mall_gift", "qty": 1, "desc": "A luxury gift basket you can keep or share with friends."},
+ {"id": "food_court_meal", "name": "Mall Food Court Meal", "price": 16, "kind": "mall_meal", "desc": "Hot meal at the Mall Food Court that refreshes you right away."}
+];
+const PLANE_DEF = { "name": "SkyRunner Prop Plane", "fuel_price_per_pct": 2.0 };
 const STORE_ITEMS = [
  {
   "id": "couch",
@@ -404,4 +425,28 @@ const STREET_VEHICLES = [
   "alarm_risk": 0.55,
   "desc": "An exotic parked Corvette. High security alarm and heavy police heat."
  }
+];
+
+const FIGHTERS = [
+ {"id": "sparring_partner", "name": "Gym Sparring Partner", "hp": 60, "atk": 8, "reward": 120, "xp": 35, "legal": true,
+  "desc": "Safe sanctioned gym sparring bout. Great for building stamina and combo timing."},
+ {"id": "street_brawler", "name": "Alley Street Brawler", "hp": 85, "atk": 12, "reward": 280, "xp": 55, "legal": false,
+  "desc": "Tough street fighter behind the depot. High payout, slight police attention."},
+ {"id": "dock_enforcer", "name": "Harbor Dock Enforcer", "hp": 115, "atk": 15, "reward": 450, "xp": 80, "legal": false,
+  "desc": "Heavy hitter at Harbor Point docks who throws telegraphing haymakers."},
+ {"id": "kickboxer", "name": "Pro Kickboxer", "hp": 140, "atk": 18, "reward": 750, "xp": 110, "legal": true,
+  "desc": "Sanctioned pro kickboxing challenger in the downtown gym ring."},
+ {"id": "underground_king", "name": "Underground Ring King", "hp": 175, "atk": 22, "reward": 1200, "xp": 150, "legal": false,
+  "desc": "Feared underground brawler with crushing power strikes."},
+ {"id": "world_champ", "name": "Open World Heavyweight Champion", "hp": 220, "atk": 26, "reward": 2500, "xp": 220, "legal": true,
+  "desc": "Title bout in the main arena for the Open World Heavyweight Belt."}
+];
+
+const COMBAT_GEAR = [
+ {"id": "boxing_gloves", "name": "Pro Leather Boxing Gloves", "price": 250,
+  "desc": "Adds +4 punch and dodge counter damage."},
+ {"id": "shin_guards", "name": "Carbon Shin & Forearm Guards", "price": 500,
+  "desc": "Adds +5 kick damage and cuts blocked damage by 85 percent."},
+ {"id": "mma_belt", "name": "Championship Sparring Belt", "price": 1200,
+  "desc": "Adds +8 to all strikes and raises max HP by +25."}
 ];

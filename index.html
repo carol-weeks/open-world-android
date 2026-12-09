@@ -19,9 +19,12 @@
   <button data-page="jobs">Jobs</button>
   <button data-page="home">Home</button>
   <button data-page="store">Store</button>
+  <button data-page="mall">Mall</button>
+  <button data-page="combat">Combat</button>
   <button data-page="bank">Bank and Phone</button>
   <button data-page="friends">Friends</button>
   <button data-page="garage">Garage</button>
+  <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -37,8 +40,7 @@
   <!-- First run -->
   <section id="page-welcome" hidden>
     <h2>Welcome, driver</h2>
-    <p>You arrive in Maple Ridge with $50,467.49 and a starter truck. Rent an apartment, get a job,
-       open a bank account, buy a phone, make friends, and drive the open road.</p>
+    <p>You arrive in Maple Ridge with $50,467.49, a starter truck, and your own SkyRunner Prop Plane. Every home has a full-size kitchen with a Coffee Pot and Fridge. Shop and get groceries at the Mall, train and fight in the Combat Arena, rent an apartment, get a job, open a bank account, buy a phone, make friends, and explore the open world.</p>
     <label for="driver-name">What is your player name?</label>
     <input id="driver-name" type="text" value="Driver" autocomplete="off" maxlength="30">
     <button id="start-game" class="big primary">Start</button>
@@ -126,6 +128,24 @@
     <div id="store-list" class="stack"></div>
   </section>
 
+  <section id="page-mall" hidden>
+    <h2 id="mall-title">Open World Mall</h2>
+    <p id="mall-info"></p>
+    <div id="mall-actions" class="stack"></div>
+    <h3>Mall Shops and Grocery Market</h3>
+    <div id="mall-list" class="stack"></div>
+  </section>
+
+  <section id="page-combat" hidden>
+    <h2 id="combat-title">Combat Arena &amp; Gym</h2>
+    <p id="combat-info"></p>
+    <div id="combat-actions" class="stack"></div>
+    <h3>Fight Card</h3>
+    <div id="combat-opponents" class="stack"></div>
+    <h3>Combat Gear</h3>
+    <div id="combat-gear" class="stack"></div>
+  </section>
+
   <section id="page-bank" hidden>
     <h2>Bank and Phone</h2>
     <p id="bank-info"></p>
@@ -175,6 +195,15 @@
     <div id="dealer" class="stack"></div>
   </section>
 
+  <!-- Plane -->
+  <section id="page-plane" hidden>
+    <h2 id="plane-title">SkyRunner Prop Plane</h2>
+    <p id="plane-info"></p>
+    <div id="plane-actions" class="stack"></div>
+    <h3>Fly to a town</h3>
+    <div id="plane-list" class="stack"></div>
+  </section>
+
   <!-- Map -->
   <section id="page-map" hidden>
     <h2>Towns and distances</h2>
@@ -210,8 +239,8 @@
   <section id="page-help" hidden>
     <h2>How to play</h2>
     <h3>Your life</h3>
-    <p>You start with $50,467.49. There are homes to buy in every town. On the Home screen, rent the Starter Apartment. On the Jobs screen, get hired for regular work.
-       Once you have both, you can open an account on the Bank and Phone screen. The Store sells furniture, phones and more.
+    <p>You start with $50,000 minimum ($50,467.49 after player starter grant) and your own SkyRunner Prop Plane right away. Every home includes a full-size kitchen with a Coffee Pot and Fridge. Shop and buy groceries at the Mall, train and fight opponents in the Combat Arena &amp; Gym (listen for enemy stance telegraphs to Block or Dodge and unleash Combo Finishers, and recover HP and stamina at your Kitchen), rent the Starter Apartment or buy any of 14 houses on the Home screen, and get hired for regular work on the Jobs screen.
+       Once you have both, you can open an account on the Bank and Phone screen. The Store sells furniture, phones and more, and the Plane screen lets you start engines and fly immediately between towns.
        Make friends, and buy a Marriage License to get married.</p>
     <p>Before you can drive away, you must be outside with your front door locked: unlock the door, step outside, then lock it.</p>
     <h3>The police</h3>

@@ -1,4 +1,4 @@
-# Sound Sources for Open Road Trucker
+# Sound Sources for Open World
 
 All sound assets in this directory are mastered from Creative Commons Zero (CC0 1.0) or Public Domain recordings into 22050 Hz, 16-bit 2-channel 3D spatial stereo PCM WAV files (GTA-5-inspired cockpit, apartment interior, hall/courtroom, street canyon reflections, and Doppler pass width).
 
@@ -72,3 +72,16 @@ All CC0 1.0, from `free-sfx-library` (github.com/Robj1925/free-sfx-library).
 - `place_lake.wav`: water-trickle above with plinkfx frogs and birds (CC0).
 - `place_mountain.wav`, `place_desert.wav`: redeclipse-ambience `eerie_wind` (CC0).
 - `page_*.wav`: Kenney Impact Sounds and RPG Audio, and the sfx-kit doorbell (CC0).
+
+## Modern 2021-2026 Mall, kitchen, plane, and combat sounds (2.6.0)
+
+All mastered into 22050 Hz, 16-bit stereo PCM WAV from Creative Commons Zero (CC0 1.0) and Public Domain sources: `free-sfx-library` (`github.com/Robj1925/free-sfx-library`, CC0 1.0), `adbertiser-sfx` (`github.com/Reodelbasalan/adbertiser-sfx`, 2026, CC0 1.0), `warfork-cc0` (CC0 1.0), `lavender-cc0-sounds` (`bb - Fans and Drones`, Jul 2021, CC0 1.0), and Wikimedia Commons (CC0 / Public Domain):
+
+- `page_mall.wav`, `mall_food_court.wav`: `free-sfx-library` (`sfx-kit/everyday-props/props-shop-bell.wav`), `adbertiser-sfx` (`foley/elevator_ding.wav`, `food/sizzle.wav`, `foley/glass_clink.wav`, `foley/cup_set_down.wav`), and Wikimedia Commons `File:Shopping mall less crowded.ogg` & `File:Restaurant ambience.ogg` (Public Domain).
+- `grocery_scan.wav`, `shopping_bag.wav`: `adbertiser-sfx` (`tech/scanner.wav`, `foley/receipt_print.wav`, `money/cash_register_1.wav`) layered with `free-sfx-library` (`sfx-kit/foley/foley-plastic-slide.wav`, `soundkit/sfx/paper-crumple.wav`, `sfx-kit/everyday-props/props-shop-bell.wav`).
+- `coffee_brew.wav`, `coffee_pour.wav`: `free-sfx-library` (`sfx-kit/mechanical/mechanical-latch-heavy.wav`, `30-cc0-sfx-loops/water_boiling.ogg`) and `adbertiser-sfx` (`nature/bubbles.wav`, `food/pour.wav`, `foley/cup_set_down.wav`).
+- `fridge_open.wav`, `fridge_close.wav`, `eat_meal.wav`: `free-sfx-library` (`100-CC0-SFX/microwave_door_open.ogg`, `microwave_door_close.ogg`, `bb - Fans and Drones (Jul 2021)/Refridgerator.wav`, `sfx-kit/impacts/impact-light-soft.wav`) and `adbertiser-sfx` (`food/crunch_1.wav`, `food/crunch_2.wav`, `foley/glass_clink.wav`, `foley/cup_set_down.wav`).
+- `page_plane.wav`, `plane_start.wav`, `plane_takeoff.wav`, `plane_cruise.wav`, `plane_land.wav`: `free-sfx-library` (`plinkfx/nature/wind-loop-*.wav`, `plinkfx/vehicle/engine-start-1.wav`, `engine-rev-*.wav`, `plinkfx/world/engine-idle-1.wav`, `bb - Fans and Drones (Jul 2021)/Large Fan.wav`, `sfx-kit/whooshes/whoosh-slow-hard.wav`, `sfx-kit/impacts/impact-medium-soft.wav`), Wikimedia Commons `File:Sound of AN-24 airplane.ogg` (Public Domain) and `File:Airplane Chime Sound Effect.ogg` (2026, CC0).
+- `page_combat.wav`, `fight_bell.wav`, `arena_cheer.wav`: `adbertiser-sfx` (`sports/boxing_bell.wav`, `crowd/cheer.wav`) and `free-sfx-library` (`soundkit/sfx/stadium-crowd-applause.wav`).
+- `punch.wav`, `punch_2.wav`, `punch_3.wav`, `kick.wav`, `kick_2.wav`, `heavy_hit.wav`: `free-sfx-library` (`soundkit/sfx/punch-swish.wav`, `plinkfx/hit/punch-*.wav`, `kick-*.wav`, `hit-heavy-1.wav`, `jinglescript-sfx/punch-hit.wav`, `barty-motion-graphics/impact/kenney-impact-impactpunch-heavy-000.ogg`, `sfx-kit/impacts/impact-heavy-hard.wav`, `sfx-kit/cinematic-hits/cinematic-slam-big.wav`) and `adbertiser-sfx` (`impact/punch_*.wav`, `impact/impact_hard_1.wav`, `impact/hit_cinematic_1.wav`).
+- `block.wav`, `block_2.wav`, `whoosh.wav`, `whoosh_2.wav`, `hurt.wav`, `hurt_2.wav`, `ko_hit.wav`: `free-sfx-library` (`plinkfx/hit/block-*.wav`, `sfx-kit/impacts/impact-medium-*.wav`, `sfx-kit/whooshes/whoosh-fast-hard.wav`, `sfx-kit/swishes-and-zips/swish-hard.wav`, `warfork-cc0/sounds/players/male/pain50.ogg`, `pain75.ogg`, `jinglescript-sfx/punch-soft.wav`, `sfx-kit/cinematic-hits/cinematic-slam-massive.wav`) and `adbertiser-sfx` (`impact/thud_1.wav`, `whoosh/whoosh_fast_*.wav`, `foley/body_fall.wav`, `crowd/crowd_ooh.wav`).

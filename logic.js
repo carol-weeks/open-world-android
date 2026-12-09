@@ -1,6 +1,6 @@
 /* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World - game rules, road and traffic (no screen code, so it can be tested).
- * A JavaScript port of open_road_trucker.py for phones.
+ * A JavaScript port of open_world.py for phones.
  * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
@@ -149,20 +149,26 @@ function fmtTime(s) {
   return s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
 }
 
-// Money every player is given once. The makers of the game get more.
+// Money every player starts with ($50,000 minimum). The makers of the game get more.
+const STARTING_MONEY = 50000;
 const DEVELOPERS = ["josh", "joshua", "carol", "chase", "kevin"];
 const DEVELOPER_MONEY = 2365946, PLAYER_MONEY = 50467.49;
 function grantMoney(d) {
   if (!d.driver || d.grant) return "";
   const dev = DEVELOPERS.includes(d.driver.trim().toLowerCase().split(/\s+/)[0]);
-  d.money += dev ? DEVELOPER_MONEY : PLAYER_MONEY;
+  if (dev) {
+    d.money += DEVELOPER_MONEY;
+  } else {
+    const topup = d.money >= STARTING_MONEY ? Math.max(0, Math.round((PLAYER_MONEY - d.money) * 100) / 100) : PLAYER_MONEY;
+    d.money = Math.round((d.money + topup) * 100) / 100;
+  }
   d.grant = true;
   return dev ? "You are a developer of this game, so you were given $2,365,946. " : "You were given $50,467.49 to spend. ";
 }
 
 function newSave() {
   return {
-    driver: "", grant: false, money: 0, city: "Maple Ridge", owned: [0], truck: 0,
+    driver: "", grant: false, money: STARTING_MONEY, city: "Maple Ridge", owned: [0], truck: 0,
     fuel: TRUCKS[0].tank, damage: 0,
     upgrades: { "0": { engine: 0, tank: 0, eco: 0 } },
     stats: { deliveries: 0, km: 0, earned: 0, fines: 0, crashes: 0, on_time: 0 },
@@ -175,7 +181,10 @@ function newSave() {
     employment: { hired: false, role_id: null, role_title: "", employer: "", pay: 0, shifts: 0 },
     bank: { opened: false, account_no: "", checking: 0, savings: 0, direct_deposit: true, history: [] },
     phone: { model: null, model_name: "", tier: 0, number: "", messages: [] },
-    inventory: { smokes: 2, drinks: 2, marriage_license: false, buzz: 0 },
+    inventory: { smokes: 2, drinks: 2, groceries: 6, coffee: 6, marriage_license: false, buzz: 0, mall_items: [], gifts: 0 },
+    plane: { owned: true, name: "SkyRunner Prop Plane", fuel: 100, flights: 0, air_km: 0 },
+    combat: { hp: 100, max_hp: 100, stamina: 100, level: 1, xp: 0, wins: 0, losses: 0, ko_count: 0, combo: 0, gear: [], champion: false, active: null },
+    mall_area: 0,
     law: { wanted: 0, in_jail: false, handcuffed: false, jail_seconds: 0, bail: 0, charges: [],
            arrests: 0, stolen: 0, passed: 0, tickets: 0 },
     stolen_vehicle: null, broken_in: [],

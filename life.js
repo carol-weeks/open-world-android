@@ -1,6 +1,6 @@
 /* Primary owners: Carol Weeks and Joshua Hildebrand */
 /* Open World for phones - life outside driving: home, store, work, bank, phone, friends,
- * driving school, police, jail and courthouse. The rules match open_road_trucker.py.
+ * driving school, police, jail and courthouse. The rules match open_world.py.
  * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
@@ -64,11 +64,14 @@ function hasResidence() { return !!(data.home.apt_rented || data.home.owned.leng
 function refreshHome() {
   const h = data.home, inv = data.inventory, cur = activeHome();
   const furn = STORE_ITEMS.filter(i => i.kind === "furniture" && h.furniture.includes(i.id)).map(i => i.name);
+  const mallOwned = MALL_ITEMS.filter(i => (inv.mall_items || []).includes(i.id)).map(i => i.name);
   setText("home-title", hasResidence() ? `Home: ${cur.name}` : "Home: none yet");
   setText("home-info",
     (hasResidence() ? "" : "You have no home yet. The Starter Apartment costs $350. ") +
     `You are ${h.inside ? "inside, in the " + HOME_ROOMS[h.room] : "outside"}. Front door: ${h.locked ? "locked" : "unlocked"}. ` +
-    `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. Smokes: ${inv.smokes}. Drinks: ${inv.drinks}.` +
+    `Full-Size Kitchen: Coffee Pot (${inv.coffee || 0} coffee left) and Full-Size Fridge (${inv.groceries || 0} groceries, ${inv.drinks} cold drinks). ` +
+    `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. Smokes: ${inv.smokes}.` +
+    (mallOwned.length ? ` Mall gear: ${mallOwned.join(", ")}.` : "") +
     (data.spouse ? ` Married to ${data.spouse}.` : ""));
   const items = [];
   if (!h.apt_rented) items.push(["rent", `Rent Starter Apartment (${money(h.rent_due)})`, rentApartment]);
@@ -76,6 +79,9 @@ function refreshHome() {
     ["lock", h.locked ? "Unlock door" : "Lock door", toggleLock],
     ["door", h.inside ? "Step outside" : "Enter home", toggleInside],
     ["walk", "Walk to next room", walkRoom],
+    ["coffee", `Brew coffee in Coffee Pot (${inv.coffee || 0} left)`, brewCoffee],
+    ["fridge", `Open Fridge and eat meal (${inv.groceries || 0} left)`, useFridge],
+    ["kitchen", "Check Fridge and Kitchen", checkKitchen],
     ["couch", "Sit on couch", () => useFurniture("couch")],
     ["tv", "Watch TV", () => useFurniture("tv")],
     ["computer", "Use computer", () => useFurniture("computer")],
@@ -159,6 +165,50 @@ function useFurniture(id) {
   }
   if (id === "tv") { sfx("tv_on"); say("You switch on your 4K Smart TV and watch the Open World news and weather."); }
   else { if (snd()) Sfx.scene("room", "computer_on", 0.7); say(`You sit at your Home Computer, check jobs in ${data.city}, and message friends.`); }
+  return true;
+}
+
+function brewCoffee() {
+  const h = data.home, inv = data.inventory;
+  if (!h.inside) return no("Go inside your apartment or house first to use the Full-Size Kitchen Coffee Pot.");
+  h.room = 3;
+  if ((inv.coffee || 0) <= 0) return no("Your Coffee Pot is out of coffee! Buy more ground coffee at the Mall.");
+  inv.coffee -= 1;
+  inv.buzz = 0;
+  const c = combatState();
+  c.stamina = Math.min(100, (c.stamina || 100) + 35);
+  sfx("coffee_brew"); sfx("coffee_pour", 1200);
+  roomSound(2800);
+  const kit = (inv.mall_items || []).includes("espresso_kit");
+  return done(kit
+    ? `You brew a rich gourmet espresso in your Full-Size Kitchen Coffee Pot and pour a hot mug! Combat stamina ${c.stamina}%. ${inv.coffee} coffee left.`
+    : `You brew a fresh pot in your Full-Size Kitchen Coffee Pot and pour a hot mug! Combat stamina ${c.stamina}%. ${inv.coffee} coffee left.`);
+}
+
+function useFridge() {
+  const h = data.home, inv = data.inventory;
+  if (!h.inside) return no("Go inside your apartment or house first to open your Full-Size Fridge.");
+  h.room = 3;
+  if ((inv.groceries || 0) <= 0) {
+    sfx("fridge_open"); sfx("fridge_close", 800);
+    return no("You open your Full-Size Fridge, and the shelves are empty! Go to the Mall to buy groceries.");
+  }
+  inv.groceries -= 1;
+  inv.buzz = 0;
+  const c = combatState();
+  c.hp = Math.min(c.max_hp || 100, (c.hp || 100) + 40);
+  c.stamina = Math.min(100, (c.stamina || 100) + 25);
+  sfx("fridge_open"); sfx("eat_meal", 750); sfx("fridge_close", 1600);
+  roomSound(2400);
+  return done(`You open your Full-Size Fridge, grab fresh groceries, and enjoy a hearty home-cooked meal! Combat HP ${c.hp}/${c.max_hp}, stamina ${c.stamina}%. ${inv.groceries} grocery meals left.`);
+}
+
+function checkKitchen() {
+  const h = data.home, inv = data.inventory;
+  if (h.inside) h.room = 3;
+  sfx("fridge_open"); sfx("fridge_close", 900);
+  const espresso = (inv.mall_items || []).includes("espresso_kit") ? " Gourmet Espresso Kit installed." : "";
+  say(`${activeHome().name} Full-Size Kitchen: Coffee Pot has ${inv.coffee || 0} coffee left, and Full-Size Fridge holds ${inv.groceries || 0} grocery meals and ${inv.drinks} cold drinks.${espresso}`);
   return true;
 }
 
@@ -261,6 +311,435 @@ function buyPhone(it) {
   addText(`Carrier: Activated ${it.name} on number ${ph.number}.`);
   sfx("cash"); sfx("phone_text", 350);
   return done(`Bought ${it.name}! Your phone number is ${ph.number}. Use the Bank and Phone screen to call and text.`);
+}
+
+// ---------------------------------------------------------------- mall & groceries
+function refreshMall() {
+  const inv = data.inventory;
+  const area = MALL_AREAS[(data.mall_area || 0) % MALL_AREAS.length];
+  const ownedGear = MALL_ITEMS.filter(i => (inv.mall_items || []).includes(i.id)).map(i => i.name);
+  setText("mall-title", `Open World Mall (${data.city})`);
+  setText("mall-info",
+    `Area: ${area}. Fridge groceries: ${inv.groceries || 0} meals. Coffee Pot supply: ${inv.coffee || 0} pots. ` +
+    `Gifts: ${inv.gifts || 0}. Mall items owned: ${ownedGear.join(", ") || "none yet"}.`);
+  syncButtons($("mall-actions"), [
+    ["walk-mall", `Walk to next Mall area (${area})`, walkMallArea],
+    ["quick-groceries", "Quick Grocery Run ($55: 12 meals, 6 drinks, 10 coffee)", () => buyMallItem(MALL_ITEMS.find(x => x.id === "fridge_restock"))],
+  ]);
+  syncButtons($("mall-list"), MALL_ITEMS.map(it => {
+    let own = "";
+    if (it.kind === "mall_gear" && (inv.mall_items || []).includes(it.id)) own = ", owned";
+    else if (it.kind === "grocery") own = `, Fridge has ${inv.groceries || 0}`;
+    else if (it.kind === "coffee") own = `, Coffee Pot has ${inv.coffee || 0}`;
+    else if (it.kind === "mall_gift") own = `, you have ${inv.gifts || 0}`;
+    return [it.id, `${it.name}, ${money(it.price)}${own}`, () => buyMallItem(it), it.desc];
+  }));
+}
+
+function walkMallArea() {
+  data.mall_area = ((data.mall_area || 0) + 1) % MALL_AREAS.length;
+  const area = MALL_AREAS[data.mall_area];
+  sfx("indoor_step"); sfx("indoor_step", 380);
+  setTimeout(() => { if (snd()) Sfx.scene("room", area === "Food Court" ? "mall_food_court" : "page_mall", 0.55); }, 650);
+  return done(`Walked into the Mall ${area}.`);
+}
+
+function buyMallItem(it) {
+  if (!notHandcuffed()) return false;
+  const inv = data.inventory;
+  if (!inv.mall_items) inv.mall_items = [];
+  if (it.kind === "mall_gear" && inv.mall_items.includes(it.id)) return no(`You already bought ${it.name} at the Mall.`);
+  if (tooDear(it.name, it.price)) return false;
+  data.money -= it.price;
+  let msg = "";
+  if (it.kind === "grocery") {
+    inv.groceries = (inv.groceries || 0) + it.qty;
+    sfx("grocery_scan");
+    msg = `Scanned ${it.name} and stocked your Fridge (${inv.groceries} meals total).`;
+  } else if (it.kind === "coffee") {
+    inv.coffee = (inv.coffee || 0) + it.qty;
+    sfx("grocery_scan");
+    msg = `Bought ${it.name} for your Coffee Pot (${inv.coffee} coffee left).`;
+  } else if (it.kind === "grocery_bundle") {
+    inv.groceries = (inv.groceries || 0) + it.groceries;
+    inv.drinks += it.drinks;
+    inv.coffee = (inv.coffee || 0) + it.coffee;
+    sfx("grocery_scan");
+    msg = `Checked out a full weekly grocery run! Fridge now has ${inv.groceries} meals, ${inv.drinks} drinks, and ${inv.coffee} coffee pots.`;
+  } else if (it.kind === "mall_meal") {
+    inv.buzz = 0;
+    const c = combatState();
+    c.hp = Math.min(c.max_hp || 100, (c.hp || 100) + 25);
+    c.stamina = Math.min(100, (c.stamina || 100) + 25);
+    sfx("cash"); sfx("eat_meal", 300);
+    msg = `Enjoyed a hot Mall Food Court Meal! Combat HP ${c.hp}/${c.max_hp}, stamina ${c.stamina}%.`;
+  } else if (it.kind === "mall_gift") {
+    inv.gifts = (inv.gifts || 0) + it.qty;
+    sfx("shopping_bag");
+    msg = `Picked up a ${it.name} (${inv.gifts} in bag).`;
+  } else {
+    inv.mall_items.push(it.id);
+    sfx("shopping_bag");
+    msg = `Bought ${it.name} at the Mall!`;
+  }
+  return done(`${msg} ${money(data.money)} cash left.`);
+}
+
+// ---------------------------------------------------------------- fighting & combat
+function combatState() {
+  if (!data.combat) {
+    data.combat = {
+      hp: 100, max_hp: 100, stamina: 100, level: 1, xp: 0,
+      wins: 0, losses: 0, ko_count: 0, combo: 0, gear: [],
+      champion: false, active: null,
+    };
+  }
+  return data.combat;
+}
+
+function combatBonuses() {
+  const c = combatState(), gear = c.gear || [];
+  const belt = gear.includes("mma_belt") ? 8 : 0;
+  return {
+    punch: belt + (gear.includes("boxing_gloves") ? 4 : 0),
+    kick: belt + (gear.includes("shin_guards") ? 5 : 0),
+    all: belt,
+    blockMult: gear.includes("shin_guards") ? 0.15 : 0.25,
+  };
+}
+
+function applyCombatXp(amount) {
+  const c = combatState();
+  c.xp += amount;
+  let leveled = false;
+  while (c.xp >= c.level * 100) {
+    c.xp -= c.level * 100;
+    c.level += 1;
+    c.max_hp += 10;
+    c.hp = c.max_hp;
+    c.stamina = 100;
+    leveled = true;
+  }
+  return leveled;
+}
+
+function refreshCombat() {
+  const c = combatState();
+  const gearNames = COMBAT_GEAR.filter(g => (c.gear || []).includes(g.id)).map(g => g.name);
+  const champ = c.champion ? " [CHAMPION]" : "";
+  setText("combat-title", `Combat Arena & Gym (Level ${c.level}${champ})`);
+  const act = c.active;
+  if (act) {
+    const tele = {
+      jab: "Quick Punch",
+      heavy: "Heavy Haymaker (GOOD TIME TO DODGE OR BLOCK!)",
+      guard: "High Guard (THROW HEAVY KICK!)",
+    }[act.intent || "jab"] || "Ready";
+    setText("combat-info",
+      `ACTIVE BOUT Round ${act.round || 1} vs ${act.name} (${act.hp}/${act.max_hp} HP). ` +
+      `Your HP ${c.hp}/${c.max_hp}, Stamina ${c.stamina}%, Combo ${c.combo || 0}. ` +
+      `Enemy next stance: ${tele}. Record: ${c.wins}W-${c.losses}L (${c.ko_count} KOs).`);
+    const actions = [
+      ["jab", "Jab / Punch (-10 stamina)", () => combatMove("jab")],
+      ["kick", "Heavy Kick (-22 stamina, breaks guard)", () => combatMove("kick")],
+      ["block", "Block & Recover (+25 stamina)", () => combatMove("block")],
+      ["dodge", "Dodge & Counter (-15 stamina)", () => combatMove("dodge")],
+      ["rest", "Forfeit & Heal", restCombat],
+    ];
+    if ((c.combo || 0) >= 2) {
+      actions.splice(2, 0, ["finisher", `Combo Finisher (Combo ${c.combo}, -25 stamina)`, () => combatMove("finisher")]);
+    }
+    syncButtons($("combat-actions"), actions);
+  } else {
+    const needXp = c.level * 100;
+    setText("combat-info",
+      `HP ${c.hp}/${c.max_hp}, Stamina ${c.stamina}%, XP ${c.xp}/${needXp}. ` +
+      `Record: ${c.wins} wins, ${c.losses} losses, ${c.ko_count} KOs. ` +
+      `Gear: ${gearNames.join(", ") || "none yet"}. Choose an opponent below or Train at Gym.`);
+    syncButtons($("combat-actions"), [
+      ["train", "Train & Spar at Gym (+20 XP, -15 stamina)", trainGym],
+      ["rest", "Rest & Heal to full HP/stamina", restCombat],
+    ]);
+  }
+  syncButtons($("combat-opponents"), FIGHTERS.map(f => {
+    const kind = f.legal ? "Sanctioned" : "Street";
+    return ["fight-" + f.id, `${f.name} (${kind}, ${f.hp} HP, ${f.atk} ATK, pays ${money(f.reward)}, +${f.xp} XP)`,
+            () => startFight(f), f.desc];
+  }));
+  syncButtons($("combat-gear"), COMBAT_GEAR.map(g => {
+    const own = (c.gear || []).includes(g.id) ? ", owned" : "";
+    return ["gear-" + g.id, `${g.name}, ${money(g.price)}${own}`, () => buyCombatGear(g), g.desc];
+  }));
+}
+
+function startFight(fighter) {
+  if (!notHandcuffed()) return false;
+  const c = combatState();
+  if (c.active) return no(`Finish your current fight with ${c.active.name} first!`);
+  if (c.hp < 20) return no("Your HP is too low! Tap Rest & Heal or eat from your Kitchen Fridge first.");
+  c.combo = 0;
+  c.active = {
+    id: fighter.id, name: fighter.name,
+    hp: fighter.hp, max_hp: fighter.hp,
+    atk: fighter.atk, reward: fighter.reward,
+    xp: fighter.xp, legal: fighter.legal,
+    intent: "jab", round: 1,
+  };
+  sfx("fight_bell");
+  if (snd()) Sfx.buzz([80, 60, 80]);
+  return done(
+    `Ding ding! Round 1 against ${fighter.name} (${fighter.hp} HP). ` +
+    `You have ${c.hp} HP and ${c.stamina}% stamina. Enemy prepares a Quick Punch!`);
+}
+
+function combatMove(move) {
+  const c = combatState(), act = c.active;
+  if (!act) return no("No active bout right now. Choose an opponent to start a fight!");
+  const b = combatBonuses(), lvl = c.level || 1, intent = act.intent || "jab";
+  const notes = [];
+
+  if (move === "jab") {
+    if (c.stamina < 10) return no("Not enough stamina for Jab! Tap Block & Recover.");
+    c.stamina -= 10;
+    let dmg = 12 + 3 * (lvl - 1) + b.punch;
+    if (intent === "guard") {
+      dmg = Math.max(5, Math.floor(dmg / 2));
+      notes.push(`Your jab hits ${act.name}'s guard for ${dmg} damage.`);
+    } else {
+      notes.push(`Clean jab! Dealt ${dmg} damage.`);
+    }
+    act.hp -= dmg;
+    c.combo = (c.combo || 0) + 1;
+    sfx("whoosh"); sfx("punch", 80);
+    if (snd()) Sfx.buzz(40);
+  } else if (move === "kick") {
+    if (c.stamina < 22) return no("Not enough stamina for Heavy Kick! Tap Block & Recover.");
+    c.stamina -= 22;
+    let dmg = 22 + 4 * (lvl - 1) + b.kick;
+    if (intent === "guard") {
+      dmg += 8;
+      notes.push(`Heavy kick shatters their guard for ${dmg} damage!`);
+    } else {
+      notes.push(`Heavy kick lands for ${dmg} damage!`);
+    }
+    act.hp -= dmg;
+    c.combo = (c.combo || 0) + 1;
+    sfx("whoosh"); sfx("kick", 100);
+    if (snd()) Sfx.buzz(75);
+  } else if (move === "finisher") {
+    if ((c.combo || 0) < 2) return no("Build Combo 2 or higher with Jabs or Kicks before using Combo Finisher!");
+    if (c.stamina < 25) return no("Need 25% stamina for Combo Finisher! Block & Recover first.");
+    c.stamina -= 25;
+    c.combo = 0;
+    const dmg = 38 + 6 * (lvl - 1) + b.all;
+    act.hp -= dmg;
+    notes.push(`Devastating Combo Finisher crashes in for ${dmg} damage!`);
+    sfx("whoosh"); sfx("heavy_hit", 90);
+    if (snd()) Sfx.buzz([120, 40, 120]);
+  } else if (move === "block") {
+    c.stamina = Math.min(100, c.stamina + 25);
+    notes.push(`You raise a tight guard and recover stamina to ${c.stamina}%.`);
+    sfx("block");
+    if (snd()) Sfx.buzz(30);
+  } else if (move === "dodge") {
+    if (c.stamina < 15) return no("Not enough stamina to Dodge! Tap Block & Recover.");
+    c.stamina -= 15;
+    if (intent === "heavy" || intent === "jab") {
+      const counter = 16 + 3 * (lvl - 1) + b.punch;
+      act.hp -= counter;
+      c.combo = (c.combo || 0) + 1;
+      notes.push(`Slick dodge! You evade completely and counter for ${counter} damage!`);
+      sfx("whoosh"); sfx("punch", 120);
+      if (snd()) Sfx.buzz(50);
+    } else {
+      c.stamina = Math.min(100, c.stamina + 10);
+      notes.push("You slip back while the opponent guards, catching your breath.");
+      sfx("whoosh");
+    }
+  } else {
+    return false;
+  }
+
+  if (act.hp <= 0) {
+    data.money += act.reward;
+    data.stats.earned += act.reward;
+    c.wins += 1;
+    c.ko_count += 1;
+    const leveled = applyCombatXp(act.xp);
+    if (act.id === "world_champ") c.champion = true;
+    let lawNote = "";
+    if (!act.legal) {
+      data.law.wanted = Math.min(2, (data.law.wanted || 0) + 1);
+      lawNote = ` Street brawl drew police notice (wanted level ${data.law.wanted}).`;
+    }
+    const wonName = act.name, wonCash = act.reward;
+    c.active = null;
+    c.combo = 0;
+    sfx("ko_hit", 140); sfx("arena_cheer", 550); sfx("cash", 900); sfx("fight_bell", 1200);
+    if (leveled) sfx("fanfare", 1600);
+    if (snd()) Sfx.buzz([100, 60, 150]);
+    const lvlMsg = leveled ? ` LEVEL UP to Fighter Level ${c.level}!` : "";
+    return done(`${notes.join(" ")} KNOCKOUT! You defeated ${wonName} and won ${money(wonCash)} prize cash!${lvlMsg}${lawNote}`);
+  }
+
+  if (move === "dodge" && (intent === "heavy" || intent === "jab")) {
+    // clean evade
+  } else if (intent === "guard") {
+    const heal = Math.min(5, act.max_hp - act.hp);
+    act.hp += heal;
+    notes.push(`${act.name} holds a high guard and recovers ${heal} HP.`);
+  } else {
+    const raw = intent === "heavy" ? Math.round(act.atk * 1.55) : act.atk;
+    const taken = move === "block" ? Math.max(1, Math.round(raw * b.blockMult)) : raw;
+    c.hp = Math.max(0, c.hp - taken);
+    notes.push(`${act.name} lands a ${intent} strike for ${taken} damage!`);
+    if (move !== "block") {
+      sfx("hurt", 260);
+      if (snd()) Sfx.buzz(80);
+    }
+  }
+
+  if (c.hp <= 0) {
+    c.losses += 1;
+    const lostName = act.name;
+    c.active = null;
+    c.combo = 0;
+    c.hp = Math.max(25, Math.floor(c.max_hp / 2));
+    c.stamina = 100;
+    sfx("ko_hit", 180); sfx("fight_bell", 700);
+    return done(`${notes.join(" ")} Knocked down by ${lostName}! The referee stops the bout. Recovered to ${c.hp} HP and 100% stamina.`);
+  }
+
+  act.round = (act.round || 1) + 1;
+  const cycle = ["jab", "heavy", "guard"];
+  const nextIntent = cycle[(act.round + notes.length) % 3];
+  act.intent = nextIntent;
+  const teleMsg = {
+    jab: "Next stance: winding up a Quick Punch.",
+    heavy: "Next stance: telegraphing a Heavy Haymaker - Dodge or Block!",
+    guard: "Next stance: tight High Guard - break it with Heavy Kick!",
+  }[nextIntent];
+  return done(
+    `${notes.join(" ")} You: ${c.hp}/${c.max_hp} HP, ${c.stamina}% stamina, Combo ${c.combo}. ` +
+    `${act.name}: ${act.hp}/${act.max_hp} HP. ${teleMsg}`);
+}
+
+function trainGym() {
+  const c = combatState();
+  if (c.active) return no("Finish your active fight first.");
+  if (c.stamina < 15) return no("Too tired to spar! Brew coffee or Rest & Heal first.");
+  c.stamina -= 15;
+  const leveled = applyCombatXp(20);
+  sfx("whoosh"); sfx("punch", 100);
+  if (leveled) sfx("fanfare", 350);
+  return done(leveled
+    ? `Workout paid off! LEVEL UP to Fighter Level ${c.level} (${c.max_hp} max HP)!`
+    : `Great gym workout! +20 XP (XP ${c.xp}/${c.level * 100}, stamina ${c.stamina}%).`);
+}
+
+function restCombat() {
+  const c = combatState();
+  if (c.active) {
+    const name = c.active.name;
+    c.active = null; c.combo = 0; c.losses += 1;
+    c.hp = c.max_hp; c.stamina = 100;
+    sfx("fight_bell");
+    return done(`Threw in the towel against ${name} and rested back to full ${c.hp} HP and 100% stamina.`);
+  }
+  c.hp = c.max_hp; c.stamina = 100;
+  sfx("chime");
+  return done(`Rested and stretched! Full ${c.hp}/${c.max_hp} HP and 100% stamina ready.`);
+}
+
+function buyCombatGear(item) {
+  if (!notHandcuffed()) return false;
+  const c = combatState();
+  if ((c.gear || []).includes(item.id)) return no(`You already own ${item.name}.`);
+  if (tooDear(item.name, item.price)) return false;
+  data.money -= item.price;
+  if (!c.gear) c.gear = [];
+  c.gear.push(item.id);
+  if (item.id === "mma_belt") {
+    c.max_hp += 25;
+    c.hp = Math.min(c.max_hp, c.hp + 25);
+  }
+  sfx("cash"); sfx("chime", 250);
+  return done(`Equipped ${item.name} for ${money(item.price)}! ${money(data.money)} cash left.`);
+}
+
+// ---------------------------------------------------------------- plane
+function refreshPlane() {
+  if (!data.plane) data.plane = { owned: true, name: "SkyRunner Prop Plane", fuel: 100, flights: 0, air_km: 0 };
+  const p = data.plane, here = data.city;
+  setText("plane-title", `${p.name} (${here} Airfield)`);
+  setText("plane-info", `Owned immediately: Yes. Current airfield: ${here}. Aviation fuel: ${Math.round(p.fuel)}%. Flights flown: ${p.flights}, Air distance: ${p.air_km.toFixed(1)} km.`);
+  syncButtons($("plane-actions"), [
+    ["plane-start", "Start plane engine", startPlaneEngine],
+    ["plane-refuel", "Refuel plane to 100%", refuelPlane],
+  ]);
+  const dests = Object.keys(CITIES).filter(c => c !== here).sort((a, b) => cityDistance(here, a) - cityDistance(here, b));
+  const items = [];
+  for (const d of dests) {
+    const km = cityDistance(here, d);
+    const fuelNeed = Math.max(4, Math.round(km * 2.2));
+    const cargoPay = Math.round(km * 150);
+    items.push(["fly-" + d, `Fly to ${d} (${km} km, uses ${fuelNeed}% fuel)`, () => flyPlane(d, false)]);
+    items.push(["cargo-" + d, `Fly Air Cargo to ${d} (${km} km, pays ${money(cargoPay)})`, () => flyPlane(d, true)]);
+  }
+  syncButtons($("plane-list"), items);
+}
+
+function startPlaneEngine() {
+  sfx("plane_start");
+  say(`You prime the throttle and start your ${data.plane.name} propeller engine at ${data.city} Airfield.`);
+  return true;
+}
+
+function refuelPlane() {
+  const p = data.plane;
+  const need = Math.max(0, 100 - p.fuel);
+  if (need < 0.5) return no("Your plane already has 100% aviation fuel.");
+  const cost = Math.round(need * PLANE_DEF.fuel_price_per_pct * 100) / 100;
+  if (tooDear("Aviation fuel", cost)) return false;
+  data.money -= cost;
+  p.fuel = 100;
+  if (snd()) Sfx.glug();
+  sfx("cash", 400);
+  return done(`Plane refueled to 100% for ${money(cost)}.`);
+}
+
+function flyPlane(dest, cargo = false) {
+  if (trip) return no("Finish your road delivery before taking off in your plane.");
+  if (!notHandcuffed()) return false;
+  const here = data.city;
+  if (dest === here || !CITIES[dest]) return no(`You are already in ${here}.`);
+  const p = data.plane;
+  const km = cityDistance(here, dest);
+  const fuelNeed = Math.max(4, Math.round(km * 2.2));
+  if (p.fuel < fuelNeed) return no(`Not enough aviation fuel for ${dest} (${fuelNeed}% needed). Tap Refuel plane first.`);
+  p.fuel = Math.round((p.fuel - fuelNeed) * 10) / 10;
+  p.flights = (p.flights || 0) + 1;
+  p.air_km = Math.round((p.air_km + km) * 10) / 10;
+  data.city = dest;
+  if (data.home.inside && activeHome().city !== dest) {
+    data.home.inside = false;
+    data.home.room = 0;
+  }
+  let payMsg = "";
+  if (cargo) {
+    const pay = Math.round(km * 150);
+    data.money += pay;
+    data.stats.earned += pay;
+    payMsg = ` Air Cargo delivered for ${money(pay)}!`;
+  }
+  newJobs();
+  Sfx.hush("room");
+  sfx("plane_takeoff");
+  sfx("plane_cruise", 1800);
+  sfx("plane_land", 3400);
+  if (cargo) sfx("cash", 4200);
+  setTimeout(() => { if (snd() && !trip) Sfx.scene("room", PLACE_SOUNDS[dest] || "outdoors"); }, 5000);
+  return done(`Cleared for takeoff! Flew ${km} km from ${here} to ${dest} in your ${p.name}.${payMsg} Fuel left: ${p.fuel}%.`);
 }
 
 // ---------------------------------------------------------------- work

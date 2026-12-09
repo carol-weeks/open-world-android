@@ -32,7 +32,7 @@ function load() {
     return base;
   }
   for (const k in base) if (!(k in d)) d[k] = base[k];
-  for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law"]) {
+  for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law", "plane", "combat"]) {
     for (const k in base[sec]) if (!(k in d[sec])) d[sec][k] = base[sec][k];
   }
   return d;
@@ -98,7 +98,7 @@ function keepAwake(on) {
 const snd = () => data.settings.sounds;
 
 // ---------------------------------------------------------------- pages
-const PAGE_SOUNDS = ["jobs", "store", "bank", "friends", "garage", "school", "jail", "court", "map"];
+const PAGE_SOUNDS = ["jobs", "store", "mall", "combat", "plane", "bank", "friends", "garage", "school", "jail", "court", "map"];
 function show(name, announce = true) {
   page = name;
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== "page-" + name; });
@@ -127,8 +127,8 @@ function show(name, announce = true) {
 
 function refreshAll() {
   $("money-line").textContent = money(data.money);
-  refreshJobs(); refreshGarage(); refreshMap(); refreshStats(); updateHud();
-  refreshHome(); refreshStore(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool();
+  refreshJobs(); refreshGarage(); refreshPlane(); refreshMap(); refreshStats(); updateHud();
+  refreshHome(); refreshStore(); refreshMall(); refreshCombat(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool();
   $("no-job").hidden = !!trip;
   $("controls").hidden = !trip || trip.outside;
   $("more-controls").hidden = !trip || trip.outside;
@@ -356,11 +356,14 @@ function drawMap() {
 }
 
 function refreshStats() {
-  const s = data.stats;
+  const s = data.stats, p = data.plane || {}, c = data.combat || {};
   const rank = ["Rookie", "Driver", "Road Pro", "Highway Legend", "Trucking Tycoon"][Math.min(4, Math.floor(s.deliveries / 8))];
+  const champ = c.champion ? " Open World Champion." : "";
   $("stats-text").textContent =
     `Driver ${data.driver}, rank ${rank}. Money ${money(data.money)}. Deliveries ${s.deliveries}, on time ${s.on_time}. ` +
-    `Distance driven ${s.km.toFixed(1)} km. Total earned ${money(s.earned)}. Speeding fines ${money(s.fines)}. ` +
+    `Distance driven ${s.km.toFixed(1)} km. Plane flights ${p.flights || 0} (${(p.air_km || 0).toFixed(1)} km). ` +
+    `Combat level ${c.level || 1} (${c.wins || 0} wins, ${c.losses || 0} losses, HP ${c.hp || 100}/${c.max_hp || 100}).${champ} ` +
+    `Total earned ${money(s.earned)}. Speeding fines ${money(s.fines)}. ` +
     `Crashes ${s.crashes}. ${infoLaw()} Arrests ${data.law.arrests}. Vehicles owned: ${data.owned.map(i => TRUCKS[i].name).join(", ")}.`;
 }
 
