@@ -25,11 +25,6 @@ All sound assets in this directory are mastered from Creative Commons Zero (CC0 
 - `ding.wav`: `free-sfx-library` (`soundkit/sfx/bright-bell-chime.wav`, CC0 1.0).
 - `warning.wav`: `free-sfx-library` (`plinkfx/alert/warning-1.wav`, CC0 1.0).
 - `menu_click.wav`: `free-sfx-library` (`soundkit/sfx/soft-ui-button-click.wav`, CC0 1.0).
-- `footstep.wav`: `free-sfx-library` (`jinglescript-sfx/footstep-concrete.wav`, CC0 1.0).
-- `door_open.wav`, `door_close.wav`: `free-sfx-library` (`plinkfx/mechanic/door-open-1.wav` and `door-close-1.wav`, CC0 1.0).
-- `door_lock.wav`, `door_unlock.wav`: `free-sfx-library` (`80-CC0-RPG-SFX/lock_01.ogg` and `100-CC0-wood-metal-SFX/lock_open_01.ogg`, CC0 1.0).
-- `indoor_step.wav`: `free-sfx-library` (`jinglescript-sfx/footstep-wood-1.wav`, CC0 1.0).
-- `couch_sit.wav`: `free-sfx-library` (`jinglescript-sfx/cloth-1.wav`, CC0 1.0).
 - `tv_on.wav`: `free-sfx-library` (`kenney-interface-sounds/switch_001.wav`, CC0 1.0) and Wikimedia Commons `File:Bauchamp - noise and tv.ogg` (CC0).
 - `computer_on.wav`: `free-sfx-library` (`switch_001.wav`, `NazdyNate - Computer Monitor 1.wav`, and `fs-447909-keyboard-typing.ogg`, CC0 1.0).
 - `smoke.wav`: Wikimedia Commons `File:Son d'ouverture, d'allumage et de fermeture d'un briquet Zippo.ogg` (CC BY-SA 3.0) and `free-sfx-library` (`soundkit/sfx/breath-whoosh.wav`, CC0 1.0).
@@ -37,14 +32,10 @@ All sound assets in this directory are mastered from Creative Commons Zero (CC0 
 - `wedding_bells.wav`: Wikimedia Commons `File:Samariter Church Bell I (Es).ogg` (CC BY-SA 4.0).
 - `handcuffs.wav`: `free-sfx-library` (`bb - Smol Mechanisms (May 2021)/Ratchet Harsh 1.wav` and `Ratchet Muted 1.wav`, CC0 1.0).
 - `handcuff_unlock.wav`: `free-sfx-library` (`100-CC0-wood-metal-SFX/keys_01.ogg` and `lock_open_01.ogg`, CC0 1.0).
-- `car_breakin.wav`: `free-sfx-library` (`100-CC0-wood-metal-SFX/metal_open_01.ogg`, `sfx-kit/mechanical/mechanical-latch-heavy.wav`, and `75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg`, CC0 1.0).
 - `hotwire.wav`: `free-sfx-library` (`sfx-kit/digital/digital-static.wav` and `plinkfx/vehicle/engine-start-1.wav`, CC0 1.0).
 - `car_alarm.wav`: `free-sfx-library` (`plinkfx/alert/alarm-1.wav`, CC0 1.0).
-- `jail_door.wav`: `free-sfx-library` (`100-CC0-wood-metal-SFX/metal_slam_01.ogg`, `jinglescript-sfx/metal-clang.wav`, and `sfx-kit/mechanical/mechanical-lock-heavy.wav`, CC0 1.0).
-- `gavel.wav`: `free-sfx-library` (`100-CC0-wood-metal-SFX/wood_hammer_01.ogg` and `wood_hit_02.ogg`, CC0 1.0).
 - `siren.wav`: Wikimedia Commons `File:American police siren i.ogg` (Public Domain).
 - `pass_whoosh.wav`: `free-sfx-library` (`sfx-kit/whooshes/whoosh-fast-medium.wav`, CC0 1.0).
-- `lease_sign.wav`: `free-sfx-library` (`sfx-kit/writing-and-drawing/writing-pen-write.wav` and `100-CC0-wood-metal-SFX/keys_01.ogg`, CC0 1.0).
 - `job_hired.wav`: `free-sfx-library` (`jinglescript-sfx/book-place.wav` and `sfx-kit/notifications/notification-success-ding-ding.wav`, CC0 1.0).
 - `bank_open.wav`: `free-sfx-library` (`sfx-kit/mechanical/mechanical-lock-heavy.wav` and `sfx-kit/notifications/notification-success-chime.wav`, CC0 1.0).
 - `bank_denied.wav`: `free-sfx-library` (`sfx-kit/notifications/notification-error-clear.wav`, CC0 1.0).
@@ -53,3 +44,12 @@ All sound assets in this directory are mastered from Creative Commons Zero (CC0 
 - `phone_ring.wav`: `free-sfx-library` (`sfx-kit/phone/phone-ring-modern.wav`, CC0 1.0).
 - `phone_text.wav`: `free-sfx-library` (`sfx-kit/notifications/notification-message-in-clear.wav`, CC0 1.0).
 - `phone_hangup.wav`: `free-sfx-library` (`sfx-kit/notifications/notification-message-out-clear.wav`, CC0 1.0).
+
+## Kenney sounds
+
+From Kenney (www.kenney.nl), CC0 1.0. A number on the end of a name is another recording of the same sound.
+
+- Impact Sounds pack: `footstep*.wav` (concrete), `grass_step*.wav`, `indoor_step*.wav` (wood), `carpet_step*.wav`, `gavel*.wav`.
+- RPG Audio pack: `door_open*.wav`, `door_close*.wav`, `door_lock.wav`, `door_unlock.wav`, `cab_open.wav`, `couch_sit.wav`, `lease_sign.wav`.
+- Both packs: `cab_close*.wav`, `car_breakin.wav`, `jail_door.wav`.
+- `crash*.wav`: Impact Sounds metal and glass layered over the crash listed above.

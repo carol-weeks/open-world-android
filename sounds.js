@@ -76,9 +76,21 @@ window.Sfx = (() => {
   }
 
   // ---- recordings -----------------------------------------------------
-  const NAMES = ["air_brake", "bank_atm", "bank_denied", "bank_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "cash", "chime", "computer_on", "couch_sit", "crash", "ding", "door_close", "door_lock", "door_open", "door_unlock", "drink", "drink_open", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "flash", "footstep", "gavel", "gear", "glug", "handcuff_unlock", "handcuffs", "horn", "hotwire", "indicator_off", "indicator_on", "indoor_step", "jail_door", "job_hired", "lease_sign", "lorry_beside", "menu_click", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "rumble", "siren", "smoke", "tv_on", "warning", "wedding_bells"];
+  const NAMES = ["air_brake", "bank_atm", "bank_denied", "bank_open", "cab_close", "cab_close_2", "cab_close_3", "cab_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "carpet_step", "carpet_step_2", "carpet_step_3", "cash", "chime", "computer_on", "couch_sit", "crash", "crash_2", "crash_3", "ding", "door_close", "door_close_2", "door_close_3", "door_close_4", "door_lock", "door_open", "door_open_2", "door_unlock", "drink", "drink_open", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "flash", "footstep", "footstep_2", "footstep_3", "footstep_4", "footstep_5", "gavel", "gavel_2", "gavel_3", "gear", "glug", "grass_step", "grass_step_2", "grass_step_3", "grass_step_4", "grass_step_5", "handcuff_unlock", "handcuffs", "horn", "hotwire", "indicator_off", "indicator_on", "indoor_step", "indoor_step_2", "indoor_step_3", "indoor_step_4", "indoor_step_5", "jail_door", "job_hired", "lease_sign", "lorry_beside", "menu_click", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "rumble", "siren", "smoke", "tv_on", "warning", "wedding_bells"];
   const bufs = {};
   let loading = false;
+  // Some sounds have several recordings (footstep, footstep_2, ...). Pick one at random,
+  // never the same one twice running, so walking does not sound like a machine.
+  const takes = {}, lastTake = {};
+  for (const n of NAMES) {
+    const base = n.replace(/_\d+$/, "");
+    (takes[base] = takes[base] || []).push(n);
+  }
+  function pick(name) {
+    const fresh = (takes[name] || [name]).filter(n => bufs[n] && n !== lastTake[name]);
+    if (!fresh.length) return name;
+    return lastTake[name] = fresh[Math.floor(Math.random() * fresh.length)];
+  }
   function loadAll() {
     if (loading || !ctx) return;
     loading = true;
@@ -91,6 +103,7 @@ window.Sfx = (() => {
 
   function play(name, pan = 0, vol = 0.75) {
     if (!enabled || !ac()) return false;
+    name = pick(name);
     if (!bufs[name]) return false;
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = bufs[name];

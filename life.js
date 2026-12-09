@@ -120,7 +120,7 @@ function toggleInside() {
   if (h.locked) { sfx("door_lock"); return no("The door is locked! Unlock the door first."); }
   h.inside = !h.inside;
   h.room = 0;
-  sfx("door_open"); sfx("indoor_step", 420); sfx("door_close", 760);
+  sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
   return done(h.inside ? `You step inside ${activeHome().name} and close the door.`
                        : "You step outside onto the porch. Lock your door before leaving to drive!");
 }
@@ -129,7 +129,9 @@ function walkRoom() {
   const h = data.home;
   if (!h.inside) return no("Unlock and enter your home first to walk through the rooms.");
   h.room = (h.room + 1) % HOME_ROOMS.length;
-  sfx("indoor_step");
+  // Soft carpet in the living room, wooden floor in the others.
+  if (HOME_ROOMS[h.room] === "Living Room") { sfx("carpet_step"); sfx("carpet_step", 380); }
+  else { sfx("indoor_step"); sfx("indoor_step", 380); }
   return done(`Walked into the ${HOME_ROOMS[h.room]}.`);
 }
 
@@ -693,7 +695,7 @@ function toggleCab() {
   if (!t.outside && t.speed >= 1) return no("Stop before getting out. Tap Brake.");
   if (t.refuelling > 0) return no("Wait for the fuel to finish.");
   t.outside = !t.outside;
-  sfx("door_open"); sfx("door_close", 450);
+  sfx("cab_open"); if (t.outside) sfx("footstep", 500); sfx("cab_close", 850);
   if (t.outside) { t.walkX = -1; t.walkY = 0; Sfx.engineOff(); }
   refreshAll();
   $(t.outside ? "w-in" : "c-faster").focus();
@@ -703,7 +705,11 @@ function toggleCab() {
 function walkAround(dx, dy) {
   if (!driving()) return;
   const [moved, pan, msg] = trip.walk(dx, dy);
-  if (moved) sfx("footstep", 0, pan);
+  if (moved) {
+    // The passenger side is the grass beside the road; everywhere else is tarmac.
+    if (trip.walkX > 0) { sfx("grass_step", 0, pan); sfx("grass_step", 420, pan); }
+    else { sfx("footstep", 0, pan); sfx("footstep", 380, pan); }
+  }
   say(msg);
 }
 function tryPass() {
