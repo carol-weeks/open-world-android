@@ -77,7 +77,7 @@ window.Sfx = (() => {
   }
 
   // ---- recordings -----------------------------------------------------
-  const NAMES = ["air_brake", "applause", "arena_cheer", "bank_atm", "bank_denied", "bank_open", "block", "block_2", "cab_close", "cab_close_2", "cab_close_3", "cab_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "carpet_step", "carpet_step_2", "carpet_step_3", "cash", "chime", "coffee_brew", "coffee_pour", "computer_on", "computer_on_2", "computer_on_3", "couch_sit", "crash", "crash_2", "crash_3", "ding", "dog_bark", "dog_bark_2", "door_close", "door_close_2", "door_close_3", "door_close_4", "door_lock", "door_open", "door_open_2", "door_unlock", "drink", "drink_open", "eat_meal", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "fight_bell", "flash", "footstep", "footstep_2", "footstep_3", "footstep_4", "footstep_5", "fridge_close", "fridge_open", "gavel", "gavel_2", "gavel_3", "gear", "glug", "grass_step", "grass_step_2", "grass_step_3", "grass_step_4", "grass_step_5", "grocery_scan", "handcuff_unlock", "handcuffs", "heavy_hit", "horn", "hotwire", "hurt", "hurt_2", "indicator_off", "indicator_on", "indoor_step", "indoor_step_2", "indoor_step_3", "indoor_step_4", "indoor_step_5", "jail_door", "job_hired", "kick", "kick_2", "ko_hit", "lease_sign", "lorry_beside", "mall_food_court", "menu_click", "outdoors", "outdoors_2", "page_bank", "page_combat", "page_court", "page_friends", "page_garage", "page_jail", "page_jobs", "page_mall", "page_map", "page_plane", "page_school", "page_store", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "place_beach", "place_city", "place_city_2", "place_desert", "place_farm", "place_farm_2", "place_forest", "place_forest_2", "place_harbor", "place_lake", "place_mountain", "place_stream", "plane_cruise", "plane_land", "plane_start", "plane_takeoff", "punch", "punch_2", "punch_3", "rain", "room_desk", "room_desk_2", "room_hall", "room_kitchen", "room_kitchen_2", "room_living", "room_living_2", "room_living_3", "rumble", "seat_belt", "shopping_bag", "siren", "skid", "skid_2", "smoke", "thunder", "thunder_2", "tv_on", "warning", "wedding_bells", "whoosh", "whoosh_2"];
+  const NAMES = ["air_brake", "applause", "arena_cheer", "bank_atm", "bank_denied", "bank_open", "block", "block_2", "cab_close", "cab_close_2", "cab_close_3", "cab_open", "car_alarm", "car_beside", "car_breakin", "car_horn", "carpet_step", "carpet_step_2", "carpet_step_3", "cash", "chime", "coffee_brew", "coffee_pour", "computer_on", "computer_on_2", "computer_on_3", "couch_sit", "crash", "crash_2", "crash_3", "ding", "dog_bark", "dog_bark_2", "door_close", "door_close_2", "door_close_3", "door_close_4", "door_lock", "door_open", "door_open_2", "door_unlock", "drink", "drink_open", "eat_meal", "engine_car", "engine_chevy", "engine_corvette", "engine_ford", "engine_idle", "engine_rev", "engine_sport", "engine_start", "engine_start_car", "fanfare", "fight_bell", "fingerprint_denied", "fingerprint_scan", "flash", "footstep", "footstep_2", "footstep_3", "footstep_4", "footstep_5", "fridge_close", "fridge_open", "gavel", "gavel_2", "gavel_3", "gear", "glug", "grass_step", "grass_step_2", "grass_step_3", "grass_step_4", "grass_step_5", "grocery_scan", "handcuff_unlock", "handcuffs", "heavy_hit", "horn", "hotwire", "hurt", "hurt_2", "indicator_off", "indicator_on", "indoor_step", "indoor_step_2", "indoor_step_3", "indoor_step_4", "indoor_step_5", "jail_door", "job_hired", "kick", "kick_2", "ko_hit", "lease_sign", "lorry_beside", "mall_food_court", "menu_click", "outdoors", "outdoors_2", "page_bank", "page_combat", "page_court", "page_friends", "page_garage", "page_jail", "page_jobs", "page_mall", "page_map", "page_plane", "page_school", "page_store", "pass_whoosh", "phone_dial", "phone_hangup", "phone_ring", "phone_text", "place_beach", "place_city", "place_city_2", "place_desert", "place_farm", "place_farm_2", "place_forest", "place_forest_2", "place_harbor", "place_lake", "place_mountain", "place_stream", "plane_cruise", "plane_land", "plane_start", "plane_takeoff", "punch", "punch_2", "punch_3", "rain", "room_desk", "room_desk_2", "room_hall", "room_kitchen", "room_kitchen_2", "room_living", "room_living_2", "room_living_3", "rumble", "seat_belt", "shopping_bag", "siren", "skid", "skid_2", "smoke", "thunder", "thunder_2", "tv_on", "warning", "wedding_bells", "whoosh", "whoosh_2"];
   const bufs = {};
   let loading = false;
   // Some sounds have several recordings (footstep, footstep_2, ...). Pick one at random,
@@ -92,12 +92,22 @@ window.Sfx = (() => {
     if (!fresh.length) return name;
     return lastTake[name] = fresh[Math.floor(Math.random() * fresh.length)];
   }
+  const chans = {}, pendingScenes = {};
   function loadAll() {
     if (loading || !ctx) return;
     loading = true;
     for (const n of NAMES) {
       fetch(`sounds/${n}.wav`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); })
-        .then(a => ctx.decodeAudioData(a)).then(b => { bufs[n] = b; })
+        .then(a => ctx.decodeAudioData(a)).then(b => {
+          bufs[n] = b;
+          const base = n.replace(/_\d+$/, "");
+          for (const chan of Object.keys(pendingScenes)) {
+            const pend = pendingScenes[chan];
+            if (pend && pend.name === base && !chans[chan]) {
+              scene(chan, pend.name, pend.vol, pend.loop);
+            }
+          }
+        })
         .catch(() => console.error("sound missing: " + n));
     }
   }
@@ -111,27 +121,48 @@ window.Sfx = (() => {
     g.gain.value = vol;
     s.connect(g).connect(out(pan));
     s.start();
-    if (name === "rain") chans.weather = s;
     return true;
   }
 
-  // Background sounds. Each channel plays one at a time: a new one replaces the old one.
-  const chans = {};
+  // Constant background soundscapes (buildings, home rooms, weather, natural scapes).
   function hush(chan) {
-    if (!chans[chan]) return;
-    try { chans[chan].stop(); } catch (e) { /* already finished */ }
+    delete pendingScenes[chan];
+    const prev = chans[chan];
+    if (!prev) return;
     delete chans[chan];
+    try { (prev.src || prev).stop(); } catch (e) { /* already finished */ }
   }
-  function scene(chan, name, vol = 0.6) {
-    hush(chan);
+  function scene(chan, name, vol = 0.36, loop = true) {
     if (!enabled || !ac()) return;
-    name = pick(name);
-    if (!bufs[name]) return;
-    const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = bufs[name]; g.gain.value = vol;
+    const active = chans[chan];
+    if (loop && active && active.loop && active.baseName === name) {
+      if (Math.abs(active.vol - vol) > 0.02) {
+        active.vol = vol;
+        active.gain.gain.setTargetAtTime(vol, ctx.currentTime, 0.15);
+      }
+      return;
+    }
+    hush(chan);
+    const picked = pick(name);
+    if (!bufs[picked]) {
+      if (loop) pendingScenes[chan] = { name, vol, loop };
+      return;
+    }
+    const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;
+    s.buffer = bufs[picked];
+    s.loop = !!loop;
+    if (loop) {
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.18);
+    } else {
+      g.gain.value = vol;
+    }
     s.connect(g).connect(master);
     s.start();
-    chans[chan] = s;
+    chans[chan] = { src: s, gain: g, baseName: name, vol, loop: !!loop };
+    s.onended = () => {
+      if (chans[chan] && chans[chan].src === s) delete chans[chan];
+    };
   }
 
   // ---- engine ---------------------------------------------------------
@@ -191,7 +222,7 @@ window.Sfx = (() => {
 
   return {
     unlock() { ac(); },
-    setEnabled(v) { enabled = v; if (!v) { engineOff(); hush("room"); } },
+    setEnabled(v) { enabled = v; if (!v) { engineOff(); hush("room"); hush("zone"); hush("weather"); } },
     setVibrate(v) { vibrate = v; },
     tone, engine, engineOff, buzz, play, scene, hush,
     loaded() { return NAMES.filter(n => bufs[n]).length + " of " + NAMES.length; },

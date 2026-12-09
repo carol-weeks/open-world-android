@@ -34,12 +34,12 @@ function sfx(name, delay = 0, pan = 0) {
   else Sfx.play(name, pan);
 }
 const ROOM_SOUNDS = ["room_hall", "room_living", "room_desk", "room_kitchen"];
-// The sound of where you are: a room at home, or outdoors.
+// Constant looping soundscape of where you are: a room at home, or town natural scape.
 function roomSound(delay) {
   const start = JSON.stringify([data.home.inside, data.home.room]);
   setTimeout(() => {
     if (!snd() || trip || start !== JSON.stringify([data.home.inside, data.home.room])) return;
-    Sfx.scene("room", data.home.inside ? ROOM_SOUNDS[data.home.room] : PLACE_SOUNDS[data.city] || "outdoors");
+    Sfx.scene("room", data.home.inside ? ROOM_SOUNDS[data.home.room] : PLACE_SOUNDS[data.city] || "outdoors", 0.36, true);
   }, delay);
 }
 function done(msg, ok = true) { save(); refreshAll(); say(msg); return ok; }
@@ -68,7 +68,9 @@ function refreshHome() {
   setText("home-title", hasResidence() ? `Home: ${cur.name}` : "Home: none yet");
   setText("home-info",
     (hasResidence() ? "" : "You have no home yet. The Starter Apartment costs $350. ") +
-    `You are ${h.inside ? "inside, in the " + HOME_ROOMS[h.room] : "outside"}. Front door: ${h.locked ? "locked" : "unlocked"}. ` +
+    `You are ${h.inside ? "inside, in the " + HOME_ROOMS[h.room] : "outside"}. ` +
+    `Front door: ${h.locked ? "Locked (Biometric Fingerprint)" : "Unlocked (Fingerprint Verified)"}, ` +
+    `Fingerprint ID: ${h.fingerprint_enrolled ? "Enrolled" : "Not enrolled yet"}. ` +
     `Full-Size Kitchen: Coffee Pot (${inv.coffee || 0} coffee left) and Full-Size Fridge (${inv.groceries || 0} groceries, ${inv.drinks} cold drinks). ` +
     `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. Smokes: ${inv.smokes}.` +
     (mallOwned.length ? ` Mall gear: ${mallOwned.join(", ")}.` : "") +
@@ -76,7 +78,8 @@ function refreshHome() {
   const items = [];
   if (!h.apt_rented) items.push(["rent", `Rent Starter Apartment (${money(h.rent_due)})`, rentApartment]);
   items.push(
-    ["lock", h.locked ? "Unlock door" : "Lock door", toggleLock],
+    ["lock", h.locked ? "Scan Fingerprint to Unlock" : "Lock Door (Fingerprint)", toggleLock],
+    ["fingerprint", "Check Fingerprint Lock", checkFingerprintLock],
     ["door", h.inside ? "Step outside" : "Enter home", toggleInside],
     ["walk", "Walk to next room", walkRoom],
     ["coffee", `Brew coffee in Coffee Pot (${inv.coffee || 0} left)`, brewCoffee],
@@ -114,18 +117,39 @@ function rentApartment() {
   data.money -= rent;
   h.apt_rented = true;
   if (!h.owned.includes("apt")) h.owned.push("apt");
-  Object.assign(h, { active: "apt", inside: true, locked: true, room: 0 });
+  Object.assign(h, { active: "apt", inside: true, locked: true, fingerprint_enrolled: true, room: 0 });
   sfx("lease_sign");
-  return done(`Signed apartment lease for ${money(rent)} and got your keys! You are inside Starter Apartment with the door locked.`);
+  roomSound(1200);
+  return done(`Signed apartment lease for ${money(rent)} and enrolled your Biometric Fingerprint Smart Lock! You are inside Starter Apartment with the door locked.`);
 }
 
 function toggleLock() {
   const h = data.home;
-  if (!hasResidence()) return no("Rent the Starter Apartment first to get keys for your front door.");
+  if (!hasResidence()) {
+    sfx("fingerprint_denied");
+    return no("Rent the Starter Apartment first to enroll your front door fingerprint lock.");
+  }
+  h.fingerprint_enrolled = true;
   h.locked = !h.locked;
   sfx(h.locked ? "door_lock" : "door_unlock");
-  return done(h.locked ? "Door locked." + (h.inside ? "" : " Ready to head out and drive!")
-                       : "Door unlocked." + (h.inside ? " You can now step outside." : " You can now go in."));
+  if (snd()) Sfx.buzz([25, 35, 25]);
+  return done(h.locked
+    ? "Fingerprint confirmed! Front door smart lock engaged." + (h.inside ? "" : " Ready to head out and drive!")
+    : "Fingerprint verified! Smart lock unlocked." + (h.inside ? " You can now step outside." : " You can now go in."));
+}
+
+function checkFingerprintLock() {
+  const h = data.home;
+  if (!hasResidence()) {
+    sfx("fingerprint_denied");
+    return no("Rent the Starter Apartment or buy a house first to use the front door fingerprint lock.");
+  }
+  h.fingerprint_enrolled = true;
+  sfx("fingerprint_scan");
+  if (snd()) Sfx.buzz([25, 35, 25]);
+  const owner = (data.driver || "Owner").trim() || "Owner";
+  const st = h.locked ? "locked" : "unlocked";
+  return done(`Fingerprint verified for ${owner}! Biometric smart lock active on ${activeHome().name} front door (currently ${st}).`);
 }
 
 function toggleInside() {
@@ -133,13 +157,17 @@ function toggleInside() {
   if (trip) return no("Finish your drive first.");
   if (!hasResidence()) return no("Rent the Starter Apartment first before moving in!");
   if (!notHandcuffed()) return false;
-  if (h.locked) { sfx("door_lock"); return no("The door is locked! Unlock the door first."); }
+  if (h.locked) {
+    sfx("fingerprint_denied");
+    if (snd()) Sfx.buzz([90, 40, 90]);
+    return no("Access denied! Front door fingerprint lock is engaged. Scan your fingerprint to unlock first.");
+  }
   h.inside = !h.inside;
   h.room = 0;
   sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
   Sfx.hush("room"); roomSound(1700);
   return done(h.inside ? `You step inside ${activeHome().name} and close the door.`
-                       : "You step outside onto the porch. Lock your door before leaving to drive!");
+                       : "You step outside onto the porch. Lock your fingerprint smart door before leaving to drive!");
 }
 
 function walkRoom() {
@@ -164,7 +192,7 @@ function useFurniture(id) {
     return done("You sit down on your Leather Couch and relax. Feeling refreshed!");
   }
   if (id === "tv") { sfx("tv_on"); say("You switch on your 4K Smart TV and watch the Open World news and weather."); }
-  else { if (snd()) Sfx.scene("room", "computer_on", 0.7); say(`You sit at your Home Computer, check jobs in ${data.city}, and message friends.`); }
+  else { if (snd()) Sfx.play("computer_on", 0, 0.7); say(`You sit at your Home Computer, check jobs in ${data.city}, and message friends.`); }
   return true;
 }
 
@@ -224,11 +252,11 @@ function buyHome(hs) {
     sfx("cash");
     msg = `Congratulations! You bought ${hs.name} in ${hs.city}! `;
   }
-  Object.assign(h, { active: hs.id, inside: true, locked: true, room: 0 });
+  Object.assign(h, { active: hs.id, inside: true, locked: true, fingerprint_enrolled: true, room: 0 });
   data.city = hs.city;
   newJobs();
   roomSound(1200);
-  return done(msg + `You are now inside ${hs.name} with the front door locked.`);
+  return done(msg + `You are now inside ${hs.name} with the fingerprint door locked.`);
 }
 
 function parkedOrHome(what) {
@@ -260,12 +288,12 @@ function doDrink() {
 function homeDoorOk() {
   const h = data.home;
   if (h.inside) {
-    sfx("door_lock");
-    return no("You are still inside your home! On the Home screen, unlock your door, step outside, and lock it before leaving.");
+    sfx("fingerprint_denied");
+    return no("You are still inside your home! On the Home screen, scan your fingerprint to unlock, step outside, and lock it before leaving.");
   }
   if (!h.locked) {
     sfx("warning");
-    return no("Your front door is unlocked! Go to the Home screen and lock your door before leaving.");
+    return no("Your front door fingerprint lock is unlocked! Go to the Home screen and lock your door before leaving.");
   }
   return true;
 }
@@ -340,7 +368,7 @@ function walkMallArea() {
   data.mall_area = ((data.mall_area || 0) + 1) % MALL_AREAS.length;
   const area = MALL_AREAS[data.mall_area];
   sfx("indoor_step"); sfx("indoor_step", 380);
-  setTimeout(() => { if (snd()) Sfx.scene("room", area === "Food Court" ? "mall_food_court" : "page_mall", 0.55); }, 650);
+  setTimeout(() => { if (snd()) Sfx.scene("room", area === "Food Court" ? "mall_food_court" : "page_mall", 0.36, true); }, 650);
   return done(`Walked into the Mall ${area}.`);
 }
 
@@ -1189,7 +1217,6 @@ function toggleCab() {
   t.outside = !t.outside;
   sfx("cab_open"); if (t.outside) sfx("footstep", 500); sfx("cab_close", 850);
   if (!t.outside) sfx("seat_belt", 1500);
-  else if (!t.rain && !t.night) sfx("outdoors", 1500);
   if (t.outside) { t.walkX = -1; t.walkY = 0; Sfx.engineOff(); }
   refreshAll();
   $(t.outside ? "w-in" : "c-faster").focus();

@@ -35,6 +35,7 @@ function load() {
   for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law", "plane", "combat"]) {
     for (const k in base[sec]) if (!(k in d[sec])) d[sec][k] = base[sec][k];
   }
+  if (d.home.apt_rented || (d.home.owned && d.home.owned.length)) d.home.fingerprint_enrolled = true;
   return d;
 }
 
@@ -117,9 +118,16 @@ function show(name, announce = true) {
   if (name === "map") drawMap();
   if (name === "drive") resizeRoad();
   if (snd()) Sfx.click();
-  Sfx.hush("room");
-  if (snd() && PAGE_SOUNDS.includes(name)) Sfx.scene("room", "page_" + name, 0.5);
-  else if (name === "home" && announce) roomSound(300);
+  if (snd() && PAGE_SOUNDS.includes(name)) {
+    const sn = (name === "mall" && MALL_AREAS[(data.mall_area || 0) % MALL_AREAS.length] === "Food Court") ? "mall_food_court" : "page_" + name;
+    Sfx.scene("room", sn, 0.34, true);
+  } else if (name === "home" && announce) {
+    roomSound(250);
+  } else if (snd() && !trip && name !== "welcome") {
+    Sfx.scene("room", PLACE_SOUNDS[data.city] || "outdoors", 0.26, true);
+  } else {
+    Sfx.hush("room");
+  }
   const h = document.querySelector("#page-" + name + " h2");
   if (h && announce) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   window.scrollTo(0, 0);
@@ -405,6 +413,7 @@ function setSetting(key, value) {
   Sfx.setEnabled(data.settings.sounds);
   Sfx.setVibrate(data.settings.vibrate);
   if (key === "engine" && !value) Sfx.engineOff();
+  if (key === "sounds" && value && !trip) show(page, false);
   if (key === "speech" && !value) stopSpeech();
   save();
 }
@@ -559,20 +568,25 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// Rain is a recording that fades in and out, started again before it ends so it never stops.
+// Constant looping natural scapes (city, farm, highway region, or roadside outdoors) & weather.
 let rainTimer = 0, thunderTimer = 15, lastZone = "";
-// Street noise as you drive into a town, farm animals in a village.
 function zoneSounds() {
   const z = trip.zoneLabel(trip.pos);
-  if (z === lastZone) return;
   lastZone = z;
-  if (z === "town") Sfx.scene("zone", "place_city", 0.3);
-  else if (z === "village") Sfx.scene("zone", "place_farm", 0.3);
+  if (trip.outside && !trip.rain) {
+    Sfx.scene("zone", "outdoors", 0.38, true);
+  } else if (!trip.outside) {
+    if (z === "town") Sfx.scene("zone", "place_city", 0.22, true);
+    else if (z === "village") Sfx.scene("zone", "place_farm", 0.22, true);
+    else Sfx.scene("zone", PLACE_SOUNDS[data.city] || "outdoors", 0.18, true);
+  } else {
+    Sfx.hush("zone");
+  }
 }
 function weatherSounds(dt) {
-  if (!trip.rain) { rainTimer = 0; return; }
-  rainTimer -= dt; thunderTimer -= dt;
-  if (rainTimer <= 0) { Sfx.play("rain", 0, trip.outside ? 0.5 : 0.25); rainTimer = 6; }
+  if (!trip.rain) { Sfx.hush("weather"); rainTimer = 0; return; }
+  Sfx.scene("weather", "rain", trip.outside ? 0.42 : 0.22, true);
+  thunderTimer -= dt;
   if (thunderTimer <= 0) { Sfx.play("thunder", Math.random() * 1.4 - 0.7, 0.4); thunderTimer = 30 + Math.random() * 40; }
 }
 
@@ -954,7 +968,9 @@ function setupInput() {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       if (trip && !paused) { paused = true; $("i-pause").textContent = "Resume"; }
-      Sfx.engineOff(); stopSpeech(); save();
+      Sfx.engineOff(); Sfx.hush("room"); stopSpeech(); save();
+    } else if (!trip && page !== "welcome" && data) {
+      show(page, false);
     }
   });
   window.addEventListener("pagehide", save);

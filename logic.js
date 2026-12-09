@@ -176,7 +176,7 @@ function newSave() {
                 vibrate: true, large: false, contrast: false, autobrake: true,
                 traffic: 2, chatty: true },
     school: { lessons: [], written: false, cdl: false },
-    home: { owned: [], active: "apt", inside: false, locked: true, room: 0,
+    home: { owned: [], active: "apt", inside: false, locked: true, fingerprint_enrolled: false, room: 0,
             furniture: [], apt_rented: false, rent_due: 350 },
     employment: { hired: false, role_id: null, role_title: "", employer: "", pay: 0, shifts: 0 },
     bank: { opened: false, account_no: "", checking: 0, savings: 0, direct_deposit: true, history: [] },
