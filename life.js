@@ -778,7 +778,7 @@ function refreshWork() {
   const e = data.employment;
   setText("work-info", e.hired ? `You work as ${e.role_title} at ${e.employer}. ${money(e.pay)} per shift, ${e.shifts} shifts worked.`
                                : "You have no regular job. Choose one below to get hired.");
-  const items = e.hired ? [["shift", `Work a shift (${money(e.pay)})`, workShift]] : [];
+  const items = e.hired ? [["shift", `Work a shift (${money(degreePay(data, e.pay))})`, workShift]] : [];
   for (const r of EMPLOYMENT_ROLES) {
     if (e.role_id === r.id) continue;
     items.push([r.id, `${e.hired ? "Switch to" : "Get hired as"} ${r.title}`, () => getHired(r), `${r.employer}. ${r.desc}`]);
@@ -796,21 +796,21 @@ function getHired(r) {
 function workShift() {
   if (trip) return no("Finish your drive before working a shift.");
   if (!notHandcuffed()) return false;
-  const e = data.employment, b = data.bank;
+  const e = data.employment, b = data.bank, pay = degreePay(data, e.pay);
   e.shifts += 1;
-  data.stats.earned += e.pay;
+  data.stats.earned += pay;
   let where;
   if (b.opened && b.direct_deposit) {
-    b.checking += e.pay;
-    bankLog(`Payroll from ${e.employer}, plus ${money(e.pay)}`);
+    b.checking += pay;
+    bankLog(`Payroll from ${e.employer}, plus ${money(pay)}`);
     sfx("bank_atm");
     where = `deposited into your bank. Checking is now ${money(b.checking)}`;
   } else {
-    data.money += e.pay;
+    data.money += pay;
     sfx("cash");
     where = `paid in cash. You have ${money(data.money)}`;
   }
-  return done(`Completed shift as ${e.role_title}! ${money(e.pay)} ${where}.`);
+  return done(`Completed shift as ${e.role_title}! ${money(pay)} ${where}.`);
 }
 
 // ---------------------------------------------------------------- bank and phone

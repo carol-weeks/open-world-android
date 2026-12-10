@@ -28,6 +28,7 @@
   <button data-page="pregnancy">Pregnancy</button>
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
+  <button data-page="classes">Classes: Archery and College</button>
   <button data-page="garage">Garage</button>
   <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
@@ -227,6 +228,21 @@
     <div id="petstore-list" class="stack"></div>
   </section>
 
+  <section id="page-classes" hidden>
+    <h2>Classes: Archery Range and College</h2>
+    <p id="classes-info"></p>
+    <h3>Archery range</h3>
+    <p id="archery-info" aria-live="off"></p>
+    <div id="archery-classes" class="stack" role="group" aria-label="Archery classes"></div>
+    <div id="archery-shoot" class="stack" role="group" aria-label="Shoot"></div>
+    <h3>College</h3>
+    <p id="college-info"></p>
+    <div id="college-majors" class="stack" role="group" aria-label="College majors"></div>
+    <div id="college-actions" class="stack" role="group" aria-label="Your course"></div>
+    <h3 id="exam-question">Final exam: not started.</h3>
+    <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
+  </section>
+
   <section id="page-school" hidden>
     <h2>Driving School</h2>
     <p id="school-info"></p>
@@ -335,6 +351,9 @@
     <p>Sighted players can also swipe on the road: swipe up or down to change speed, left or right
        to change lanes. With a keyboard, use the arrow keys, Space to brake, H horn, R fuel,
        X to pass, O to get in or out, C for police, 1 to 7 for information and P to pause.</p>
+    <h3>New in 2.9.0: Classes</h3>
+    <p>Archery range: take five archery classes with a coach, from 10 meters up to 70 meters, or shoot a $15 practice end. Each end is 6 arrows. Before every arrow the coach tells you the wind. Choose Shoot aiming left, Shoot at center, or Shoot aiming right. You hear the bow, the arrow fly to the left or right and hit the target, and your score is spoken: 10 for a bullseye, down to 0 for a miss. Pass a class to unlock the next one.</p>
+    <p>College: choose a major (Business, Nursing, Computer Science, Education, or Criminal Justice). Each has 3 courses. Pay $1,500 tuition, attend 3 lectures, then take a 3-question final exam; get 2 right to pass. Review notes any time. Pass all 3 courses to graduate. Every degree makes each job shift pay 20 percent more.</p>
     <h3>New in 2.8.0</h3>
     <p>Notifications: friend requests, your daily streak, pregnancy updates, building and pets all show up on the Notifications screen.</p>
     <p>Friends: send friend requests, accept or decline the ones you get, and see everyone who has joined Open World.</p>
@@ -352,6 +371,8 @@
 <script src="sounds.js"></script>
 <script src="life.js"></script>
 <script src="life2.js"></script>
+<script src="classes_data.js"></script>
+<script src="classes.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

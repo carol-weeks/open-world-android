@@ -130,3 +130,15 @@ From Wikimedia Commons (CC0):
 - `alarm_clock.wav`: `File:Alarm Clock (Directory.Audio).mp3`. `alarm_clock_2.wav`: `File:Mechanical Clock Ring (Directory.Audio).mp3` (Yoo-toob-FX, directory.audio).
 - `life_playground.wav`: `File:209901 foongaz city-playground-boxhagenerplatz-berlin.wav` by foongaz.
 - `life_church_bells.wav`: `File:Schönheide Glockenweihe Januar 2013.flac` by Klaaschwotzer.
+
+## Classes: archery range and college (2.9.0)
+
+Real recordings only, mastered into 22050 Hz, 16-bit stereo PCM WAV.
+
+- `page_college.wav`: Wikimedia Commons `File:Ambient classroom mono.ogg` by rcrossley (Public Domain), made into a seamless loop.
+- `class_bell.wav`: Wikimedia Commons `File:Old school bell 1.ogg` by ezwa (Public Domain).
+- `class_writing.wav`: `free-sfx-library`, `lavender-cc0-sounds/bb - Books Paper Writing (Jan 2021)/Fine Felt Writing 1.wav` (CC0 1.0).
+- `class_book.wav`: `lavender-cc0-sounds/80-CC0-RPG-SFX/book_01.ogg` (CC0 1.0).
+- `archery_draw.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Course Fabric 1.wav` (CC0 1.0), the archer's sleeve as the string is drawn.
+- `archery_hit.wav`, `archery_hit_2.wav`, `archery_hit_3.wav`: `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_01.ogg`, `wood_hit_03.ogg`, `wood_hit_05.ogg` (CC0 1.0), an arrow striking the target boss.
+- The arrow's flight reuses `pass_whoosh.wav`, a miss reuses `grass_step.wav`.

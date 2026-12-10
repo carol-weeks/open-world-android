@@ -37,7 +37,7 @@ function load() {
   }
   for (const k in base) if (!(k in d)) d[k] = base[k];
   for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law", "plane", "combat",
-                     "friend_requests", "streak", "pregnancy", "pet_supplies", "routine"]) {
+                     "friend_requests", "streak", "pregnancy", "pet_supplies", "routine", "archery", "college"]) {
     for (const k in base[sec]) if (!(k in d[sec])) d[sec][k] = base[sec][k];
   }
   if (d.home.apt_rented || (d.home.owned && d.home.owned.length)) d.home.fingerprint_enrolled = true;
@@ -128,6 +128,8 @@ function show(name, announce = true) {
     Sfx.scene("room", sn, 0.34, true);
   } else if (snd() && !trip && (name === "pets" || name === "build")) {
     Sfx.scene("room", "page_" + name, name === "pets" ? 0.3 : 0.22, true);
+  } else if (snd() && !trip && name === "classes") {
+    Sfx.scene("room", "page_college", 0.2, true);
   } else if (name === "home" && announce) {
     roomSound(250);
   } else if (snd() && !trip && name !== "welcome") {
@@ -143,7 +145,7 @@ function show(name, announce = true) {
 function refreshAll() {
   $("money-line").textContent = money(data.money);
   refreshJobs(); refreshGarage(); refreshPlane(); refreshMap(); refreshStats(); updateHud();
-  refreshHome(); refreshStore(); refreshMall(); refreshCombat(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool(); refreshLife();
+  refreshHome(); refreshStore(); refreshMall(); refreshCombat(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool(); refreshLife(); refreshClasses();
   $("no-job").hidden = !!trip;
   $("controls").hidden = !trip || trip.outside;
   $("more-controls").hidden = !trip || trip.outside;
@@ -379,7 +381,9 @@ function refreshStats() {
     `Distance driven ${s.km.toFixed(1)} km. Plane flights ${p.flights || 0} (${(p.air_km || 0).toFixed(1)} km). ` +
     `Combat level ${c.level || 1} (${c.wins || 0} wins, ${c.losses || 0} losses, HP ${c.hp || 100}/${c.max_hp || 100}).${champ} ` +
     `Total earned ${money(s.earned)}. Speeding fines ${money(s.fines)}. ` +
-    `Crashes ${s.crashes}. ${infoLaw()} Arrests ${data.law.arrests}. Vehicles owned: ${data.owned.map(i => TRUCKS[i].name).join(", ")}.`;
+    `Crashes ${s.crashes}. ${infoLaw()} Arrests ${data.law.arrests}. Vehicles owned: ${data.owned.map(i => TRUCKS[i].name).join(", ")}. ` +
+    `Archery classes passed ${data.archery.passed}, best end ${data.archery.best}. ` +
+    `College credits ${data.college.credits}, degrees: ${data.college.degrees.join(", ") || "none yet"}.`;
 }
 
 // ---------------------------------------------------------------- settings

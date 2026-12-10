@@ -166,6 +166,9 @@ function grantMoney(d) {
   return dev ? "You are a developer of this game, so you were given $2,365,946. " : "You were given $50,467.49 to spend. ";
 }
 
+// 2.9.0 classes: the archery range and the college (rules in classes.js)
+function newArchery() { return { passed: 0, arrows: 0, bullseyes: 0, best: 0, ends: 0, end: null }; }
+function newCollege() { return { major: "", course: 0, lesson: 0, paid: false, exam: null, credits: 0, degrees: [], grades: [] }; }
 function newSave() {
   return {
     driver: "", grant: false, money: STARTING_MONEY, city: "Maple Ridge", owned: [0], truck: 0,
@@ -196,6 +199,7 @@ function newSave() {
     children: [], builds: [], pets: [], adopted_names: [], pet_alerts: [],
     pet_supplies: { food: 5, treats: 0, toy: 0, bed: 0, leash: 0, litter: 0 },
     routine: { day: "", done: [] },
+    archery: newArchery(), college: newCollege(),
   };
 }
 
