@@ -776,41 +776,61 @@ function flyPlane(dest, cargo = false) {
 // ---------------------------------------------------------------- work
 function refreshWork() {
   const e = data.employment;
-  setText("work-info", e.hired ? `You work as ${e.role_title} at ${e.employer}. ${money(e.pay)} per shift, ${e.shifts} shifts worked.`
-                               : "You have no regular job. Choose one below to get hired.");
+  setText("work-info", e.hired ? `You work as ${e.role_title} at ${e.employer}. ${money(degreePay(data, e.pay))} per shift, ${e.shifts} shifts worked.`
+                               : "You have no regular job. Choose one below to get hired. Earn college degrees on the Classes screen to unlock degree careers.");
   const items = e.hired ? [["shift", `Work a shift (${money(degreePay(data, e.pay))})`, workShift]] : [];
   for (const r of EMPLOYMENT_ROLES) {
     if (e.role_id === r.id) continue;
-    items.push([r.id, `${e.hired ? "Switch to" : "Get hired as"} ${r.title}`, () => getHired(r), `${r.employer}. ${r.desc}`]);
+    const eff = degreePay(data, r.pay), unlocked = hasDegreeForRole(data, r);
+    const verb = e.hired ? "Switch to" : "Get hired as";
+    if (!r.degree) {
+      items.push([r.id, `${verb} ${r.title} (${money(eff)})`, () => getHired(r), `${r.employer}. ${r.desc}`]);
+    } else if (unlocked) {
+      items.push([r.id, `Degree job: ${verb} ${r.title} (${money(eff)})`, () => getHired(r), `${r.employer}. ${r.desc}`]);
+    } else {
+      items.push([r.id, `Locked: ${r.title} (${money(eff)})`, () => getHired(r), `Needs ${r.degree}. ${r.employer}. ${r.desc}`]);
+    }
   }
   syncButtons($("work-list"), items);
 }
 
 function getHired(r) {
   if (!notHandcuffed()) return false;
+  if (!hasDegreeForRole(data, r)) {
+    const major = majorForDegree(r.degree);
+    const mname = major ? major.name : r.degree;
+    sfx("warning");
+    return no(`You need a ${r.degree} to get hired as a ${r.title}. Go to Classes and study ${mname} at Open World College to earn it.`);
+  }
   Object.assign(data.employment, { hired: true, role_id: r.id, role_title: r.title, employer: r.employer, pay: r.pay });
+  const eff = degreePay(data, r.pay);
   sfx("job_hired");
-  return done(`You're hired as a ${r.title} at ${r.employer}, paying ${money(r.pay)} per shift! You can now work shifts, and a bank will accept your job.`);
+  return done(`You're hired as a ${r.title} at ${r.employer}, paying ${money(eff)} per shift! You can now work shifts, and a bank will accept your job.`);
 }
 
 function workShift() {
   if (trip) return no("Finish your drive before working a shift.");
   if (!notHandcuffed()) return false;
   const e = data.employment, b = data.bank, pay = degreePay(data, e.pay);
+  const role = findRole(e.role_id);
   e.shifts += 1;
   data.stats.earned += pay;
+  const task = (role && role.tasks && role.tasks.length) ? role.tasks[(e.shifts - 1) % role.tasks.length] : "";
+  const delay = (role && role.sound) ? 500 : 0;
+  if (role && role.sound) sfx(role.sound);
   let where;
   if (b.opened && b.direct_deposit) {
     b.checking += pay;
     bankLog(`Payroll from ${e.employer}, plus ${money(pay)}`);
-    sfx("bank_atm");
+    sfx("bank_atm", delay);
     where = `deposited into your bank. Checking is now ${money(b.checking)}`;
   } else {
     data.money += pay;
-    sfx("cash");
+    sfx("cash", delay);
     where = `paid in cash. You have ${money(data.money)}`;
   }
-  return done(`Completed shift as ${e.role_title}! ${money(pay)} ${where}.`);
+  return done(task ? `Completed shift as ${e.role_title}! ${task} Earned ${money(pay)}, ${where}.`
+                   : `Completed shift as ${e.role_title}! ${money(pay)} ${where}.`);
 }
 
 // ---------------------------------------------------------------- bank and phone

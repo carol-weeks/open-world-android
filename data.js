@@ -275,6 +275,146 @@ const EMPLOYMENT_ROLES = [
   "employer": "Sonagroop Logistics",
   "pay": 320,
   "desc": "Haul freight between cities for $320 per shift with direct deposit."
+ },
+ {
+  "id": "elem_teacher",
+  "title": "Elementary School Teacher",
+  "employer": "Maple Ridge Elementary School",
+  "pay": 620,
+  "degree": "Bachelor of Arts in Education",
+  "sound": "class_bell",
+  "desc": "Teach reading, math, and inclusive lesson plans to young students for $620 per shift. Requires Bachelor of Arts in Education.",
+  "tasks": [
+   "You taught a phonics and reading lesson and checked in with every student.",
+   "You led hands-on math activities and reviewed student progress.",
+   "You ran a story circle and updated your class lesson plans for tomorrow."
+  ]
+ },
+ {
+  "id": "special_ed_teacher",
+  "title": "Special Education Teacher",
+  "employer": "Sunvale Inclusive Academy",
+  "pay": 720,
+  "degree": "Bachelor of Arts in Education",
+  "sound": "class_book",
+  "desc": "Guide IEP plans, braille literacy, and Universal Design classrooms for $720 per shift. Requires Bachelor of Arts in Education.",
+  "tasks": [
+   "You coached students in braille reading and adapted today's worksheet.",
+   "You updated an IEP plan with parents and ran small-group learning stations.",
+   "You set up tactile math tools and celebrated a student reaching their learning goal."
+  ]
+ },
+ {
+  "id": "accountant",
+  "title": "Staff Accountant",
+  "employer": "Lakeshore Accounting Partners",
+  "pay": 680,
+  "degree": "Bachelor of Business Administration",
+  "sound": "page_turn",
+  "desc": "Prepare balance sheets, budgets, and client payrolls for $680 per shift. Requires Bachelor of Business Administration.",
+  "tasks": [
+   "You balanced the monthly ledger and finalized a client's balance sheet.",
+   "You audited quarterly expenses and prepared a clean income statement.",
+   "You built a small-business budget and calculated loan interest savings."
+  ]
+ },
+ {
+  "id": "marketing_manager",
+  "title": "Marketing Manager",
+  "employer": "Cedar Falls Brand Group",
+  "pay": 780,
+  "degree": "Bachelor of Business Administration",
+  "sound": "computer_on",
+  "desc": "Lead product launches, target-market campaigns, and brand strategy for $780 per shift. Requires Bachelor of Business Administration.",
+  "tasks": [
+   "You launched a local ad campaign and grew customer reach across town.",
+   "You reviewed product pricing and presented a fresh brand strategy.",
+   "You analyzed target-market feedback and planned next month's promotion."
+  ]
+ },
+ {
+  "id": "registered_nurse",
+  "title": "Registered Nurse",
+  "employer": "Maple Ridge General Hospital",
+  "pay": 760,
+  "degree": "Bachelor of Science in Nursing",
+  "sound": "vitamins",
+  "desc": "Check vital signs, give safe medication, and care for hospital patients for $760 per shift. Requires Bachelor of Science in Nursing.",
+  "tasks": [
+   "You checked patient vital signs, verified medication doses, and updated charts.",
+   "You comforted patients on the recovery ward and coordinated care with doctors.",
+   "You completed safety rounds, monitored blood pressure, and prepared discharge notes."
+  ]
+ },
+ {
+  "id": "er_nurse",
+  "title": "Emergency Room Nurse",
+  "employer": "Ironport Trauma Center",
+  "pay": 880,
+  "degree": "Bachelor of Science in Nursing",
+  "sound": "baby_heartbeat",
+  "desc": "Handle urgent triage, critical patient care, and rapid response for $880 per shift. Requires Bachelor of Science in Nursing.",
+  "tasks": [
+   "You triaged incoming patients swiftly and kept the trauma bay ready.",
+   "You stabilized an emergency patient and assisted the ER physician.",
+   "You led rapid vital-sign checks and helped a family through an urgent visit."
+  ]
+ },
+ {
+  "id": "software_dev",
+  "title": "Software Developer",
+  "employer": "Ironport Tech Labs",
+  "pay": 820,
+  "degree": "Bachelor of Science in Computer Science",
+  "sound": "computer_on",
+  "desc": "Write programs, debug systems, and ship reliable software for $820 per shift. Requires Bachelor of Science in Computer Science.",
+  "tasks": [
+   "You wrote clean new code, ran the test suite, and fixed a tricky bug.",
+   "You debugged a slow service and shipped a smooth software update.",
+   "You reviewed pull requests and designed a new feature with your team."
+  ]
+ },
+ {
+  "id": "a11y_engineer",
+  "title": "Accessibility Engineer",
+  "employer": "Open World Digital Lab",
+  "pay": 900,
+  "degree": "Bachelor of Science in Computer Science",
+  "sound": "computer_on",
+  "desc": "Build screen-reader, braille, and keyboard-first apps for $900 per shift. Requires Bachelor of Science in Computer Science.",
+  "tasks": [
+   "You added clear alt text and verified full keyboard navigation on a web app.",
+   "You tested an app with screen readers and fixed focus traps for blind users.",
+   "You audited contrast, ARIA labels, and braille output for a new release."
+  ]
+ },
+ {
+  "id": "police_detective",
+  "title": "Police Detective",
+  "employer": "Maple Ridge Police Department",
+  "pay": 740,
+  "degree": "Bachelor of Science in Criminal Justice",
+  "sound": "page_turn",
+  "desc": "Investigate cases, protect constitutional rights, and keep towns safe for $740 per shift. Requires Bachelor of Science in Criminal Justice.",
+  "tasks": [
+   "You interviewed witnesses, followed Fourth Amendment rules, and logged key evidence.",
+   "You tracked down leads on a theft case and briefed the shift sergeant.",
+   "You advised a suspect of their Miranda rights and closed an active investigation."
+  ]
+ },
+ {
+  "id": "court_paralegal",
+  "title": "Courtroom Legal Specialist",
+  "employer": "Sunvale District Courthouse",
+  "pay": 800,
+  "degree": "Bachelor of Science in Criminal Justice",
+  "sound": "gavel",
+  "desc": "Prepare trial briefs, jury filings, and criminal defense research for $800 per shift. Requires Bachelor of Science in Criminal Justice.",
+  "tasks": [
+   "You prepared trial briefs and organized witness exhibits for the courtroom.",
+   "You researched constitutional precedent and assisted attorneys before jury selection.",
+   "You filed court motions on time and summarized today's verdict for the docket."
+  ]
  }
 ];
 const PHONE_CONTACTS = [

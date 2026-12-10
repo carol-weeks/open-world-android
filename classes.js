@@ -96,6 +96,13 @@ function archeryShoot(d, aim, rnd = Math.random) {
 // ---------------------------------------------------------------- college
 function findMajor(id) { return COLLEGE_MAJORS.find(m => m.id === id) || null; }
 function degreePay(d, pay) { return Math.round(pay * (1 + DEGREE_PAY_BONUS * ((d.college && d.college.degrees) || []).length)); }
+function findRole(id) { return typeof EMPLOYMENT_ROLES !== "undefined" ? (EMPLOYMENT_ROLES.find(r => r.id === id) || null) : null; }
+function degreeJobsFor(degree) { return typeof EMPLOYMENT_ROLES !== "undefined" ? EMPLOYMENT_ROLES.filter(r => r.degree === degree) : []; }
+function majorForDegree(degree) { return COLLEGE_MAJORS.find(m => m.degree === degree) || null; }
+function hasDegreeForRole(d, role) {
+  if (!role || !role.degree) return true;
+  return ((d.college && d.college.degrees) || []).includes(role.degree);
+}
 function listAnswers(answers) { return answers.map((a, i) => `${i + 1}: ${a}.`).join(" "); }
 function collegeStatus(d) {
   const c = d.college, m = findMajor(c.major);
@@ -190,7 +197,9 @@ function collegeAnswer(d, pos) {
   if (c.course >= m.courses.length) {
     c.degrees.push(m.degree);
     res.graduated = true;
-    res.msg += ` Congratulations, graduate! You earned your ${m.degree}. Every job shift now pays ${Math.round(DEGREE_PAY_BONUS * 100 * c.degrees.length)} percent more.`;
+    const unlocked = degreeJobsFor(m.degree).map(r => r.title).join(", ");
+    const jobsNote = unlocked ? ` New jobs unlocked on the Jobs screen: ${unlocked}.` : "";
+    res.msg += ` Congratulations, graduate! You earned your ${m.degree}.${jobsNote} Every job shift also pays ${Math.round(DEGREE_PAY_BONUS * 100 * c.degrees.length)} percent more.`;
   } else {
     res.msg += ` Next course: ${m.courses[c.course].name}. Pay tuition to start it.`;
   }
@@ -265,7 +274,10 @@ function answerExam(pos) {
   sfx(res.correct ? "chime" : "warning");
   if (res.graduated) {
     sfx("fanfare", 700); sfx("applause", 1200);
-    notify(`You graduated from Open World College with a ${data.college.degrees[data.college.degrees.length - 1]}!`, null);
+    const deg = data.college.degrees[data.college.degrees.length - 1];
+    const unlocked = degreeJobsFor(deg).map(r => r.title).join(", ");
+    const jobsNote = unlocked ? ` Unlocked jobs on the Jobs screen: ${unlocked}.` : "";
+    notify(`You graduated from Open World College with a ${deg}!${jobsNote}`, null);
   } else if (res.passed) {
     sfx("class_bell", 700);
     notify(data.college.grades[data.college.grades.length - 1].replace(":", " passed, grade") + ".", null);
@@ -278,7 +290,7 @@ function answerExam(pos) {
 function refreshClasses() {
   const a = data.archery, c = data.college, degrees = c.degrees || [];
   setText("classes-info", "Take archery classes with a coach, and college courses that lead to a degree. " +
-    `Each degree makes every job shift pay ${Math.round(DEGREE_PAY_BONUS * 100)} percent more. ` +
+    `Each degree unlocks specialized career jobs on the Jobs screen and makes every job shift pay ${Math.round(DEGREE_PAY_BONUS * 100)} percent more. ` +
     (degrees.length ? `Your degrees: ${degrees.join(", ")}.` : "No degrees yet."));
   const end = a.end;
   const shot = end ? `Shooting now: arrow ${end.scores.length + 1} of ${ARCHERY_ARROWS} at ${end.distance} meters, total ${end.scores.reduce((s, v) => s + v, 0)}. ${windText(end.drift)}`
@@ -295,9 +307,13 @@ function refreshClasses() {
     ["right", "Shoot aiming right", () => archeryFire(1)], ["wind", "Listen to the wind", archeryListen],
     ["stop", "Stop this end", archeryStop]] : []);
   setText("college-info", `${collegeStatus(data)} Credits ${c.credits}.` + (c.grades.length ? ` Grades: ${c.grades.slice(-3).join("; ")}.` : ""));
-  syncButtons($("college-majors"), COLLEGE_MAJORS.map(m => [m.id,
-    (degrees.includes(m.degree) ? "Graduated: " : m.id === c.major ? "Your major: " : "Enroll in ") + m.name, () => enrollCollege(m),
-    `Leads to a ${m.degree}. ${m.courses.length} courses: ${m.courses.map(k => k.name).join(", ")}.`]));
+  syncButtons($("college-majors"), COLLEGE_MAJORS.map(m => {
+    const unlocks = degreeJobsFor(m.degree).map(r => r.title).join(", ");
+    const unlockTxt = unlocks ? ` Unlocks jobs: ${unlocks}.` : "";
+    return [m.id,
+      (degrees.includes(m.degree) ? "Graduated: " : m.id === c.major ? "Your major: " : "Enroll in ") + m.name, () => enrollCollege(m),
+      `Leads to a ${m.degree}. ${m.courses.length} courses: ${m.courses.map(k => k.name).join(", ")}.${unlockTxt}`];
+  }));
   syncButtons($("college-actions"), c.major ? [
     ["pay", `Pay tuition (${money(COLLEGE_TUITION)})`, payCollege], ["lecture", "Attend lecture", attendLecture],
     ["notes", "Review notes", reviewNotes], ["exam", "Take final exam", takeExam]] : []);
@@ -308,5 +324,6 @@ function refreshClasses() {
 
 if (typeof module !== "undefined") {
   module.exports = { newArchery, newCollege, archeryBegin, archeryShoot, shotRing, ringText, windText, collegeEnroll, collegePay,
-                     collegeLecture, collegeNotes, collegeStartExam, collegeAnswer, examQuestion, degreePay, findMajor };
+                     collegeLecture, collegeNotes, collegeStartExam, collegeAnswer, examQuestion, degreePay, findMajor,
+                     findRole, degreeJobsFor, hasDegreeForRole };
 }
