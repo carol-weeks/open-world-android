@@ -19,7 +19,11 @@ let beepTimer = 0, sideTimer = 0, hudTimer = 0;
 
 // ---------------------------------------------------------------- save
 function screenReaderOn() {
-  try { return !!(NATIVE && NATIVE.isScreenReaderOn()); } catch (e) { return false; }
+  try {
+    if (NATIVE) return !!NATIVE.isScreenReaderOn();
+    if (window.DesktopNative) return !!window.DesktopNative.isScreenReaderOn(); // Windows: NVDA, JAWS or Narrator
+  } catch (e) { /* no bridge */ }
+  return false;
 }
 
 function load() {
@@ -32,7 +36,8 @@ function load() {
     return base;
   }
   for (const k in base) if (!(k in d)) d[k] = base[k];
-  for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law", "plane", "combat"]) {
+  for (const sec of ["settings", "stats", "school", "home", "employment", "bank", "phone", "inventory", "law", "plane", "combat",
+                     "friend_requests", "streak", "pregnancy", "pet_supplies", "routine"]) {
     for (const k in base[sec]) if (!(k in d[sec])) d[sec][k] = base[sec][k];
   }
   if (d.home.apt_rented || (d.home.owned && d.home.owned.length)) d.home.fingerprint_enrolled = true;
@@ -121,6 +126,8 @@ function show(name, announce = true) {
   if (snd() && PAGE_SOUNDS.includes(name)) {
     const sn = (name === "mall" && MALL_AREAS[(data.mall_area || 0) % MALL_AREAS.length] === "Food Court") ? "mall_food_court" : "page_" + name;
     Sfx.scene("room", sn, 0.34, true);
+  } else if (snd() && !trip && (name === "pets" || name === "build")) {
+    Sfx.scene("room", "page_" + name, name === "pets" ? 0.3 : 0.22, true);
   } else if (name === "home" && announce) {
     roomSound(250);
   } else if (snd() && !trip && name !== "welcome") {
@@ -136,7 +143,7 @@ function show(name, announce = true) {
 function refreshAll() {
   $("money-line").textContent = money(data.money);
   refreshJobs(); refreshGarage(); refreshPlane(); refreshMap(); refreshStats(); updateHud();
-  refreshHome(); refreshStore(); refreshMall(); refreshCombat(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool();
+  refreshHome(); refreshStore(); refreshMall(); refreshCombat(); refreshWork(); refreshBank(); refreshFriends(); refreshJail(); refreshSchool(); refreshLife();
   $("no-job").hidden = !!trip;
   $("controls").hidden = !trip || trip.outside;
   $("more-controls").hidden = !trip || trip.outside;
@@ -386,6 +393,7 @@ const CHECKS = [
   ["chatty", "Speak road signs and stops", ""],
   ["large", "Large text", ""],
   ["contrast", "High contrast", "Yellow on black"],
+  ["everyday", "Everyday neighborhood sounds", "Church bells, kids at the playground, dogs, traffic and more, now and then when you are not driving"],
 ];
 
 function buildSettings() {
@@ -564,6 +572,7 @@ function frame(now) {
       if (hudTimer > 0.25) { hudTimer = 0; updateHud(); }
     }
   }
+  lifeTick(dt);
   if (page === "drive") drawRoad();
   requestAnimationFrame(frame);
 }
@@ -920,7 +929,8 @@ function setupInput() {
   $("start-game").addEventListener("click", () => {
     Sfx.unlock();
     data.driver = $("driver-name").value.trim() || "Driver";
-    const gift = grantMoney(data);
+    let gift = grantMoney(data);
+    gift += lifeChecks();
     save(); refreshAll();
     show("home", false);
     say(`Hi ${data.driver}! ${gift}This is the Home screen. Rent your apartment here, get hired on the Jobs screen, then open a bank account. Or go to Jobs and start driving. The Help screen explains everything.`);
@@ -1003,8 +1013,9 @@ function start() {
     show("welcome", false);
     say("Welcome to Open World! Type your player name, then tap Start.");
   } else {
-    const gift = grantMoney(data);
-    if (gift) { save(); refreshAll(); }
+    let gift = grantMoney(data);
+    gift += lifeChecks();
+    save(); refreshAll();
     show("jobs", false);
     say(`Welcome back, ${data.driver}. ${gift}You are in ${data.city} with ${money(data.money)}.`);
   }

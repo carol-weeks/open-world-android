@@ -174,7 +174,7 @@ function newSave() {
     stats: { deliveries: 0, km: 0, earned: 0, fines: 0, crashes: 0, on_time: 0 },
     settings: { speech: true, talkback: true, rate: 1.0, sounds: true, engine: true,
                 vibrate: true, large: false, contrast: false, autobrake: true,
-                traffic: 2, chatty: true },
+                traffic: 2, chatty: true, everyday: true },
     school: { lessons: [], written: false, cdl: false },
     home: { owned: [], active: "apt", inside: false, locked: true, fingerprint_enrolled: false, room: 0,
             furniture: [], apt_rented: false, rent_due: 350 },
@@ -189,6 +189,13 @@ function newSave() {
            arrests: 0, stolen: 0, passed: 0, tickets: 0 },
     stolen_vehicle: null, broken_in: [],
     friends: [], spouse: null, jobs: [],
+    notifications: [], friend_requests: { sent: [], received: [] }, joined: "",
+    streak: { last_day: "", count: 0, best: 0, days: 0, total: 0, history: [] },
+    pregnancy: { active: false, mode: "", start: "", partner: "", done_appts: [], notified: [], craving_day: "", craving: "",
+                 craving_fed: false, cravings_satisfied: 0, kicks: 0, sex: "", sex_known: false, names: [], talks: 0, nursery: [] },
+    children: [], builds: [], pets: [], adopted_names: [], pet_alerts: [],
+    pet_supplies: { food: 5, treats: 0, toy: 0, bed: 0, leash: 0, litter: 0 },
+    routine: { day: "", done: [] },
   };
 }
 

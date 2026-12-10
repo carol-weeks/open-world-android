@@ -58,7 +58,7 @@ function notHandcuffed() {
 }
 
 // ---------------------------------------------------------------- home
-function activeHome() { return HOMES.find(h => h.id === data.home.active) || HOMES[0]; }
+function activeHome() { return allHomes().find(h => h.id === data.home.active) || HOMES[0]; }
 function hasResidence() { return !!(data.home.apt_rented || data.home.owned.length); }
 
 function refreshHome() {
@@ -98,12 +98,14 @@ function refreshHome() {
                  () => (data.broken_in.includes(v.id) ? hotwire(v) : breakIn(v)), `Top speed ${v.top}. ${v.desc}`]);
   }
   syncButtons($("street-list"), street);
-  syncButtons($("houses"), HOMES.map(hs => {
+  setText("routine-info", routineText());
+  syncButtons($("routine-actions"), routineItems());
+  syncButtons($("houses"), allHomes().map(hs => {
     const owned = h.owned.includes(hs.id), here = owned && hs.id === cur.id;
     let label = `Buy ${hs.name} in ${hs.city} for ${money(hs.price)}`;
     if (hs.id === "apt" && !owned) label = `Rent ${hs.name} in ${hs.city} for ${money(h.rent_due)}`;
     if (here) label = `${hs.name} in ${hs.city}, your current home`;
-    else if (owned) label = `Move to ${hs.name} in ${hs.city}`;
+    else if (owned) label = `Move to ${hs.name} in ${hs.city}` + (hs.built ? " (you built it)" : "");
     return [hs.id, label, () => (here ? say("You already live there.") : hs.id === "apt" && !owned ? rentApartment() : buyHome(hs)), hs.desc];
   }));
 }
@@ -165,6 +167,7 @@ function toggleInside() {
   h.inside = !h.inside;
   h.room = 0;
   sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
+  sfx(h.inside ? "light_switch" : "keys_jingle", h.inside ? 1700 : 1600);
   Sfx.hush("room"); roomSound(1700);
   return done(h.inside ? `You step inside ${activeHome().name} and close the door.`
                        : "You step outside onto the porch. Lock your fingerprint smart door before leaving to drive!");
@@ -909,15 +912,27 @@ function hangUp() { stopSpeech(); sfx("phone_hangup"); say("Call ended."); }
 function refreshFriends() {
   setText("friends-info", `${data.spouse ? "Married to " + data.spouse : "Single"}. Friends: ${data.friends.join(", ") || "none yet"}. ` +
     `Marriage License: ${data.inventory.marriage_license ? "owned" : "not owned, $75 at the Store or Courthouse"}. These players are characters in the game.`);
-  const items = [];
+  const items = [], fr = data.friend_requests;
   for (const p of DEFAULT_PLAYERS) {
+    if (p.name === data.driver) continue;
     const friend = data.friends.includes(p.name);
-    items.push([p.name + "-chat", `Wave to ${p.name}`, () => { sfx("ding"); say(`${p.name} waves from ${p.city} in their ${p.vehicle}: See you on the open road!`); },
+    const rel = data.spouse === p.name ? "Spouse" : friend ? "Friend" : fr.received.includes(p.name) ? "Sent you a friend request"
+              : fr.sent.includes(p.name) ? "Friend request sent" : "Online player";
+    items.push([p.name + "-chat", `Wave to ${p.name} (${rel})`, () => { sfx("ding"); say(`${p.name} waves from ${p.city} in their ${p.vehicle}: See you on the open road!`); },
                 `In ${p.city}, driving a ${p.vehicle}. ${p.status}`]);
-    if (!friend) items.push([p.name + "-add", `Add ${p.name} as a friend`, () => addFriend(p)]);
-    else if (!data.spouse) items.push([p.name + "-marry", `Marry ${p.name}`, () => marry(p)]);
+    if (fr.received.includes(p.name)) {
+      items.push([p.name + "-accept", `Accept ${p.name}'s friend request`, () => acceptFriendRequest(p)]);
+      items.push([p.name + "-decline", `Decline ${p.name}'s friend request`, () => declineFriendRequest(p)]);
+    } else if (!friend && !fr.sent.includes(p.name)) {
+      items.push([p.name + "-add", `Send friend request to ${p.name}`, () => sendFriendRequest(p)]);
+    } else if (friend && !data.spouse) {
+      items.push([p.name + "-marry", `Marry ${p.name}`, () => marry(p)]);
+    }
   }
   syncButtons($("friends-list"), items);
+  const joined = everyoneJoined();
+  setText("joined-list", `${joined.length} players: ` + joined.map(p => `${p.name}${p.you ? " (you)" : ""}, ` +
+    (p.joined ? `joined ${niceDate(p.joined)}` : "one of the first players") + `, from ${p.city}`).join("; ") + ".");
 }
 function addFriend(p) {
   if (data.friends.includes(p.name)) return no(`You and ${p.name} are already friends!`);

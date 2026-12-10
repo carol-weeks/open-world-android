@@ -23,6 +23,11 @@
   <button data-page="combat">Combat</button>
   <button data-page="bank">Bank and Phone</button>
   <button data-page="friends">Friends</button>
+  <button data-page="notifications">Notifications</button>
+  <button data-page="streak">Daily Streak</button>
+  <button data-page="pregnancy">Pregnancy</button>
+  <button data-page="build">Build Home or Farm</button>
+  <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="garage">Garage</button>
   <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
@@ -117,6 +122,9 @@
     <h2 id="home-title">Home</h2>
     <p id="home-info"></p>
     <div id="home-actions" class="stack"></div>
+    <h3>Daily routine</h3>
+    <p id="routine-info"></p>
+    <div id="routine-actions" class="stack"></div>
     <h3>Places to live</h3>
     <div id="houses" class="stack"></div>
     <h3>Vehicles parked on the street</h3>
@@ -159,6 +167,64 @@
     <h2>Friends</h2>
     <p id="friends-info"></p>
     <div id="friends-list" class="stack"></div>
+    <h3>Everyone who joined Open World</h3>
+    <p id="joined-list"></p>
+  </section>
+
+  <section id="page-notifications" hidden>
+    <h2 id="notif-title">Notifications</h2>
+    <p>Friend requests, new players, your daily streak, pregnancy updates, building progress, and your pets all show up here. Newest first. Tap one to hear it and mark it read.</p>
+    <div id="notif-actions" class="stack"></div>
+    <div id="notif-list" class="stack"></div>
+  </section>
+
+  <section id="page-streak" hidden>
+    <h2 id="streak-title">Daily Streak</h2>
+    <p id="streak-info"></p>
+    <div id="streak-actions" class="stack"></div>
+    <p id="streak-days"></p>
+  </section>
+
+  <section id="page-pregnancy" hidden>
+    <h2 id="preg-title">Pregnancy</h2>
+    <p id="preg-info"></p>
+    <div id="preg-actions" class="stack"></div>
+    <div id="preg-active" hidden>
+      <label for="baby-name">Baby name box (type a name to suggest, or the name for the birth)</label>
+      <input id="baby-name" type="text" autocomplete="off" maxlength="30">
+      <p id="preg-appts"></p>
+      <p id="preg-names"></p>
+      <h3>Get ready for baby</h3>
+      <div id="preg-nursery" class="stack"></div>
+    </div>
+    <p id="preg-kids"></p>
+  </section>
+
+  <section id="page-build" hidden>
+    <h2 id="build-title">Build Your Own Home or Farm</h2>
+    <p id="build-info"></p>
+    <label for="place-name">Name for your new place (optional)</label>
+    <input id="place-name" type="text" autocomplete="off" maxlength="40">
+    <div id="build-lots" class="stack"></div>
+    <h3>Your building projects</h3>
+    <div id="build-list" class="stack"></div>
+    <div id="build-actions" class="stack"></div>
+  </section>
+
+  <section id="page-pets" hidden>
+    <h2>Pets, Animal Shelter, Groomer and Vet</h2>
+    <p id="pets-info"></p>
+    <h3>Your pets</h3>
+    <div id="pets-list" class="stack"></div>
+    <div id="pets-care" class="stack"></div>
+    <h3>Animal shelter: adopt a pet</h3>
+    <div id="shelter-list" class="stack"></div>
+    <h3>Groomer</h3>
+    <div id="groomer-list" class="stack"></div>
+    <h3>Vet</h3>
+    <div id="vet-list" class="stack"></div>
+    <h3>Pet store</h3>
+    <div id="petstore-list" class="stack"></div>
   </section>
 
   <section id="page-school" hidden>
@@ -269,6 +335,14 @@
     <p>Sighted players can also swipe on the road: swipe up or down to change speed, left or right
        to change lanes. With a keyboard, use the arrow keys, Space to brake, H horn, R fuel,
        X to pass, O to get in or out, C for police, 1 to 7 for information and P to pause.</p>
+    <h3>New in 2.8.0</h3>
+    <p>Notifications: friend requests, your daily streak, pregnancy updates, building and pets all show up on the Notifications screen.</p>
+    <p>Friends: send friend requests, accept or decline the ones you get, and see everyone who has joined Open World.</p>
+    <p>Daily Streak: every day you join on your account you get $6,000.</p>
+    <p>Pregnancy: once married, choose the traditional 9 months (40 weeks) or quick 9 days, where each day is one month and each trimester lasts 3 days. Track the weeks, baby size, symptoms, cravings, doctor appointments with the baby's heartbeat, kicks, baby name talks with your spouse, and the nursery, then have the baby.</p>
+    <p>Build Home or Farm: buy land, build in six stages, and move in. Farms grow crops and keep chickens, goats and cows.</p>
+    <p>Pets, Shelter and Vet: adopt a dog, cat or rabbit, shop at the pet store, book the groomer and see the vet. Every time you care for your pet you earn $800.</p>
+    <p>Everyday life: the Daily Routine buttons on the Home screen, and real neighborhood sounds by time of day when you are not driving. Turn them off in Settings.</p>
     <p>Open World is free software under the GNU AGPL version 3 or later.</p>
   </section>
 </main>
@@ -277,6 +351,7 @@
 <script src="logic.js"></script>
 <script src="sounds.js"></script>
 <script src="life.js"></script>
+<script src="life2.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

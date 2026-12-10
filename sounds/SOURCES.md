@@ -94,3 +94,39 @@ All ambient building, home room, weather, and natural scape loops are remastered
 - `door_open*.wav`, `door_close*.wav`: Realistic mechanical latch release, weighted wood frame door movement, and soft timber close from `free-sfx-library` (`plinkfx/mechanic/door-open-*.wav`, `door-close-*.wav`, `sfx-kit/mechanical/mechanical-latch-*.wav`, `jinglescript-sfx/door-creak.wav`) and `adbertiser-sfx` (`foley/door_open.wav`, `foley/door_slam.wav`, CC0 1.0).
 - `page_*.wav`, `mall_food_court.wav`, `room_*.wav`: Seamless continuous interior soundscapes from `lavender-cc0-sounds` (`bb - Fans and Drones`, `bb - Keyboard Sounds`), `sfx-kit/time/time-clock.wav`, `plinkfx/world/engine-idle-1.wav`, and Wikimedia Commons `File:Shopping mall less crowded.ogg` & `File:Restaurant ambience.ogg` (CC0 / Public Domain).
 - `place_*.wav`, `outdoors*.wav`, `rain.wav`: Original Wikimedia Commons / CC0 field recordings seamlessly circular-crossfaded and enriched with `lavender-cc0-sounds` (`bb - Fans and Drones/Outside.wav`, `30-cc0-sfx-loops/water_flowing.ogg`, `30-cc0-sfx-loops/rain.ogg`) and `plinkfx/nature` (`wind-loop-*.wav`, `bird-chirp-*.wav`, CC0 1.0).
+
+## Notifications, pets, building, farm and pregnancy sounds (2.8.0)
+
+All mastered into 22050 Hz, 16-bit stereo PCM WAV. Library files come from `free-sfx-library` (github.com/Robj1925/free-sfx-library, CC0 1.0).
+
+- `notification.wav`: `soundkit/sfx/phone-notification-chime.wav`. `friend_request.wav`: `sfx-kit/notifications/notification-attention-clear.wav`. `friend_accept.wav`: `notification-success-warm.wav`. `streak_reward.wav`: `notification-success-sparkle.wav`.
+- `pet_adopt.wav`: `notification-success-flourish.wav` followed by `lavender-cc0-sounds/80-CC0-creature-SFX/barking_01.ogg`.
+- `cat_meow.wav`, `cat_meow_2.wav`, `cat_meow_3.wav`: `lavender-cc0-sounds/Micro Pack - Cat Meows` (`Food Time 1`, `Food Time 3`, `Tiny Tito`). `cat_meow_4.wav`: Wikimedia Commons `File:Black cat sound begging the foods.flac` (CC0).
+- `pet_eat*.wav`: `80-CC0-creature-SFX/eat_01.ogg`, `eat_02.ogg`. `pet_bowl.wav`: `BB_Retail Therapy Sample Pack/Ceramic Bowl 1.wav`. `pet_toy.wav`: `BB_Retail Therapy Sample Pack/Squeaky Rustling.wav`.
+- `groom_bath.wav`: `40-cc0-water-splash-slime-sfx/loop_water_01.ogg`. `groom_dryer.wav`: `bb - Fans and Drones (Jul 2021)/Large Fan.wav` (a fan blower standing in for the dryer).
+- `page_pets.wav`: the `room_hall.wav` hall tone mixed with the dog barks and a cat meow above, for a quiet animal shelter.
+- `build_hammer*.wav`: `100-CC0-wood-metal-SFX/hammer_01.ogg`, `hammer_02.ogg`, `wood_hammer_01.ogg`, `wood_hammer_02.ogg`. `build_saw.wav`: `30-cc0-sfx-loops/saw.ogg`. `page_build.wav`: `100-cc0-sfx-2/sfx100v2_loop_construction_site.ogg`.
+- `farm_chicken.wav`, `farm_cow.wav`, `farm_goat.wav`: Wikimedia Commons `File:Chicken in Antefasy.wav`, `File:Cow in Antefasy.wav`, `File:Goat in Antefasy.wav` by Gasybeaugosse2020 (CC0).
+- `baby_heartbeat.wav`: Wikimedia Commons `File:Human heart rate.flac` by Wilfredo Rodríguez (CC0), sped up to a baby's heart rate and softened like an ultrasound Doppler.
+
+## Everyday life sounds (2.8.0)
+
+Real recordings only, mastered into 22050 Hz, 16-bit stereo PCM WAV.
+
+From `free-sfx-library` (github.com/Robj1925/free-sfx-library), `lavender-cc0-sounds` folder (CC0 1.0):
+
+- `toilet_flush.wav`: `100-CC0-SFX/toilet_01.ogg`. `sink_faucet.wav`: `bb - Fans and Drones (Jul 2021)/Sink and Faucet.wav`.
+- `shower.wav`: `100-cc0-sfx-2/sfx100v2_loop_water_02.ogg` mixed with `bb - Fans and Drones (Jul 2021)/Bathroom Fan.wav`.
+- `microwave.wav`: `100-CC0-SFX/microwave_door_open.ogg`, `microwave_door_close.ogg` and `bb - Fans and Drones (Jul 2021)/Microwave.wav`.
+- `dishes*.wav`: `100-CC0-SFX/dishes_01.ogg` to `dishes_03.ogg`. `toaster*.wav`: `BB_Retail Therapy Sample Pack/Toaster 1.wav`, `Toaster 2.wav`.
+- `keys_jingle*.wav`: `100-CC0-wood-metal-SFX/keys_01.ogg` to `keys_03.ogg`. `light_switch*.wav`: `100-CC0-SFX/switch_01.ogg`, `switch_02.ogg`.
+- `vitamins.wav`: `bb - Pill Bottles (Jun 2021)/Twist Cap 1.wav` and `Multivitamin - Shake 1.wav`.
+- `page_turn*.wav`: `bb - Books Paper Writing (Jan 2021)/Page Turn 1.wav`, `Page Turn 2.wav`. `mail_open.wav`: `100-CC0-SFX/paper_01.ogg`.
+- `trash_bin.wav`: `BB_Retail Therapy Sample Pack/Rolling Bin of Plastic 1.wav`. `get_dressed.wav`: `Coat Hangers.wav` and `Course Fabric 1.wav` from the same pack.
+- `life_ac_unit.wav`: `bb - Fans and Drones (Jul 2021)/Outdoor AC Unit.wav`. `life_highway.wav`: `100-cc0-sfx-2/sfx100v2_loop_highway.ogg`.
+
+From Wikimedia Commons (CC0):
+
+- `alarm_clock.wav`: `File:Alarm Clock (Directory.Audio).mp3`. `alarm_clock_2.wav`: `File:Mechanical Clock Ring (Directory.Audio).mp3` (Yoo-toob-FX, directory.audio).
+- `life_playground.wav`: `File:209901 foongaz city-playground-boxhagenerplatz-berlin.wav` by foongaz.
+- `life_church_bells.wav`: `File:Schönheide Glockenweihe Januar 2013.flac` by Klaaschwotzer.
