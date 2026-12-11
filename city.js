@@ -381,6 +381,7 @@ function applyItem(store, it) {
     data.children.forEach(k => { k.care = clamp((k.care || 85) + it.care, 20, 100); });
     notes.push("your children love it");
   }
+  if (it.drinks) { data.inventory.drinks = (data.inventory.drinks || 0) + it.drinks; notes.push(`${it.drinks} drinks in your fridge`); }
   if (it.gift) { data.inventory.gifts = (data.inventory.gifts || 0) + 1; notes.push("saved as a gift you can give"); }
   return notes.join(", ");
 }

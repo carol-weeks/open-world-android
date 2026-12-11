@@ -81,7 +81,9 @@ window.Sfx = (() => {
     // 2.12.0 city life
     "airport", "bar_crowd", "bus", "card_tap", "cinema", "club_music", "concert_crowd", "glass_clink", "glass_clink_2", "hangers", "popcorn", "restaurant", "shop_bell", "shop_bell_2", "silverware", "silverware_2", "silverware_3", "train",
     // 2.13.0 farm animals
-    "farm_alpaca", "farm_bees", "farm_duck", "farm_duck_2", "farm_horse", "farm_pig", "farm_rabbit", "farm_sheep"];
+    "farm_alpaca", "farm_bees", "farm_duck", "farm_duck_2", "farm_horse", "farm_pig", "farm_rabbit", "farm_sheep",
+    // 2.14.0 marina, spa and arcade
+    "arcade", "arcade_coin", "arcade_hit", "arcade_miss", "arcade_prize", "arcade_start", "arcade_win", "boat_engine", "marina", "ship_horn", "spa", "splash", "waves"];
   const bufs = {};
   let loading = false;
   // Some sounds have several recordings (footstep, footstep_2, ...). Pick one at random,

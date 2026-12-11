@@ -34,6 +34,9 @@
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
   <button data-page="travel">Airport, Train and Bus</button>
   <button data-page="fun">Music and Movies</button>
+  <button data-page="library">Library: Audiobooks</button>
+  <button data-page="marina">Marina and Yacht Club</button>
+  <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
   <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
@@ -311,6 +314,36 @@
     <div id="fun-list" class="stack"></div>
   </section>
 
+  <section id="page-library" hidden>
+    <h2>Library: Audiobooks</h2>
+    <p id="lib-info"></p>
+    <label for="lib-search">Find any book: type a title or an author, then tap Search</label>
+    <input id="lib-search" type="search" autocomplete="off">
+    <p id="lib-now" aria-live="off"></p>
+    <div id="lib-controls" class="stack" role="group" aria-label="Player"></div>
+    <h3>Chapters</h3>
+    <div id="lib-chapters" class="stack" role="group" aria-label="Chapters"></div>
+    <h3>Books</h3>
+    <div id="lib-books" class="stack" role="group" aria-label="Books"></div>
+  </section>
+
+  <section id="page-marina" hidden>
+    <h2>Marina and Yacht Club</h2>
+    <p id="marina-info"></p>
+    <div id="marina-list" class="stack"></div>
+  </section>
+
+  <section id="page-arcade" hidden>
+    <h2>Arcade</h2>
+    <p id="arcade-info"></p>
+    <p id="arcade-play" class="hud"></p>
+    <div id="arcade-pad" class="stack" role="group" aria-label="Game buttons"></div>
+    <h3>Games</h3>
+    <div id="arcade-games" class="stack"></div>
+    <h3>Prize counter</h3>
+    <div id="prize-list" class="stack"></div>
+  </section>
+
   <section id="page-quiz" hidden>
     <h2 id="quiz-title">Question</h2>
     <div id="quiz-choices" class="stack"></div>
@@ -422,6 +455,11 @@
        X to pass, O to get in or out, C for police, 1 to 7 for information and P to pause.</p>
     <h3>New in 2.10.0: College Degree Careers</h3>
     <p>Graduate from Open World College on the Classes screen to unlock two specialized career jobs on the Jobs screen for each major: Education unlocks Elementary School Teacher and Special Education Teacher; Business unlocks Staff Accountant and Marketing Manager; Nursing unlocks Registered Nurse and Emergency Room Nurse; Computer Science unlocks Software Developer and Accessibility Engineer; Criminal Justice unlocks Police Detective and Courtroom Legal Specialist. Every degree also makes every job shift pay 20 percent more.</p>
+    <h3>New in 2.14.0: Library, Marina, Arcade and written license tests</h3>
+    <p>Library: listen to free audiobooks read by people, from LibriVox. Choose from a bookshelf of 33 classics, or type any title or author and tap Search. Open a book, then tap a chapter. Play, pause, skip 30 seconds, change chapters, and resume your bookmark. The book keeps playing while you play, and every player keeps their own bookmarks. Needs the internet.</p>
+    <p>Marina and Yacht Club: buy anything from a kayak to a superyacht and take it out for a work trip or for fun. Motorboats need a Boating License, and yachts and ships need a Ship Captain's License; both are written tests at the marina. Large boats dock at the yacht club.</p>
+    <p>Arcade: buy tokens and play Sound Whack, Tone Memory, Stop the Climb and Skee-Ball, all by sound, with the screen showing what you hear. Use the four game buttons, or the keys 1, 2, 3 and Space on a keyboard. Trade tickets for prizes.</p>
+    <p>Driving School: the Driver's License and the CDL are written tests: 6 multiple-choice questions, get 4 right. No driving needed. Mall: a liquor store and a day spa, and every store has many more products.</p>
     <h3>New in 2.13.0: Livestock Market</h3>
     <p>On the Store screen, the Willow Farm Livestock Market sells ten kinds of farm animals. Tap Hear to hear each one. If you have no farm yet, your first animal can come with a ready Starter Farm at Willow Farm for $2,500. Every farm animal has its own clear, full-quality recording.</p>
     <h3>New in 2.12.0: City Life</h3>
@@ -457,5 +495,7 @@
 <script src="city_data.js"></script>
 <script src="game.js"></script>
 <script src="city.js"></script>
+<script src="fun_data.js"></script>
+<script src="fun.js"></script>
 </body>
 </html>
