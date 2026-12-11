@@ -725,6 +725,7 @@ function allPlaces() {
   for (const s of TOWN_SHOPS) out.push({ name: s.name, city: "Maple Ridge", kind: "shop", tab: "store", about: `${s.kind} shop on Main Street.` });
   for (const v of RESTAURANTS) out.push({ name: v.name, city: v.city, kind: "eat", tab: "restaurants", about: v.cuisine + "." });
   for (const m of TRAVEL) out.push({ name: m.name, city: (m.stations || cities)[0], kind: "travel", tab: "travel", about: m.about });
+  out.push({ name: LIVESTOCK_MARKET.name, city: LIVESTOCK_MARKET.city, kind: "shop", tab: "store", about: "Farm animals to start or grow your farm." });
   out.push({ name: CINEMA.name, city: CINEMA.city, kind: "fun", tab: "fun", about: "Movies with audio description and captions." });
   for (const c of CONCERTS) out.push({ name: c.venue, city: cities.find(x => c.venue.startsWith(x)) || "Cedar Falls", kind: "fun", tab: "fun", about: `Concert: ${c.artist}.` });
   return out;
@@ -777,6 +778,46 @@ function refreshFriendSearch() {
   }
 }
 
+// ---------------------------------------------------------------- Livestock Market (2.13.0)
+const finishedFarms = () => (data.builds || []).filter(b => b.kind === "farm" && b.done);
+function buyLivestock(a) {
+  if (!notHandcuffed()) return false;
+  const buy = start => checkout(a.price + (start ? STARTER_FARM.price : 0), `a ${a.name.toLowerCase()}` + (start ? " and a Starter Farm" : ""), () => {
+    let farm = finishedFarms()[0], note = "";
+    if (!farm) {
+      const name = `${(data.driver || "My").split(" ")[0]}'s Starter Farm`.replace("My's", "My");
+      farm = { id: `starter_farm_${Math.floor(Date.now() / 1000)}`, kind: "farm", name, city: STARTER_FARM.city, size: "small",
+               stage: BUILD_STAGES.farm.length, done: true, starter: true, fields: Array(STARTER_FARM.fields).fill(null),
+               animals: Object.fromEntries(FARM_ANIMALS.map(x => [x.id, 0])), collected: Date.now() / 1000 };
+      data.builds.push(farm);
+      note = `You started ${farm.name} at ${STARTER_FARM.city}: ${STARTER_FARM.about}. `;
+      notify(`You started ${farm.name} at ${farm.city}.`, null);
+      sfx("fanfare", 2200);
+    }
+    farm.animals[a.id] = (farm.animals[a.id] || 0) + 1;
+    const n = farm.animals[a.id];
+    sfx("cash"); sfx(a.sound, 500);
+    return done(`You bought a ${a.name.toLowerCase()}. ${note}Your new ${a.name.toLowerCase()} is settling in at ${farm.name}. ` +
+                `You have ${n} there. Collect and sell ${a.product} on the Build Home or Farm screen.` + paidNote());
+  });
+  if (finishedFarms().length) return buy(false);
+  askQuiz("Start your farm?", "", [{ q: `You do not have a farm yet. Start a Starter Farm at ${STARTER_FARM.city} for ${money(STARTER_FARM.price)}, ` +
+    `with your ${a.name.toLowerCase()}? That is ${money(a.price + STARTER_FARM.price)} in all.`, options: ["Yes, start my farm", "No, not now"] }],
+    ([c]) => c === 0 ? buy(true) : no("No farm started. You can build your own farm on the Build Home or Farm screen."), "store");
+  return true;
+}
+function refreshLivestock() {
+  if (!$("livestock-list")) return;
+  const f = finishedFarms()[0];
+  setText("livestock-info", f ? `Animals you buy go to ${f.name} in ${f.city}. Your animals there: ` +
+      (FARM_ANIMALS.filter(a => f.animals[a.id]).map(a => `${f.animals[a.id]} ${a.name.toLowerCase()}`).join(", ") || "none yet") + "."
+    : `You do not have a farm yet. Your first animal can come with a Starter Farm at ${STARTER_FARM.city} for ${money(STARTER_FARM.price)}: ${STARTER_FARM.about}.`);
+  syncButtons($("livestock-list"), [payWithItem(), ...FARM_ANIMALS.flatMap(a => [
+    [`buy-${a.id}`, `Buy a ${a.name.toLowerCase()} (${money(a.price)})`, () => buyLivestock(a), `Gives ${a.product} worth ${money(a.value)}. ${a.about || ""}`],
+    [`hear-${a.id}`, `Hear the ${a.name.toLowerCase()}`, () => { sfx(a.sound); say(`This is the ${a.name.toLowerCase()}. ${a.about || ""}`); }],
+  ])]);
+}
+
 // ---------------------------------------------------------------- refresh and sounds
 const CITY_PAGE_SCENES = { restaurants: ["restaurant", 0.3], travel: ["airport", 0.26], fun: ["concert_crowd", 0.16] };
 show = (orig => function (name, announce = true) {
@@ -793,7 +834,7 @@ show = (orig => function (name, announce = true) {
 })(show);
 function refreshCity() {
   refreshLifePulse(); refreshTown(); refreshShops("mall", MALL_STORES, "mall-stores"); refreshShops("store", TOWN_SHOPS, "store-shops");
-  refreshRestaurants(); refreshTravel(); refreshFun(); refreshBankExtras(); refreshPlaces(); refreshFriendSearch();
+  refreshRestaurants(); refreshTravel(); refreshFun(); refreshBankExtras(); refreshPlaces(); refreshFriendSearch(); refreshLivestock();
 }
 refreshAll = (orig => function () { orig(); if (data) refreshCity(); })(refreshAll);
 if ($("friend-search")) $("friend-search").addEventListener("input", () => { refreshFriends(); refreshFriendSearch(); });
