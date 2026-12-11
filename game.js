@@ -1026,4 +1026,8 @@ function start() {
   requestAnimationFrame(frame);
 }
 
-if (typeof module === "undefined") start();
+// Start once every script has loaded, so city.js (2.11.0 and 2.12.0) can add its screens first.
+if (typeof module === "undefined") {
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+}

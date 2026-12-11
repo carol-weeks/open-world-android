@@ -29,6 +29,11 @@
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="classes">Classes: Archery and College</button>
+  <button data-page="lifepulse">Daily Journal and Life</button>
+  <button data-page="town">Town Plaza: Schools and Hospital</button>
+  <button data-page="restaurants">Restaurants, Bars and Clubs</button>
+  <button data-page="travel">Airport, Train and Bus</button>
+  <button data-page="fun">Music and Movies</button>
   <button data-page="garage">Garage</button>
   <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
@@ -116,6 +121,8 @@
     </div>
     <h3>Regular work</h3>
     <p id="work-info"></p>
+    <p>Every job has an interview: 4 multiple-choice questions about that job. Get 3 or more right and you are hired.</p>
+    <div id="work-cats" class="stack"></div>
     <div id="work-list" class="stack"></div>
   </section>
 
@@ -135,6 +142,8 @@
   <section id="page-store" hidden>
     <h2>Store</h2>
     <div id="store-list" class="stack"></div>
+    <h3>Main Street shops in Maple Ridge</h3>
+    <div id="store-shops" class="stack"></div>
   </section>
 
   <section id="page-mall" hidden>
@@ -143,6 +152,8 @@
     <div id="mall-actions" class="stack"></div>
     <h3>Mall Shops and Grocery Market</h3>
     <div id="mall-list" class="stack"></div>
+    <h3>Mall stores: furniture, clothing, sports, technology, jewelry, books, lingerie, bath and body, toys, baby clothes and more</h3>
+    <div id="mall-stores" class="stack"></div>
   </section>
 
   <section id="page-combat" hidden>
@@ -159,14 +170,26 @@
     <h2>Bank and Phone</h2>
     <p id="bank-info"></p>
     <div id="bank-actions" class="stack"></div>
+    <h3>Deposit or withdraw any amount, and your bank card</h3>
+    <label for="bank-amount">Amount in dollars</label>
+    <input id="bank-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="For example 250 or 1200.50">
+    <p id="card-info"></p>
+    <div id="bank-extras" class="stack"></div>
     <h3>Phone</h3>
     <p id="phone-info"></p>
     <div id="phone-actions" class="stack"></div>
+    <h3>Text other players</h3>
+    <label for="text-message">Message</label>
+    <input id="text-message" type="text" autocomplete="off" maxlength="300">
+    <div id="text-actions" class="stack"></div>
   </section>
 
   <section id="page-friends" hidden>
     <h2>Friends</h2>
     <p id="friends-info"></p>
+    <label for="friend-search">Search players by name or city</label>
+    <input id="friend-search" type="search" autocomplete="off">
+    <p id="online-list" aria-live="off"></p>
     <div id="friends-list" class="stack"></div>
     <h3>Everyone who joined Open World</h3>
     <p id="joined-list"></p>
@@ -249,6 +272,47 @@
     <div id="school-list" class="stack"></div>
   </section>
 
+  <section id="page-lifepulse" hidden>
+    <h2>Daily Journal and Life</h2>
+    <p id="lp-info"></p>
+    <h3>Today's journal</h3>
+    <p id="journal-today"></p>
+    <label for="journal-note">Write a journal note</label>
+    <input id="journal-note" type="text" autocomplete="off" maxlength="300">
+    <h3>Your answers to today's 8 questions</h3>
+    <p id="journal-answers"></p>
+    <div id="lp-actions" class="stack"></div>
+  </section>
+
+  <section id="page-town" hidden>
+    <h2>Town Plaza: Schools and Hospital</h2>
+    <p id="town-info"></p>
+    <div id="town-actions" class="stack"></div>
+  </section>
+
+  <section id="page-restaurants" hidden>
+    <h2>Restaurants, Bars and Clubs</h2>
+    <p id="rest-info"></p>
+    <div id="rest-list" class="stack"></div>
+  </section>
+
+  <section id="page-travel" hidden>
+    <h2>Airport, Train and Bus</h2>
+    <p id="travel-info"></p>
+    <div id="travel-list" class="stack"></div>
+  </section>
+
+  <section id="page-fun" hidden>
+    <h2>Music and Movies</h2>
+    <p id="fun-info"></p>
+    <div id="fun-list" class="stack"></div>
+  </section>
+
+  <section id="page-quiz" hidden>
+    <h2 id="quiz-title">Question</h2>
+    <div id="quiz-choices" class="stack"></div>
+  </section>
+
   <section id="page-exam" hidden>
     <h2 id="exam-title">Exam</h2>
     <div id="exam-choices" class="stack"></div>
@@ -291,6 +355,8 @@
     <h2>Towns and distances</h2>
     <canvas id="map" aria-hidden="true"></canvas>
     <ul id="map-list"></ul>
+    <h3>Places to live, work, shop, eat and have fun</h3>
+    <div id="places-list" class="stack"></div>
   </section>
 
   <!-- Stats -->
@@ -353,6 +419,13 @@
        X to pass, O to get in or out, C for police, 1 to 7 for information and P to pause.</p>
     <h3>New in 2.10.0: College Degree Careers</h3>
     <p>Graduate from Open World College on the Classes screen to unlock two specialized career jobs on the Jobs screen for each major: Education unlocks Elementary School Teacher and Special Education Teacher; Business unlocks Staff Accountant and Marketing Manager; Nursing unlocks Registered Nurse and Emergency Room Nurse; Computer Science unlocks Software Developer and Accessibility Engineer; Criminal Justice unlocks Police Detective and Courtroom Legal Specialist. Every degree also makes every job shift pay 20 percent more.</p>
+    <h3>New in 2.12.0: City Life</h3>
+    <p>Mall: 20 stores, including furniture, clothing, shoes, sports, technology, jewelry, books, lingerie and sleepwear, bath and body, toys, baby clothes, kids' clothing, beauty, musical instruments, video games, home goods, eyewear, candy, party supplies and a phone store. Store: eight Main Street shops.</p>
+    <p>Pay with cash or your bank card. On Bank and Phone, tap Get my bank card and choose a finger as your fingerprint PIN. Each time you pay by card, the reader asks which finger you scan. Three wrong fingers lock the card until you unlock it at the bank. You can also deposit, withdraw, or move to and from savings any amount you type.</p>
+    <p>Jobs: jobs at schools, the hospital, doctor's and dentist's offices, mall stores, restaurants, bars and clubs, the airport, train and bus, the movie theater and concerts, the bank and more. Every job has an interview of 4 multiple-choice questions; get 3 right and you are hired. Seven new majors on the Classes screen: Medicine, Dental Hygiene, Hospitality, Fashion and Retail, Aviation, Film and Media, and Sports Science. Every degree has at least two jobs.</p>
+    <p>Restaurants, Bars and Clubs: 11 restaurants and 5 bars and clubs, each with its own menu. Airport, Train and Bus: travel to another city. Music and Movies: concerts and a movie theater with snacks, audio description and captions. Map: places to live, work, shop, eat and have fun; rent an apartment in any town. Daily Journal: answer 8 multiple-choice questions about your day. Bank and Phone: text other players.</p>
+    <h3>New in 2.11.0: Life Update</h3>
+    <p>LifePulse Atlas is part of Open World: energy, health, mental health, credit score, monthly bills, a joint household account when married, caring for your children, a quote of the day and the end of day check-in, on the Daily Journal and Life screen, which writes down your day for you. The Town Plaza has the hospital, schools by age, and an adult education center. Friends has a search box and a list of players online now. Six more majors (Agriculture, Culinary Arts, Music, Veterinary Technology, Psychology and Civil Engineering) with jobs, starter jobs that are not trucking, and more farm animals.</p>
     <h3>New in 2.9.0: Classes</h3>
     <p>Archery range: take five archery classes with a coach, from 10 meters up to 70 meters, or shoot a $15 practice end. Each end is 6 arrows. Before every arrow the coach tells you the wind. Choose Shoot aiming left, Shoot at center, or Shoot aiming right. You hear the bow, the arrow fly to the left or right and hit the target, and your score is spoken: 10 for a bullseye, down to 0 for a miss. Pass a class to unlock the next one.</p>
     <p>College: choose a major (Business, Nursing, Computer Science, Education, or Criminal Justice). Each has 3 courses. Pay $1,500 tuition, attend 3 lectures, then take a 3-question final exam; get 2 right to pass. Review notes any time. Pass all 3 courses to graduate. Every degree makes each job shift pay 20 percent more.</p>
@@ -375,6 +448,9 @@
 <script src="life2.js"></script>
 <script src="classes_data.js"></script>
 <script src="classes.js"></script>
+<script src="life3_data.js"></script>
+<script src="city_data.js"></script>
 <script src="game.js"></script>
+<script src="city.js"></script>
 </body>
 </html>
