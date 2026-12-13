@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.16.0: church, family and joint banking
+
+- Visit the church to worship and pray. Church bells play, and worship improves mental health.
+- Use the dedicated Family and Joint Banking screen to see your spouse, children and household balance, care for children, and transfer joint funds into checking.
+- The Daily Journal and Life screen still includes the same household balance and transfer action.
+
 ## New in 2.15.0: clear sound
 
 Every sound is now full quality (44.1 kHz, uncompressed), made from the original recordings with nothing filtered out, the same as the Linux game.

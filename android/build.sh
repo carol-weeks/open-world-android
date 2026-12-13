@@ -8,8 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 BT=$ANDROID_HOME/build-tools/35.0.0
 JAR=$ANDROID_HOME/platforms/android-35/android.jar
-VERSION_CODE=${VERSION_CODE:-13}
-VERSION_NAME=${VERSION_NAME:-2.15.0}
+VERSION_CODE=${VERSION_CODE:-14}
+VERSION_NAME=${VERSION_NAME:-2.16.0}
 rm -rf build && mkdir -p build/gen build/classes build/dex build/assets
 cp -r ../www build/assets/www
 "$BT/aapt2" compile --dir res -o build/res.zip
