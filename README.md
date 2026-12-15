@@ -97,7 +97,7 @@ A new Classes screen with an archery range and a college. Take five archery clas
 
 ## New in 2.8.0
 
-Notifications, friend requests and a list of everyone who joined, a daily streak ($6,000 each day you play), pregnancy (traditional 9 months or quick 9 days) with doctor appointments, cravings and baby names, build your own home or farm, an animal shelter with groomer, vet and pet store ($800 every time you care for your pet), a daily routine, and real everyday neighborhood sounds.
+Notifications, friend requests and a list of everyone who joined, a daily streak ($40,000 each day you play), pregnancy (traditional 9 months or quick 9 days) with doctor appointments, cravings and baby names, build your own home or farm, an animal shelter with groomer, vet and pet store ($800 every time you care for your pet), a daily routine, and real everyday neighborhood sounds.
 
 ## Install on Windows
 
