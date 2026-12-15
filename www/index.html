@@ -23,6 +23,7 @@
 <nav id="tabs" aria-label="Game screens">
   <button data-page="drive">Drive</button>
   <button data-page="jobs">Jobs</button>
+  <button data-page="workday">Work Day</button>
   <button data-page="home">Home</button>
   <button data-page="office">Home Office</button>
   <button data-page="kitchen">Kitchen</button>
@@ -40,6 +41,7 @@
   <button data-page="classes">Classes: Archery and College</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
   <button data-page="family">Family and Joint Banking</button>
+  <button data-page="children" hidden>Children</button>
   <button data-page="church">Church</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
@@ -208,8 +210,26 @@
     <input id="friend-search" type="search" autocomplete="off">
     <p id="online-list" aria-live="off"></p>
     <div id="friends-list" class="stack"></div>
+    <h3 id="all-players-title">All players, online and offline</h3>
+    <div id="all-players-filter" class="stack"></div>
+    <ul id="all-players" aria-label="All players, online and offline"></ul>
     <h3>Everyone who joined Open World</h3>
     <p id="joined-list"></p>
+  </section>
+
+  <section id="page-workday" hidden>
+    <h2>Work Day</h2>
+    <p id="workday-info"></p>
+    <div id="workday-actions" class="stack"></div>
+    <p id="workday-log"></p>
+  </section>
+
+  <section id="page-children" hidden>
+    <h2>Children</h2>
+    <p id="children-info"></p>
+    <div id="children-actions" class="stack"></div>
+    <h3>Every child</h3>
+    <p id="children-list"></p>
   </section>
 
   <section id="page-notifications" hidden>
@@ -340,6 +360,8 @@
     <h2>Music and Movies</h2>
     <p id="fun-info"></p>
     <div id="fun-list" class="stack"></div>
+    <h3>Concert music</h3>
+    <div id="fun-extra" class="stack"></div>
   </section>
 
   <section id="page-library" hidden>
@@ -462,6 +484,8 @@
     <button id="sr-mode" class="big" role="switch" aria-checked="true">Screen reader mode: On</button>
     <p>On: game messages go to TalkBack or your screen reader. Off: for sighted players; messages show on screen as captions.</p>
     <button id="open-a11y" class="big" hidden>Open Android accessibility settings, to turn TalkBack on or off</button>
+    <h3>Sound and music</h3>
+    <p>Sound effects and music are both on to start. Uncheck either one to turn it off.</p>
     <div class="stack" id="settings-checks"></div>
     <h3>Game clock</h3>
     <p id="clock-now"></p>
@@ -481,12 +505,22 @@
     <select id="set-traffic">
       <option value="1">Light</option><option value="2">Normal</option><option value="3">Heavy</option>
     </select>
+    <label for="set-music-volume">Music volume</label>
+    <select id="set-music-volume">
+      <option value="10">Very quiet</option><option value="20">Quiet</option><option value="30">Normal</option>
+      <option value="50">Loud</option><option value="70">Louder</option><option value="100">Loudest</option>
+    </select>
+    <p id="music-note" hidden>This device cannot play the music files (Ogg Vorbis). Sound effects still play.</p>
     <button id="reset" class="big danger">Start a new game</button>
   </section>
 
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.18.0: music, Work Day and Children</h3>
+    <p>Music on every screen, and Control M or the Settings screen turns it off or on. Settings also has a music volume. No music plays while you drive or listen to an audiobook. Every concert plays its own style: country at the country concert, jazz at the jazz club, rock, pop, gospel, classical, hip hop and Latin. Hear a 15 second preview first, and leave early with Leave the concert. The music is compressed; every sound effect stays uncompressed. Each screen plays its own sound when you open it, and so does every category you choose.</p>
+    <p>Work Day (Control W): Drive to work and Drive home do the whole trip, from the front door to walking inside. Start shift clocks you in; End shift clocks you out and pays you. Children (Control K): the screen opens when you start your family. Feed, bathe, read a story, play, go to the playground, pack the school bag, help with homework or sing a lullaby. Friends: a list of every player, online and offline, with when each was last seen.</p>
+    <p>Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License.</p>
     <h3>New in 2.17.3</h3>
     <p>The Plane screen is now part of the Airport, Plane, Train and Bus screen. Buy a ticket at the top, or fly your own SkyRunner Prop Plane from the hangar further down.</p>
     <h3>New in 2.17.2</h3>
@@ -578,5 +612,7 @@
 <script src="fun.js"></script>
 <script src="daily_data.js"></script>
 <script src="daily.js"></script>
+<script src="family_data.js"></script>
+<script src="family.js"></script>
 </body>
 </html>

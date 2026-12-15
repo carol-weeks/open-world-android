@@ -142,6 +142,69 @@ Real recordings only, mastered into 22050 Hz, 16-bit stereo PCM WAV.
 - `archery_draw.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Course Fabric 1.wav` (CC0 1.0), the archer's sleeve as the string is drawn.
 - `archery_hit.wav`, `archery_hit_2.wav`, `archery_hit_3.wav`: `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_01.ogg`, `wood_hit_03.ogg`, `wood_hit_05.ogg` (CC0 1.0), an arrow striking the target boss.
 - The arrow's flight reuses `pass_whoosh.wav`, a miss reuses `grass_step.wav`.
+
+## City Life: restaurants, bars, clubs, travel, concerts, movies and shops (2.12.0)
+
+Real recordings only, mastered into 44100 Hz, 16-bit stereo PCM WAV with no filtering (so nothing sounds muffled), level-matched, with seamless loops for the places you stay in.
+
+- `restaurant.wav`: Wikimedia Commons `File:Restaurant ambience.ogg` by stephan (Public Domain), made into a seamless loop.
+- `bar_crowd.wav`: the same recording (a different stretch) with `glass_clink` layered in.
+- `glass_clink.wav`, `glass_clink_2.wav`: `free-sfx-library`, `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Glass Glasses 1.wav` (CC0 1.0).
+- `silverware.wav`, `silverware_2.wav`, `silverware_3.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Silverware 1, 2 and 5.wav` (CC0 1.0).
+- `hangers.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Coat Hangers.wav` (CC0 1.0).
+- `popcorn.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Crinkle Plastic 1.wav` (CC0 1.0), a crinkly snack bag.
+- `shop_bell.wav`, `shop_bell_2.wav`: `lavender-cc0-sounds/100-CC0-SFX/bell_01.ogg` and `bell_03.ogg` (CC0 1.0).
+- `card_tap.wav`: `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardShove1.ogg` by Kenney (CC0 1.0), a card sliding into the reader.
+- `club_music.wav`: Wikimedia Commons `File:Jersey club 4 bar sample.ogg` by Zanahary (CC0), looped.
+- `concert_crowd.wav`, `cinema.wav`: Wikimedia Commons `File:Festival concert people crowd.ogg` by stephan (Public Domain); the cinema is its quietest stretch of people talking.
+- `airport.wav`: Wikimedia Commons `File:Sound inside Tocumen airport in Panama.flac` by Wilfredo Rodríguez (CC0), a lossless recording.
+- `train.wav`: Wikimedia Commons `File:Taiwan railways EP727 train cars sounds.ogg` by Jidanni (CC0).
+- `bus.wav`: Wikimedia Commons `File:Tram doors open and close hiss and beeping.ogg` by stephan (Public Domain), doors hissing open and closing as you board.
+- Not used because they sounded muffled or clipped: a Munich bus recording (16 kbps), two British train recordings, and the old `Detroit62.ogg` diesel file.
+
+## Farm animals and the Livestock Market (2.13.0)
+
+Real recordings only, mastered into 44100 Hz, 16-bit stereo PCM WAV with no filtering. Each animal has its own sound.
+
+- `farm_chicken.wav`, `farm_cow.wav`, `farm_goat.wav`, `farm_horse.wav`: Wikimedia Commons `File:Chicken in Antefasy.wav`, `Cow in Antefasy.wav`, `Goat in Antefasy.wav`, `Horse in Antefasy.wav` by Gasybeaugosse2020 (CC0), lossless; the first three are now full quality instead of 22050 Hz.
+- `farm_duck.wav`: Wikimedia Commons `File:Duck in Vezo.ogg` by Gasybeaugosse2020 (CC0). `farm_duck_2.wav`: `File:Ducks snatching.ogg` by Bert76 (CC0).
+- `farm_sheep.wav`: Wikimedia Commons `File:Sheep bleating.ogg` by earthcalling (Public Domain).
+- `farm_pig.wav`: Wikimedia Commons `File:618483 foleyhaven piglet-squeal-01.flac` by Foleyhaven (CC0), lossless.
+- `farm_bees.wav`: Wikimedia Commons `File:Honeybee-hive.ogg` by Skinkie (CC0).
+- `farm_rabbit.wav`: Wikimedia Commons `File:Rabbit oinks and squeaks.wav` by kessir (CC0), lossless.
+- `farm_alpaca.wav`: no alpaca recording exists in these libraries, so the alpaca plays soft fiber being handled: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Course Fabric 2.wav` (CC0 1.0).
+
+## Marina, spa and arcade (2.14.0)
+
+Mastered into 44100 Hz, 16-bit stereo PCM WAV with no filtering.
+
+- `marina.wav`, `boat_engine.wav`: Wikimedia Commons `File:Boat by a wharf 3.ogg` and `Boat by a wharf 1.ogg` by ezwa (Public Domain), real boats at a wharf.
+- `ship_horn.wav`: Wikimedia Commons `File:Original foghorn at East Brother Island Lighthouse.ogg` by Elwood P. Dowd (CC0). (The cruise ship horn recording was distorted, so it was not used.)
+- `waves.wav`, `splash.wav`: `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_water_02.ogg` and `100-CC0-SFX/splash_01.ogg` (CC0 1.0).
+- `spa.wav`: Wikimedia Commons `File:Fountain in toulouse.ogg` by aldor (Public Domain), a real fountain.
+- `arcade.wav`: Wikimedia Commons `File:Komiku - 27 - Tetros Arcade Cabinet.ogg` by Komiku (CC0), arcade music.
+- `arcade_coin.wav`: `lavender-cc0-sounds/80-CC0-RPG-SFX/item_coins_01.ogg` (CC0 1.0), real coins.
+- `arcade_hit.wav`, `arcade_miss.wav`, `arcade_win.wav`, `arcade_prize.wav`, `arcade_start.wav`: `lavender-cc0-sounds/MMRetroArcadeSoundsPack1_0_5/Misc/wav/Beep1, Beep4, KerChing1, Bell1, OldSchool3` (CC0 1.0), electronic arcade machine sounds from the lossless WAV versions.
+- Audiobooks in the Library stream from LibriVox (public domain recordings) through the Internet Archive; nothing is stored in the game.
+
+## Every sound re-made at full quality (2.15.0)
+
+Every older sound above was made again from its original recording at 44100 Hz, 16-bit stereo PCM WAV, uncompressed, with no low-pass filter (the older versions were cut down to 22050 Hz, which removed everything above 11 kHz and made them sound muffled). Levels are matched and loops are seamless. Where an older sound used a computer-made effect for something natural, it now uses a real recording:
+
+- Footsteps: Kenney Impact Sounds (concrete, grass, carpet) and Kenney RPG Audio (wood floors) (CC0).
+- Doors, locks, truck cab, jail door, seat belt, couch: Kenney RPG Audio and `lavender-cc0-sounds/100-CC0-SFX` and `100-CC0-wood-metal-SFX` (CC0). Gavels: real wood knocks from the same packs.
+- Crashes, punches, kicks, blocks: Kenney Impact Sounds metal, glass, plate and punch recordings, Kenney RPG cloth, `BB_Retail Therapy Sample Pack/Beefy Thud 1.wav` and `75-cc0-breaking-falling-hit-sfx` glass (CC0). Whooshes: `Micro Pack - Organic Wooshes` (CC0). Boxing bell: `100-CC0-SFX/bell_02.ogg` rung twice.
+- Rain and thunder: Wikimedia Commons `File:Thunderstorm after hot summer day 17 minutes 01 of 04.ogg` (Public Domain), plus `100-cc0-sfx-2/sfx100v2_thunder_01.ogg` (CC0).
+- Places: Wikimedia Commons `Waidachswald Oberschefflenz Abend 20250616 2005.ogg` (CC0), `363120 fractalstudios water-trickle.wav` (CC0), `Sunday in the city street noise1.ogg` and `noise2.ogg`, `Corner of a sheep field in summer.ogg`, `Medium rooster crowing.ogg`, `Gull 1.ogg`, `Boat by a wharf 3.ogg` (Public Domain), `lavender-cc0-sounds` water loops, `redeclipse-ambience/eerie_wind.ogg` and `bb - Fans and Drones/Outside.wav` (CC0).
+- Rooms and screens: `bb - Fans and Drones` (air vent, furnace, fans, dehumidifier, computer, refrigerator), `bb - Keyboard Sounds`, Wikimedia Commons `Shopping mall less crowded.ogg`, `Restaurant ambience.ogg`, `Ambient classroom mono.ogg` and `Festival concert people crowd.ogg` (Public Domain), and `100-cc0-sfx-2` construction, machine and highway loops.
+- Home and kitchen: the same `lavender-cc0-sounds` files listed in 2.6.0 to 2.9.0, now at full quality, and Wikimedia Commons `Pouring water in mug in sink.ogg` (Public Domain) for pouring and drinking.
+- Electronic sounds (phone, bank, notifications, fingerprint reader, turn signals, camera) stay electronic, from their original `sfx-kit`, `soundkit` and `plinkfx` files at full quality.
+- Bells, crowds and the rest: the same Wikimedia Commons originals listed above, now downloaded fresh and kept at full quality.
+- Engines: the cars use Wikimedia Commons `File:Rover-v8-rr79.ogg` (Public Domain), a real V8, in short seamless loops at different pitches for each car. The truck uses real diesel engines from Wikimedia Commons `File:Boat by a wharf 1.ogg` and `Boat by a wharf 3.ogg` by ezwa (Public Domain). (The old truck recording, `Detroit62.ogg`, was too dull, and the old car loops stopped near 1 kHz.) Starting up: OpenGameArt `generic_car_startengine.wav` (CC0). The live engine mixer now uses numpy, so it runs at full quality without slowing the game.
+- Plane: Wikimedia Commons `File:Sound of AN-24 airplane.ogg` (Public Domain), a real propeller airliner.
+- Horns, alarm clocks and applause: Wikimedia Commons `AirChime K5LA.ogg`, `Car Horn.wav` (CC0), `Alarm Clock (Directory.Audio).mp3`, `Mechanical Clock Ring (Directory.Audio).mp3` (CC0) and `Slow starting applause.ogg` (Public Domain).
+- Tire skids: no free real recording was found, so they use `plinkfx/vehicle/tire-screech-1.wav` and `-2.wav` (CC0), a clean computer-made screech, at full quality.
+
 ## Added in 2.17.0 (Daily Life)
 
 Every new sound is a real recording from BigSoundBank.com by Joseph Sardin (CC0 1.0, https://bigsoundbank.com/licenses.html), recorded at 48 kHz, 16 bit, and saved here as 44100 Hz, 16-bit stereo PCM WAV, not compressed and with nothing filtered out. The sound number on BigSoundBank is given for each one. Additional sounds: Joseph SARDIN - BigSoundBank.com.
@@ -176,3 +239,22 @@ Real recordings from BigSoundBank.com (CC0), saved as 44100 Hz, 16-bit stereo PC
 - `page_help.wav`: #0080 Paris Apartment, closed window. `page_library.wav`: #0080 with #3235 pencil. `page_office.wav`: #2458 with #1733 Slow Keyboard.
 - `page_mechanic.wav`: #0604 Underground parking, with #0965 Impact wrench and #1487 Air compressor.
 
+
+
+## Added in 2.18.0 (Children tab, Work Day tab)
+
+Real recordings from BigSoundBank.com (CC0), saved as uncompressed 44100 Hz, 16-bit mono PCM WAV with nothing filtered out.
+
+- `child_laugh.wav`: #0980 Laughing Boy of 16 Months. `child_giggle.wav`: #1420 Boy 2-3 years old, tickling. `toy_squeak.wav`: #3336 Toy squeak.
+- `playground_swing.wav`: #1094 Swing, lightly loaded. `backpack_zip.wav`: #1862 Zip. `music_box.wav`: #0416 Plush music box.
+- `child_bath.wav`: #0192 Swirl in the water (bathtub). `child_feed.wav`: #0686 Yoghurt pot and spoon. `shift_bell.wav`: #1922 Industrial doorbell (the shift bell).
+
+
+## Music (2.18.0)
+
+The music in `music/` is compressed (Ogg Vorbis, 44100 Hz stereo, about 128 kbit/s). Only the music is compressed; every sound effect stays an uncompressed WAV.
+
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+"Hall of the Mountain King" (Edvard Grieg) uses source recordings placed in the public domain by the Musopen project. Songs longer than 3 minutes are shortened to 3 minutes with a fade out.
+
+Songs: Sunshine, Guts and Bourbon, River Valley Breakdown, In Your Arms, Cool Vibes, Exhilarate, Amazing Grace 2011, Hall of the Mountain King, Vicious, Arroz Con Pollo, Fireflies and Stardust, Local Forecast, Daily Beetle, Funky Chunk, Carefree, Morning, Wallpaper, Fluffing a Duck, Werq, Easy Lemon, Lobby Time, Hidden Agenda, Happy Alley, Dreamy Flashback, Monkeys Spinning Monkeys, Cattails, Wagon Wheel, Investigations, Meditation Impromptu 01, Evening, With Regards, Merry Go, Bossa Antigua, Airport Lounge, The Entertainer, Gymnopedie No. 1, Secret of Tiki Island, 8bit Dungeon Level, Thief in the Night, Sneaky Snitch, Mining by Moonlight, Peaceful Desolation.

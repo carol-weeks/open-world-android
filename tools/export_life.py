@@ -82,3 +82,18 @@ with open(out, "w", encoding="utf-8") as f:
     for n in names:
         f.write(f"const DAILY_{n} = {json.dumps(plain(getattr(dl, n)), ensure_ascii=False)};\n")
 print("wrote", out)
+
+# 2.18.0: music, sounds for every screen and category, Work Day and Children
+import music_world as mw  # noqa: E402
+import family_work as fwk  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "family_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.18.0 music, Work Day and Children data, made from music_world.py and family_work.py "
+            "by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("TRACKS", "TAB_MUSIC", "GENRE_MUSIC", "TAB_ARRIVAL_SOUNDS", "COMBO_SOUNDS", "CREDIT_LINE"):
+        f.write(f"const FW_{n} = {json.dumps(plain(getattr(mw, n)), ensure_ascii=False)};\n")
+    f.write(f"const FW_CHILD_CARE = {json.dumps(plain(fwk.CHILD_CARE), ensure_ascii=False)};\n")
+    f.write(f"const FW_PLAYER_FILTERS = {json.dumps(plain(fwk.PLAYER_FILTERS), ensure_ascii=False)};\n")
+print("wrote", out)

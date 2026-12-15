@@ -122,7 +122,7 @@ function show(name, announce = true) {
   }
   if (name === "map") drawMap();
   if (name === "drive") resizeRoad();
-  if (snd()) Sfx.click();
+  if (snd() && !(typeof tabArrivalSound === "function" && tabArrivalSound(name))) Sfx.click();
   if (snd() && PAGE_SOUNDS.includes(name)) {
     const sn = (name === "mall" && MALL_AREAS[(data.mall_area || 0) % MALL_AREAS.length] === "Food Court") ? "mall_food_court" : "page_" + name;
     Sfx.scene("room", sn, 0.34, true);
@@ -390,7 +390,7 @@ function refreshStats() {
 const CHECKS = [
   ["speech", "Built-in voice", "Speak messages with the phone voice. Best for driving."],
   ["talkback", "Send messages to TalkBack", "When TalkBack is on, it reads game messages too."],
-  ["sounds", "Sound effects and traffic beeps", ""],
+  ["sounds", "Sound effects: on or off", "Every sound effect, background sound and traffic beep"],
   ["engine", "Engine sound", ""],
   ["vibrate", "Vibration", "Buzz for crashes, close traffic and warnings"],
   ["autobrake", "Auto brake assist", "The truck slows down for traffic ahead by itself"],

@@ -6,6 +6,18 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.18.0: music, Work Day and Children
+
+- Music on every screen (compressed Ogg Vorbis). Control M or Settings turns it off or on, and Settings has a music volume.
+- Every concert plays its own style: country, jazz, rock, pop, gospel, classical, hip hop and Latin, with 15 second previews.
+- Every screen plays its own uncompressed sound when you open it, and so does every category you choose. 9 new real recordings.
+- Work Day screen (Control W): Drive to work, Drive home, Start shift and End shift.
+- Children screen (Control K): opens when you start your family, with feeding, bath time, stories, play, the playground, school bags, homework and lullabies.
+- Friends: every player, online and offline, with when each was last seen.
+- iPhone note: the music needs an iPhone system that plays Ogg Vorbis (iOS 18.4 or newer). Older iPhones still get every sound effect.
+
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License. The song list is in www/sounds/SOURCES.md.
+
 ## New in 2.17.3: the plane is at the airport
 
 - The Plane tab is now part of the Airport, Plane, Train and Bus tab. Buy a ticket for a plane, train or bus at the top, or fly your own SkyRunner Prop Plane from the hangar further down. On the computer, Alt+2 opens it, and Alt+P still works too.
