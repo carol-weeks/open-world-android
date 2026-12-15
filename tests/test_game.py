@@ -212,7 +212,7 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()"); pg.wait_for_timeout(1500)
-    check("all sounds load", js("Sfx.loaded()") == "314 of 314", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "330 of 330", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")
@@ -517,6 +517,14 @@ with sync_playwright() as p:
     check("new engine and animal sounds are there", js("""async () => {
         const n = ['engine_sedan', 'engine_diesel', 'engine_start_sedan', 'engine_off_diesel', 'dog_bark_3', 'farm_cow_2', 'farm_chicken_3'];
         return (await Promise.all(n.map(async x => (await fetch(`sounds/${x}.wav`)).ok))).every(Boolean); }"""))
+    check("every screen has its own sound", js("""async () => {
+        const pages = [...document.querySelectorAll('#tabs button')].map(b => b.dataset.page);
+        const old = ["jobs", "store", "mall", "combat", "plane", "bank", "friends", "garage", "school", "jail", "court", "map",
+                     "home", "pets", "build", "classes", "restaurants", "travel", "fun", "marina", "arcade"];
+        const missing = pages.filter(p => !old.includes(p) && !DAILY_TAB_SCENES[p]);
+        const files = Object.values(DAILY_TAB_SCENES).map(v => v[0]).concat(Object.values(DAILY_JOB_CATEGORY_SOUNDS), Object.values(DAILY_DESTINATION_SOUNDS), Object.values(DAILY_MEAL_SOUNDS));
+        const bad = (await Promise.all(files.map(async n => (await fetch(`sounds/${n}.wav`)).ok ? '' : n))).filter(Boolean);
+        return JSON.stringify({ missing, bad }); }""") == '{"missing":[],"bad":[]}')
     check("big rigs are not for sale", not any(js("[...document.querySelectorAll('#dealer button')].map(b => b.dataset.key)").count(k) for k in ["t1", "t2", "t3"]))
     pg.reload()
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))

@@ -84,6 +84,8 @@ window.Sfx = (() => {
     "farm_alpaca", "farm_bees", "farm_duck", "farm_duck_2", "farm_horse", "farm_pig", "farm_rabbit", "farm_sheep",
     // 2.14.0 marina, spa and arcade
     "arcade", "arcade_coin", "arcade_hit", "arcade_miss", "arcade_prize", "arcade_start", "arcade_win", "boat_engine", "marina", "ship_horn", "spa", "splash", "waves",
+    // 2.17.2 a background sound for every screen
+    "church_bell", "ecg_beep", "page_church", "page_drive", "page_family", "page_help", "page_journal", "page_library", "page_mechanic", "page_notifications", "page_office", "page_pregnancy", "page_settings", "page_stats", "page_streak", "page_town",
     // 2.17.1 engines and animals
     "cat_meow_5", "dog_bark_3", "dog_bark_4", "engine_diesel", "engine_off_diesel", "engine_sedan", "engine_start_car_2", "engine_start_diesel", "engine_start_sedan", "farm_chicken_2", "farm_chicken_3", "farm_cow_2", "farm_duck_3", "farm_goat_2", "farm_horse_2", "farm_rabbit_2", "farm_sheep_2",
     // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
