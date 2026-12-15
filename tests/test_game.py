@@ -66,7 +66,7 @@ with sync_playwright() as p:
     })()"""))
     pg.fill("#driver-name", "Tester")
     pg.click("#start-game")
-    check("players get their money, on the Home screen", js("data.money") == 56467.49 and pg.is_visible("#page-home"))
+    check("players get their money, on the Home screen", js("data.money") == 90467.49 and pg.is_visible("#page-home"))
     check("daily streak paid once on start", js("data.streak.count") == 1 and js("claimDailyStreak(data)") is None)
     check("developers get more, once", js("""['Josh','carol Weeks',' CHASE','Kevin'].every(n => {
         const d = newSave(); d.driver = n; grantMoney(d); grantMoney(d); return d.money >= 2365946; })"""))

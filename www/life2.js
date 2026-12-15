@@ -7,7 +7,7 @@
  */
 "use strict";
 
-const DAILY_STREAK_REWARD = 6000;
+const DAILY_STREAK_REWARD = 40000;
 const PET_CARE_REWARD = 800;
 const MAX_NOTIFICATIONS = 200;
 const DAY_MS = 86400000;
