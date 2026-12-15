@@ -4,8 +4,8 @@
    Each screen has three greetings that take turns. A greeting waits a moment, so TalkBack or VoiceOver
    says the screen's name first, and is skipped when you have already moved on, so moving through the
    screens quickly stays quiet. The same screen does not greet you again for two minutes. A recorded
-   voice (sounds/greetings, made with ElevenLabs) plays when there is one; otherwise the game speaks the
-   words. Settings has a switch to turn greetings off. */
+   voice (sounds/greetings, uncompressed WAV made with ElevenLabs) plays when there is one; otherwise
+   the game speaks the words. Settings has a switch to turn greetings off. */
 const GREET_DELAY = 1200;
 const GREET_AGAIN = 120000;
 let greetTimer = 0;
@@ -28,7 +28,7 @@ function nextGreeting(name) {
   greetTurn[name] = i + 1;
   greetLast[name] = Date.now();
   const rec = (OW_GREETINGS_RECORDED[name] || [])[i];
-  return { text: lines[i], clip: rec ? `sounds/greetings/${name}_${i + 1}.mp3` : null };
+  return { text: lines[i], clip: rec ? `sounds/greetings/${name}_${i + 1}.wav` : null };
 }
 
 function stopGreeting() {
