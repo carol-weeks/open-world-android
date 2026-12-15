@@ -702,7 +702,7 @@ function buyCombatGear(item) {
 function refreshPlane() {
   if (!data.plane) data.plane = { owned: true, name: "SkyRunner Prop Plane", fuel: 100, flights: 0, air_km: 0 };
   const p = data.plane, here = data.city;
-  setText("plane-title", `${p.name} (${here} Airfield)`);
+  setText("plane-title", `Your own plane: ${p.name}, at the ${here} airfield hangar`);
   setText("plane-info", `Owned immediately: Yes. Current airfield: ${here}. Aviation fuel: ${Math.round(p.fuel)}%. Flights flown: ${p.flights}, Air distance: ${p.air_km.toFixed(1)} km.`);
   syncButtons($("plane-actions"), [
     ["plane-start", "Start plane engine", startPlaneEngine],

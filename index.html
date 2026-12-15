@@ -43,14 +43,13 @@
   <button data-page="church">Church</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
-  <button data-page="travel">Airport, Train and Bus</button>
+  <button data-page="travel">Airport, Plane, Train and Bus</button>
   <button data-page="fun">Music and Movies</button>
   <button data-page="library">Library: Audiobooks</button>
   <button data-page="marina">Marina and Yacht Club</button>
   <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
   <button data-page="mechanic">Mechanic</button>
-  <button data-page="plane">Plane</button>
   <button data-page="school">School</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -327,9 +326,14 @@
   </section>
 
   <section id="page-travel" hidden>
-    <h2>Airport, Train and Bus</h2>
+    <h2>Airport, Plane, Train and Bus</h2>
     <p id="travel-info"></p>
     <div id="travel-list" class="stack"></div>
+    <h3 id="plane-title">Your own plane: SkyRunner Prop Plane</h3>
+    <p id="plane-info"></p>
+    <div id="plane-actions" class="stack"></div>
+    <h3>Fly your own plane to a town</h3>
+    <div id="plane-list" class="stack"></div>
   </section>
 
   <section id="page-fun" hidden>
@@ -436,14 +440,6 @@
     <div id="office-list" class="stack"></div>
   </section>
 
-  <section id="page-plane" hidden>
-    <h2 id="plane-title">SkyRunner Prop Plane</h2>
-    <p id="plane-info"></p>
-    <div id="plane-actions" class="stack"></div>
-    <h3>Fly to a town</h3>
-    <div id="plane-list" class="stack"></div>
-  </section>
-
   <!-- Map -->
   <section id="page-map" hidden>
     <h2>Towns and distances</h2>
@@ -491,6 +487,8 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.17.3</h3>
+    <p>The Plane screen is now part of the Airport, Plane, Train and Bus screen. Buy a ticket at the top, or fly your own SkyRunner Prop Plane from the hangar further down.</p>
     <h3>New in 2.17.2</h3>
     <p>Every screen has its own real background sound, and choosing a section, like a job category, a place to drive to, a meal or a car, plays a fitting sound.</p>
     <h3>New in 2.17.1</h3>
