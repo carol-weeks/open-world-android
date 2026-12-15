@@ -142,3 +142,15 @@ Real recordings only, mastered into 22050 Hz, 16-bit stereo PCM WAV.
 - `archery_draw.wav`: `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Course Fabric 1.wav` (CC0 1.0), the archer's sleeve as the string is drawn.
 - `archery_hit.wav`, `archery_hit_2.wav`, `archery_hit_3.wav`: `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_hit_01.ogg`, `wood_hit_03.ogg`, `wood_hit_05.ogg` (CC0 1.0), an arrow striking the target boss.
 - The arrow's flight reuses `pass_whoosh.wav`, a miss reuses `grass_step.wav`.
+## Added in 2.17.0 (Daily Life)
+
+Every new sound is a real recording from BigSoundBank.com by Joseph Sardin (CC0 1.0, https://bigsoundbank.com/licenses.html), recorded at 48 kHz, 16 bit, and saved here as 44100 Hz, 16-bit stereo PCM WAV, not compressed and with nothing filtered out. The sound number on BigSoundBank is given for each one. Additional sounds: Joseph SARDIN - BigSoundBank.com.
+
+- `gym_treadmill.wav`: #1319 Fast Steps on Concrete, layered with `Small Fan.wav` from the lavender CC0 pack for the motor hum (no free treadmill recording exists).
+- `gym_bike.wav`: #0140 Bicycle Rear Wheel. `gym_rower.wav`: #1513 Rowing Quickly (a water rowing machine sounds like this). `gym_weights.wav`: #3290 Dumbbell, use. `gym_breath.wav`: #1345 Breathless Woman.
+- `gym_ambience.wav`: #1319, #3291 Dumbbell use and #1103 Breathless Man, with the fan, looped.
+- `cook_stove.wav`: #0057 Gas stove. `cook_egg.wav`: #0485 Fried egg. `cook_fry.wav`, `cook_fry_2.wav`: #0144 and #0145 Frying pan. `cook_saute.wav`: #1676 Fried potatoes. `cook_chop.wav`, `cook_chop_2.wav`: #2070 and #2068 Cutting board, zucchini. `cook_mixer.wav`: #1752 Electric hand mixer. `cook_bread.wav`: #1247 Bread knife. `cook_kettle.wav`: #0660 Electric kettle. `cook_oven.wav`: #0102 Electric oven. `cook_timer.wav`: #0056 Timer. `cook_plate.wav`: #1191 Cutlery, set on a plate. `cook_boil.wav`: `water_boiling.ogg` from the lavender CC0 pack.
+- `typing_fast.wav`: #1734 Quick Keyboard. `typing_slow.wav`: #1733 Slow Keyboard. `mouse_click.wav`, `mouse_double.wav`: #1735 and #1736 Raspberry mouse. `office_printer.wav`: #0169 Inkjet printer.
+- `impact_wrench.wav`, `impact_wrench_2.wav`: #0964 and #0965 Impact wrench. `air_compressor.wav`: #1487 Air compressor. `ratchet.wav`, `ratchet_big.wav`: #0794 Small ratchet and #0795 Large ratchet. `hood_close.wav`: #0119 Car hood closing.
+- `car_door_out.wav`: #1526 Car Door (outside). `car_door_in.wav`: #0655 Car door (inside). `engine_off.wav`: #0966 Small gasoline engine, the engine stopping.
+- `store_supermarket.wav`: #0579 Supermarket cash registers. `mall_arcade.wav`: #0646 Small shopping arcade in London. `shop_chime.wav`: #3588 Shop doorbell chime. `store_scan.wav`: #1417 Beep of a Cash Register.

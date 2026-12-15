@@ -26,6 +26,8 @@ def check(name, ok, extra=""):
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--mute-audio", "--autoplay-policy=no-user-gesture-required"])
     pg = b.new_page(viewport={"width": 400, "height": 860})
+    # The test browser must never talk over the player's screen reader.
+    pg.add_init_script("try { Object.defineProperty(window, 'speechSynthesis', { value: undefined }); } catch (e) {}")
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "favicon" not in m.text and "404" not in m.text else None)
@@ -50,9 +52,12 @@ with sync_playwright() as p:
                 pick = want
             pg.locator("#quiz-choices button").nth(pick).click()
 
-    def take_job():  # one that fits the truck
-        js("data.jobs[0].cls = 1; refreshAll()")
-        pg.click("#job-list button >> nth=0")
+    def take_job():  # 2.17.0: walk out, get in, start the engine and drive to the gym
+        js("trip = null; daily().commute.stage = 'inside'; daily().commute.place = 'home'; destPick = 2; refreshAll()")
+        go("drive")
+        key("commute-actions", "c-walk_out")
+        if js("daily().commute.stage") == "at_vehicle":
+            key("commute-actions", "c-get_in"); key("commute-actions", "c-start"); key("commute-actions", "go")
 
     check("newSave starts at $50,000 minimum with Plane owned and stocked kitchen", js("""(() => {
         const d = newSave();
@@ -103,14 +108,14 @@ with sync_playwright() as p:
     js("flyPlane('Maple Ridge', false); data.money = 650; data.home.inside = true; data.home.room = 0; refreshAll()")
     go("jobs"); take_job()
     check("cannot drive while inside", js("trip") is None and "inside" in status(), status())
-    key("work-list", "freight"); answer_quiz([True, True, True, True]); key("work-list", "shift")
-    check("work pays cash", js("data.money") == 970, status())
+    go("jobs"); key("work-list", "it_desktop_support"); answer_quiz([True, True, True, True]); key("work-list", "shift")
+    check("work pays cash", js("data.money") == 950, status())
     go("bank"); key("bank-actions", "open")
     check("bank opens", js("data.bank.opened"))
     key("bank-actions", "dep")
-    check("deposit", js("data.bank.checking") == 125 and js("data.money") == 870)
+    check("deposit", js("data.bank.checking") == 125 and js("data.money") == 850)
     go("jobs"); key("work-list", "shift")
-    check("pay goes to the bank", js("data.bank.checking") == 445)
+    check("pay goes to the bank", js("data.bank.checking") == 425)
     go("store"); key("store-list", "phone_flip"); key("store-list", "marriage_license")
     go("bank"); key("phone-actions", "call-ray")
     check("phone call", "Uncle Ray" in status())
@@ -159,19 +164,20 @@ with sync_playwright() as p:
     pg.click("#w-smoke"); pg.click("#w-in")
     check("get in", not js("trip.outside") and pg.is_visible("#controls"))
     js("paused = true"); money0 = js("data.money"); js("bot()")
-    check("delivery finishes", js("trip") is None and js("data.stats.deliveries") == 1, status())
-    check("delivery pays", js("data.money") > money0, f"{money0} {js('data.money')} {status()}")
+    check("drive arrives at the gym", js("trip") is None and js("daily().commute.place") == "gym"
+          and js("daily().commute.stage") == "running" and "arrived" in status(), status())
+    check("the drive wears the car", js("carState(data.truck).oil") < 100)
+    go("drive"); key("commute-actions", "c-turn_off"); key("commute-actions", "c-get_out"); key("commute-actions", "c-walk_in")
+    check("park and walk in", js("daily().commute.stage") == "inside" and "walk from the parking lot" in status(), status())
 
-    for lesson in ["l1", "l2", "l3", "cdl"]:
+    for lesson in ["l1", "l2", "l3"]:
         for _ in range(8):
             go("school"); key("school-list", lesson); js("paused = true"); js("bot()")
-            if js(f"data.school.lessons.includes('{lesson}') || ('{lesson}' === 'cdl' && data.school.cdl)"):
+            if js(f"data.school.lessons.includes('{lesson}')"):
                 break
-        check("school " + lesson, js(f"data.school.lessons.includes('{lesson}') || ('{lesson}' === 'cdl' && data.school.cdl)"), status())
-    js("data.money += 1000; data.school.cdl = false; data.city_life.pay_with = 'cash'"); go("school"); key("school-list", "lic-cdl")
-    answer_quiz([True] * 6)
-    check("CDL written test", js("data.school.written") and js("data.school.cdl") and pg.is_visible("#page-school"), status())
-    js("data.school.cdl = false; data.school.written = false")
+        check("school " + lesson, js(f"data.school.lessons.includes('{lesson}')"), status())
+    check("no CDL lessons or delivery jobs left", not js("SCHOOL_LESSONS.some(l => l.id === 'cdl' || l.id === 'written')")
+          and not js("EMPLOYMENT_ROLES.some(r => r.id === 'freight' || r.id === 'courier')"))
 
     # Crime and punishment, with the dice fixed.
     js("data.home.inside = false; data.home.locked = true; data.law.wanted = 0; refreshAll()")
@@ -193,19 +199,20 @@ with sync_playwright() as p:
     check("arrest ends the drive", js("trip") is None and js("data.law.in_jail"), status())
     js("pleadGuilty()")
 
-    # Closing the app in the middle of a drive puts the job back, and nothing else is lost.
-    go("jobs"); n = js("data.jobs.length"); take_job(); js("save()")
+    # Closing the app in the middle of a drive loses nothing.
+    take_job(); js("save()")
     pg.reload()
-    check("save survives closing", js("data.jobs.length") == n and js("data.spouse") == "Maya" and js("trip") is None)
-    js("show('jobs')"); take_job(); pg.click("#i-abandon")
-    check("abandon", js("trip") is None and "abandoned" in status(), status())
+    check("save survives closing", js("data.spouse") == "Maya" and js("trip") is None)
+    take_job(); pg.click("#i-abandon")
+    check("end a drive", js("trip") is None and "pull over" in status(), status())
     for n in ["drive", "jobs", "home", "store", "mall", "combat", "bank", "friends", "garage", "plane", "school", "jail", "court", "map", "stats", "settings", "help",
-              "notifications", "streak", "pregnancy", "build", "pets", "classes", "lifepulse", "town", "restaurants", "travel", "fun", "library", "marina", "arcade"]:
+              "notifications", "streak", "pregnancy", "build", "pets", "classes", "lifepulse", "town", "restaurants", "travel", "fun", "library", "marina", "arcade",
+              "mechanic", "gym", "kitchen", "office"]:
         go(n)
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()"); pg.wait_for_timeout(1500)
-    check("all sounds load", js("Sfx.loaded()") == "259 of 259", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "297 of 297", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")
@@ -320,7 +327,7 @@ with sync_playwright() as p:
         const sounds = [...new Set(EMPLOYMENT_ROLES.map(r => r.sound).filter(Boolean)), ...MALL_STORES.map(s => s.sound), ...TOWN_SHOPS.map(s => s.sound)];
         const badSfx = (await Promise.all(sounds.map(async s => (await fetch(`sounds/${s}.wav`)).ok ? '' : s))).filter(Boolean);
         return JSON.stringify({ majors: COLLEGE_MAJORS.length, missingJobs, badSfx });
-    }""") == '{"majors":18,"missingJobs":[],"badSfx":[]}')
+    }""") == '{"majors":19,"missingJobs":[],"badSfx":[]}')
     js("data.money = 5000; data.home.apt_rented = true; data.bank.opened = true; data.bank.checking = 1000; data.bank.savings = 0; refreshAll()")
     go("bank")
     pg.fill("#bank-amount", "123.45"); key("bank-extras", "dep")
@@ -367,7 +374,7 @@ with sync_playwright() as p:
     check("2 of 4 is not hired", not js("data.employment.hired") and "need 3" in status(), status())
     pg.click('#work-list button[data-key="paramedic"]'); answer_quiz([True, True, True, True])
     check("4 of 4 is hired", js("data.employment.role_id") == "paramedic", status())
-    for _ in range(2):
+    for _ in range(3):   # all, IT and computers, schools, hospital
         key("work-cats", "cat")
     check("job category filter", js("[...document.querySelectorAll('#work-list button')].every(b => !EMPLOYMENT_ROLES.find(r => r.id === b.dataset.key) || roleCategory(EMPLOYMENT_ROLES.find(r => r.id === b.dataset.key)) === 'hospital')")
           and pg.locator('#work-list button[data-key="bartender"]').count() == 0)
@@ -418,12 +425,6 @@ with sync_playwright() as p:
     for _ in range(6):
         pg.locator("#quiz-choices button").nth(right_license()).click()
     check("driver's license by written test", js("data.licenses.drivers") is True, status())
-    key("school-list", "lic-cdl")
-    answer_quiz([True, True, True, False, False, False])
-    check("3 of 6 fails the CDL", not js("data.school.cdl"), status())
-    key("school-list", "lic-cdl")
-    answer_quiz([True, True, True, True, False, False])
-    check("4 of 6 earns the CDL", js("data.school.cdl") is True, status())
     go("marina"); key("marina-list", "buy-fishing")
     check("buy a fishing boat", js("data.marina.boats.includes('fishing')"), status())
     key("marina-list", "out-fishing")
@@ -452,6 +453,62 @@ with sync_playwright() as p:
         {name: 'b1.mp3', format: 'VBR MP3', title: 'One', track: '1/2', length: '01:00'}]}).map(c => c.title + c.seconds).join()""") == "One60,Two60")
     check("liquor store and spa at the mall", js("MALL_STORES.some(s => s.id === 'liquor') && MALL_STORES.some(s => s.id === 'spa')")
           and js("[...MALL_STORES, ...TOWN_SHOPS].every(s => s.items.length >= 6)"))
+    # ---- 2.17.0 Daily Life
+    js("data.money = 100000; data.city_life.pay_with = 'cash'; data.home.inside = false; data.home.locked = true; trip = null;"
+       "daily().commute.place = 'home'; daily().commute.stage = 'inside'; task = null; refreshAll()")
+    go("kitchen"); key("kitchen-list", "cook-scrambled_eggs")
+    for k in "fsctp":
+        pg.keyboard.press(k)
+    check("cook breakfast with the keyboard", js("daily().meals_cooked") == 1 and "eggs" in js("daily().last_meal").lower(), status())
+    key("kitchen-list", "meal"); key("kitchen-list", "menu-turkey_sandwich")
+    check("put lunch on the menu", js("daily().menu.lunch") == "turkey_sandwich")
+    key("kitchen-list", "meal"); key("kitchen-list", "meal"); key("kitchen-list", "meal")
+    key("kitchen-list", "cook-scrambled_eggs"); pg.keyboard.press("x")
+    check("wrong key is not accepted", js("task.pos") == 0 and "Not that one" in status(), status())
+    key("task-kitchen", "st-0")
+    check("tap a step button on a phone", js("task.pos") == 1, status())
+    key("task-kitchen", "stop")
+    go("gym"); key("gym-list", "eq-treadmill")
+    check("gym needs a pass", js("task") is None and "pass" in status(), status())
+    key("gym-list", "day"); key("gym-list", "eq-treadmill")
+    for _ in range(5):
+        pg.keyboard.press(" ")
+    check("treadmill workout", js("daily().workouts") == 1 and js("daily().fitness") > 20, status())
+    go("mechanic"); js("carState(data.truck).oil = 10; refreshAll()"); key("mech-list", "diy-oil")
+    check("tools needed to do it yourself", js("task") is None and "Tool Set" in status(), status())
+    go("mall"); js("shopOpen.mall = 'yeah'; refreshAll()")
+    key("mall-stores", f"i-yeah-{js('MALL_STORES.find(s => s.id === `yeah`).items.findIndex(i => i.tool_set)')}")
+    check("YEAH! Store sells the tool set", js("daily().tool_set"), status())
+    go("mechanic"); key("mech-list", "diy-oil")
+    for k in "jwdfol":
+        pg.keyboard.press(k)
+    check("oil change yourself", js("carState(data.truck).oil") == 100, status())
+    go("office"); key("office-list", "buy"); key("office-list", "power")
+    pg.fill("#office-search", "help desk"); pg.wait_for_timeout(100)
+    check("search jobs online", js("document.querySelectorAll('#office-list [data-key^=apply-]').length") == 1)
+    key("office-list", "apply-it_help_desk")
+    for k in "orts":
+        pg.keyboard.press(k)
+    pg.wait_for_timeout(2200); answer_quiz([True] * 4)
+    check("apply online and get hired", js("data.employment.role_id") == "it_help_desk", status())
+    sh = js("data.employment.shifts"); key("office-list", "wfh")
+    for k in "ltrpns":
+        pg.keyboard.press(k)
+    check("work from home", js("data.employment.shifts") == sh + 1 and js("daily().wfh_shifts") == 1, status())
+    js("setClock(true, 7, 30)")
+    check("custom clock", js("gameNow().getHours()") == 7 and js("mealForTime(gameNow())") == "breakfast")
+    js("setClock(false)")
+    go("settings"); pg.click("#sr-mode")
+    check("screen reader mode off shows captions", js("data.settings.talkback") is False and pg.is_visible("#captions")
+          and js("document.getElementById('status').getAttribute('aria-live')") == "off")
+    pg.click("#sr-mode")
+    check("screen reader mode on", js("data.settings.talkback") is True)
+    check("YEAH! Store and new shops", js("['yeah', 'kitchen', 'pcplanet'].every(id => MALL_STORES.some(s => s.id === id))")
+          and js("['autoparts', 'grocery'].every(id => TOWN_SHOPS.some(s => s.id === id))"))
+    check("every new sound file is there", js("""async () => {
+        const n = ['gym_treadmill', 'cook_fry', 'impact_wrench', 'typing_fast', 'engine_off', 'store_supermarket', 'shop_chime'];
+        return (await Promise.all(n.map(async x => (await fetch(`sounds/${x}.wav`)).ok))).every(Boolean); }"""))
+    check("big rigs are not for sale", not any(js("[...document.querySelectorAll('#dealer button')].map(b => b.dataset.key)").count(k) for k in ["t1", "t2", "t3"]))
     pg.reload()
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))
     check("no script errors", not errs, str(errs))
