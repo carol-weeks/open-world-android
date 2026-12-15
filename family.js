@@ -319,12 +319,8 @@ function refreshAllPlayers() {
   syncButtons($("all-players-filter"), [["fw-filter", `Show: ${FW_PLAYER_FILTERS[fwFilter][1]}. Tap to change`, () => {
     fwFilter = (fwFilter + 1) % FW_PLAYER_FILTERS.length; refreshAllPlayers(); say(FW_PLAYER_FILTERS[fwFilter][1] + ".");
   }]]);
-  const box = $("all-players");
-  const want = rows.length ? rows : ["No players to show."];
-  if ([...box.children].map(li => li.textContent).join("\n") !== want.join("\n")) {
-    box.innerHTML = "";
-    for (const t of want) { const li = document.createElement("li"); li.textContent = t; box.append(li); }
-  }
+  // One button per player, so TalkBack, VoiceOver and desktop screen readers stop on every name.
+  syncButtons($("all-players"), (rows.length ? rows : ["No players to show."]).map((t, i) => [`pl-${i}-${t.split(" - ")[0]}`, t, () => say(t)]));
 }
 if ($("friend-search")) $("friend-search").addEventListener("input", () => refreshAllPlayers());
 

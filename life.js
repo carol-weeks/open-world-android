@@ -937,7 +937,7 @@ function refreshFriends() {
     if (p.name === data.driver) continue;
     const friend = data.friends.includes(p.name);
     const rel = data.spouse === p.name ? "Spouse" : friend ? "Friend" : fr.received.includes(p.name) ? "Sent you a friend request"
-              : fr.sent.includes(p.name) ? "Friend request sent" : "Online player";
+              : fr.sent.includes(p.name) ? "Friend request sent" : (p.joined && !(p.last_seen && Date.now() - p.last_seen <= ONLINE_MS) ? "Offline player" : "Online player");
     items.push([p.name + "-chat", `Wave to ${p.name} (${rel})`, () => { sfx("ding"); say(`${p.name} waves from ${p.city} in their ${p.vehicle}: See you on the open road!`); },
                 `In ${p.city}, driving a ${p.vehicle}. ${p.status}`]);
     if (fr.received.includes(p.name)) {
