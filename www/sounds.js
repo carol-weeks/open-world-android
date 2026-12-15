@@ -84,6 +84,8 @@ window.Sfx = (() => {
     "farm_alpaca", "farm_bees", "farm_duck", "farm_duck_2", "farm_horse", "farm_pig", "farm_rabbit", "farm_sheep",
     // 2.14.0 marina, spa and arcade
     "arcade", "arcade_coin", "arcade_hit", "arcade_miss", "arcade_prize", "arcade_start", "arcade_win", "boat_engine", "marina", "ship_horn", "spa", "splash", "waves",
+    // 2.17.1 engines and animals
+    "cat_meow_5", "dog_bark_3", "dog_bark_4", "engine_diesel", "engine_off_diesel", "engine_sedan", "engine_start_car_2", "engine_start_diesel", "engine_start_sedan", "farm_chicken_2", "farm_chicken_3", "farm_cow_2", "farm_duck_3", "farm_goat_2", "farm_horse_2", "farm_rabbit_2", "farm_sheep_2",
     // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
     "air_compressor", "car_door_in", "car_door_out", "cook_boil", "cook_bread", "cook_chop", "cook_chop_2", "cook_egg", "cook_fry", "cook_fry_2", "cook_kettle", "cook_mixer", "cook_oven", "cook_plate", "cook_saute", "cook_stove", "cook_timer", "engine_off", "gym_ambience", "gym_bike", "gym_breath", "gym_rower", "gym_treadmill", "gym_weights", "hood_close", "impact_wrench", "impact_wrench_2", "mall_arcade", "mouse_click", "mouse_double", "office_printer", "ratchet", "ratchet_big", "shop_chime", "store_scan", "store_supermarket", "typing_fast", "typing_slow"];
   const bufs = {};
@@ -176,13 +178,14 @@ window.Sfx = (() => {
   // ---- engine ---------------------------------------------------------
   // Two looping recordings, idle and revving, mixed and sped up with the road speed.
   const ENGINES = { truck: ["engine_idle", "engine_rev"], car: ["engine_car", "engine_car"], chevy: ["engine_chevy", "engine_chevy"],
-                    ford: ["engine_ford", "engine_ford"], corvette: ["engine_corvette", "engine_corvette"] };
+                    ford: ["engine_ford", "engine_ford"], corvette: ["engine_corvette", "engine_corvette"],
+                    sedan: ["engine_sedan", "engine_sedan"], diesel: ["engine_diesel", "engine_diesel"] };
 
   function engineStart(kind) {
     const [a, b] = ENGINES[kind];
     if (!bufs[a] || !bufs[b]) return;
     const filter = ctx.createBiquadFilter(), gain = ctx.createGain();
-    filter.type = "lowpass"; filter.frequency.value = 900;
+    filter.type = "lowpass"; filter.frequency.value = 20000;   // 2.17.1: nothing filtered out
     gain.gain.value = 0;
     filter.connect(gain).connect(master);
     const loop = n => {
@@ -219,7 +222,7 @@ window.Sfx = (() => {
     eng.idleG.gain.setTargetAtTime(1 - mix, t, 0.08);
     eng.revG.gain.setTargetAtTime(mix, t, 0.08);
     // A little brighter than on the desktop, because phone speakers have no bass.
-    eng.filter.frequency.setTargetAtTime(Math.min(3500, 900 + throttle * 1000 + speed * 8), t, 0.1);
+    eng.filter.frequency.setTargetAtTime(20000, t, 0.1);
     eng.gain.gain.setTargetAtTime(0.34 + 0.16 * throttle, t, 0.08);
   }
 
@@ -234,7 +237,7 @@ window.Sfx = (() => {
     setVibrate(v) { vibrate = v; },
     tone, engine, engineOff, buzz, play, scene, hush,
     loaded() { return NAMES.filter(n => bufs[n]).length + " of " + NAMES.length; },
-    startEngine(kind = "truck") { play(kind === "truck" ? "engine_start" : "engine_start_car"); buzz([60, 80, 60]); },
+    startEngine(kind = "truck") { play(kind === "truck" ? "engine_start" : bufs["engine_start_" + kind] ? "engine_start_" + kind : "engine_start_car"); buzz([60, 80, 60]); },
     beep(gap) { tone(500 + (90 - gap) * 9, 55, 0, 0.32); if (gap < 30) buzz(30); },
     sideKnock(dir, kind) { play(kind === "lorry" ? "lorry_beside" : "car_beside", 0.9 * dir, 0.52); },
     indicator(dir) {

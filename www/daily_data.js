@@ -1,11 +1,11 @@
 // Primary owners: Carol Weeks and Joshua Hildebrand
-// Open World 2.17.0 Daily Life data, made from daily_life.py by tools/export_life.py. Do not edit by hand.
-const DAILY_VERSION = "2.17.0";
+// Open World 2.17.1 Daily Life data, made from daily_life.py by tools/export_life.py. Do not edit by hand.
+const DAILY_VERSION = "2.17.1";
 const DAILY_REMOVED_ROLE_IDS = ["courier", "freight"];
 const DAILY_COMMERCIAL_TRUCKS = [1, 2, 3];
 const DAILY_REMOVED_LESSONS = ["cdl", "written"];
 const DAILY_NEW_VEHICLES = [["Family Sedan", 1, 9000, 160, 12.0, 55, 6.5, [0.75, 0.75, 0.8], "A comfortable four-door sedan for the drive to work."], ["Hybrid Hatchback", 1, 11000, 150, 11.0, 45, 4.2, [0.2, 0.65, 0.55], "A small hybrid that sips fuel."], ["Family Minivan", 1, 15000, 150, 10.0, 75, 8.0, [0.55, 0.15, 0.2], "Sliding doors and room for the whole family."], ["Midsize SUV", 1, 19000, 165, 12.0, 70, 8.8, [0.1, 0.1, 0.12], "A roomy SUV for any weather."]];
-const DAILY_NEW_VEHICLE_SOUNDS = ["car", "car", "car", "ford"];
+const DAILY_NEW_VEHICLE_SOUNDS = ["sedan", "sedan", "diesel", "ford"];
 const DAILY_DESTINATIONS = [["work", "Work"], ["home", "Home"], ["gym", "Iron Valley Gym"], ["mall", "Open World Mall"], ["grocery", "Fresh Market Grocery"], ["mechanic", "Mechanic shop"], ["church", "Church"], ["park", "City Park"]];
 const DAILY_COMMUTE_KM = {"work": 4.0, "home": 4.0, "gym": 2.5, "mall": 3.5, "grocery": 2.0, "mechanic": 2.5, "church": 2.0, "park": 3.0};
 const DAILY_ONSITE_BONUS = 0.1;
