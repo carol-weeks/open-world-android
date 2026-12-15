@@ -85,3 +85,12 @@ body.contrast .captions { background: #000; color: #ff0; border-color: #ff0; }
 /* 2.20.0: skip link for VoiceOver, TalkBack and keyboard users; hidden until it has focus */
 .skip { position: absolute; left: -9999px; top: 0; }
 .skip:focus { left: 8px; top: 8px; z-index: 1000; background: #fff; color: #13324a; padding: 12px; font-size: 1.2em; }
+
+/* 2.20.1: fits a phone held upright (portrait), even the narrowest iPhone */
+nav button { max-width: 100%; white-space: normal; text-align: center; }
+.big, button, p, h2, h3, label, li { overflow-wrap: anywhere; }
+canvas, img, select, input, textarea { max-width: 100%; box-sizing: border-box; }
+@media (orientation: portrait) and (max-width: 480px) {
+  nav button { flex: 1 1 auto; }
+  .stack .big { width: 100%; }
+}
