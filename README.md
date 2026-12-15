@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.19.0: Closet and Put Things Away
+
+- Home screen: Closet (Control L) to choose an outfit and shoes and get dressed, and Put Things Away (Control P).
+- Everything you buy goes in your shopping bags. Put each thing where it belongs (18 places at home), choose your own place, or put it all away. Look inside any place, or take something back out.
+- New real uncompressed recordings: drawer and cupboard.
+
 ## New in 2.18.0: music, Work Day and Children
 
 - Music on every screen (compressed Ogg Vorbis). Control M or Settings turns it off or on, and Settings has a music volume.

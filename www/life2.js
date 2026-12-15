@@ -108,7 +108,7 @@ function refreshStreak() {
 function everyoneJoined() {
   const me = { name: data.driver, city: data.city, joined: data.joined || todayStr(), you: true };
   const extra = (data.joined_players || []).filter(p => p.name !== data.driver);
-  return [...DEFAULT_PLAYERS.filter(p => p.name !== data.driver).map(p => ({ ...p, joined: "" })), ...extra, me]
+  return [...DEFAULT_PLAYERS.filter(p => p.name !== data.driver).map(p => ({ ...p, joined: p.joined || "" })), ...extra, me]
     .sort((a, b) => (a.joined || "0000").localeCompare(b.joined || "0000"));
 }
 function finishPendingRequests() {

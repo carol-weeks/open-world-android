@@ -144,6 +144,7 @@
 
   <section id="page-home" hidden>
     <h2 id="home-title">Home</h2>
+    <div id="home-nav" class="stack" aria-label="Home tabs"></div>
     <p id="home-info"></p>
     <div id="home-actions" class="stack"></div>
     <h3>Daily routine</h3>
@@ -212,9 +213,21 @@
     <div id="friends-list" class="stack"></div>
     <h3 id="all-players-title">All players, online and offline</h3>
     <div id="all-players-filter" class="stack"></div>
-    <ul id="all-players" aria-label="All players, online and offline"></ul>
+    <div id="all-players" class="stack" role="group" aria-label="All players, online and offline"></div>
     <h3>Everyone who joined Open World</h3>
     <p id="joined-list"></p>
+  </section>
+
+  <section id="page-closet" hidden>
+    <h2>Closet</h2>
+    <p id="closet-info"></p>
+    <div id="closet-actions" class="stack"></div>
+  </section>
+
+  <section id="page-storage" hidden>
+    <h2>Put Things Away</h2>
+    <p id="storage-info"></p>
+    <div id="storage-actions" class="stack"></div>
   </section>
 
   <section id="page-workday" hidden>
@@ -517,6 +530,8 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.19.0: Closet and Put Things Away</h3>
+    <p>The Home screen has two new buttons at the top. Closet (Control L): choose an outfit and shoes, then tap Get dressed. Clothes and shoes you buy show up there once they are put away. Put Things Away (Control P): everything you buy goes in your shopping bags. Put each thing where it belongs (the fridge, the pantry, the closet, the shoe rack, the bathroom cabinet, the bookshelf, the toy box and more), choose your own place, or put everything away at once. Look inside any place to hear what is there.</p>
     <h3>New in 2.18.0: music, Work Day and Children</h3>
     <p>Music on every screen, and Control M or the Settings screen turns it off or on. Settings also has a music volume. No music plays while you drive or listen to an audiobook. Every concert plays its own style: country at the country concert, jazz at the jazz club, rock, pop, gospel, classical, hip hop and Latin. Hear a 15 second preview first, and leave early with Leave the concert. The music is compressed; every sound effect stays uncompressed. Each screen plays its own sound when you open it, and so does every category you choose.</p>
     <p>Work Day (Control W): Drive to work and Drive home do the whole trip, from the front door to walking inside. Start shift clocks you in; End shift clocks you out and pays you. Children (Control K): the screen opens when you start your family. Feed, bathe, read a story, play, go to the playground, pack the school bag, help with homework or sing a lullaby. Friends: a list of every player, online and offline, with when each was last seen.</p>
@@ -614,5 +629,7 @@
 <script src="daily.js"></script>
 <script src="family_data.js"></script>
 <script src="family.js"></script>
+<script src="home_data.js"></script>
+<script src="home2.js"></script>
 </body>
 </html>

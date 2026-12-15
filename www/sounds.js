@@ -90,6 +90,8 @@ window.Sfx = (() => {
     "cat_meow_5", "dog_bark_3", "dog_bark_4", "engine_diesel", "engine_off_diesel", "engine_sedan", "engine_start_car_2", "engine_start_diesel", "engine_start_sedan", "farm_chicken_2", "farm_chicken_3", "farm_cow_2", "farm_duck_3", "farm_goat_2", "farm_horse_2", "farm_rabbit_2", "farm_sheep_2",
     // 2.18.0 children and the work day
     "backpack_zip", "child_bath", "child_feed", "child_giggle", "child_laugh", "music_box", "playground_swing", "shift_bell", "toy_squeak",
+    // 2.19.0 closet and putting things away
+    "cupboard", "drawer_close", "drawer_open",
     // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
     "air_compressor", "car_door_in", "car_door_out", "cook_boil", "cook_bread", "cook_chop", "cook_chop_2", "cook_egg", "cook_fry", "cook_fry_2", "cook_kettle", "cook_mixer", "cook_oven", "cook_plate", "cook_saute", "cook_stove", "cook_timer", "engine_off", "gym_ambience", "gym_bike", "gym_breath", "gym_rower", "gym_treadmill", "gym_weights", "hood_close", "impact_wrench", "impact_wrench_2", "mall_arcade", "mouse_click", "mouse_double", "office_printer", "ratchet", "ratchet_big", "shop_chime", "store_scan", "store_supermarket", "typing_fast", "typing_slow"];
   const bufs = {};

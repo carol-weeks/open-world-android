@@ -97,3 +97,15 @@ with open(out, "w", encoding="utf-8") as f:
     f.write(f"const FW_CHILD_CARE = {json.dumps(plain(fwk.CHILD_CARE), ensure_ascii=False)};\n")
     f.write(f"const FW_PLAYER_FILTERS = {json.dumps(plain(fwk.PLAYER_FILTERS), ensure_ascii=False)};\n")
 print("wrote", out)
+
+# 2.19.0: Closet and Put Things Away
+import home_life as hlf  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "home_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.19.0 Closet and Put Things Away data, made from home_life.py by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("PLACES", "STORE_PLACES", "NAME_PLACES", "STORE_ONLY", "STARTER_OUTFITS", "STARTER_SHOES",
+              "OUTFIT_DETAILS", "SHOE_DETAILS", "PLACE_DETAILS"):
+        f.write(f"const HL_{n} = {json.dumps(plain(getattr(hlf, n)), ensure_ascii=False)};\n")
+print("wrote", out)

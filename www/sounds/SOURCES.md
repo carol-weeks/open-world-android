@@ -250,6 +250,12 @@ Real recordings from BigSoundBank.com (CC0), saved as uncompressed 44100 Hz, 16-
 - `child_bath.wav`: #0192 Swirl in the water (bathtub). `child_feed.wav`: #0686 Yoghurt pot and spoon. `shift_bell.wav`: #1922 Industrial doorbell (the shift bell).
 
 
+## Added in 2.19.0 (Closet and Put Things Away)
+
+Real recordings from BigSoundBank.com (CC0), uncompressed 44100 Hz 16-bit PCM WAV.
+
+- `drawer_open.wav`: #1499 Wooden drawer, opening. `drawer_close.wav`: #1500 Wooden drawer, closing. `cupboard.wav`: #0046 Cupboard.
+
 ## Music (2.18.0)
 
 The music in `music/` is compressed (Ogg Vorbis, 44100 Hz stereo, about 128 kbit/s). Only the music is compressed; every sound effect stays an uncompressed WAV.
