@@ -113,6 +113,34 @@ function jointToBank() {
   life.joint = 0; b.checking = cents(b.checking + amt); bankLog(`Joint household transfer, plus ${money(amt)}`);
   return done(`Moved ${money(amt)} from your joint household account into checking.`);
 }
+function worshipAtChurch() {
+  const life = data.life;
+  life.worships = (life.worships || 0) + 1;
+  life.mental = clamp(life.mental + 8);
+  life.energy = clamp(life.energy - 3);
+  sfx("life_church_bells");
+  journalAdd(data.journal, `Went to church in ${data.city} to worship and pray.`, "life");
+  return done(`You worship the Lord at the church in ${data.city}. You take a quiet moment to pray. Mental health ${life.mental} of 100.`);
+}
+function refreshChurch() {
+  if (!$('church-info')) return;
+  setText("church-info", `Church in ${data.city}. You have worshipped ${data.life.worships || 0} ${((data.life.worships || 0) === 1) ? "time" : "times"}.`);
+  syncButtons($("church-actions"), [["worship", "Go to church and worship the Lord", worshipAtChurch,
+    "Listen to the church bells, pray, and take a quiet moment." ]]);
+}
+function refreshFamily() {
+  if (!$('family-info')) return;
+  const life = data.life, children = data.children || [];
+  const relatives = [data.spouse ? `Spouse: ${data.spouse}` : "No spouse yet"];
+  relatives.push(children.length ? `Children: ${children.map(k => `${k.name}, ${childStage(k).toLowerCase()}, care ${k.care || 85} of 100`).join("; ")}` : "No children yet");
+  setText("family-info", `${relatives.join(". ")}. Joint household account: ${money(life.joint || 0)}. ` +
+    (data.spouse ? "Your spouse contributes to the joint account during the end of day check-in." : "Marriage unlocks a joint household account; meet friends and marry on the Friends screen."));
+  const actions = [];
+  if (data.spouse) actions.push(["joint-transfer", "Move joint account money to checking", jointToBank]);
+  if (children.length) actions.push(["care-children", "Care for my children", careForChildren]);
+  if (!actions.length) actions.push(["family-info", "Read about starting a family", () => say("Make friends on the Friends screen. A marriage license is available at the Store or Courthouse. After marriage, start a family on the Pregnancy screen." )]);
+  syncButtons($("family-actions"), actions);
+}
 function endOfDay() {
   askQuiz("End of day check-in", "Two questions to finish your day.", [
     { q: "How did today feel?", options: MOODS }, { q: "What will you focus on tomorrow?", options: FOCUSES }],
@@ -834,7 +862,7 @@ show = (orig => function (name, announce = true) {
   }
 })(show);
 function refreshCity() {
-  refreshLifePulse(); refreshTown(); refreshShops("mall", MALL_STORES, "mall-stores"); refreshShops("store", TOWN_SHOPS, "store-shops");
+  refreshLifePulse(); refreshFamily(); refreshChurch(); refreshTown(); refreshShops("mall", MALL_STORES, "mall-stores"); refreshShops("store", TOWN_SHOPS, "store-shops");
   refreshRestaurants(); refreshTravel(); refreshFun(); refreshBankExtras(); refreshPlaces(); refreshFriendSearch(); refreshLivestock();
 }
 refreshAll = (orig => function () { orig(); if (data) refreshCity(); })(refreshAll);

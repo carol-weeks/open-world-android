@@ -9,7 +9,9 @@ package io.github.jhdrummer3.openworld;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityManager;
@@ -158,6 +160,18 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             runOnUiThread(() -> {
                 if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+
+        /** Open Android's Accessibility settings, where the player can turn TalkBack on or off. */
+        @JavascriptInterface
+        public void openAccessibilitySettings() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                } catch (RuntimeException e) {
+                    // No settings screen on this device.
+                }
             });
         }
     }

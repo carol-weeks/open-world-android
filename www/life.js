@@ -702,7 +702,7 @@ function buyCombatGear(item) {
 function refreshPlane() {
   if (!data.plane) data.plane = { owned: true, name: "SkyRunner Prop Plane", fuel: 100, flights: 0, air_km: 0 };
   const p = data.plane, here = data.city;
-  setText("plane-title", `${p.name} (${here} Airfield)`);
+  setText("plane-title", `Your own plane: ${p.name}, at the ${here} airfield hangar`);
   setText("plane-info", `Owned immediately: Yes. Current airfield: ${here}. Aviation fuel: ${Math.round(p.fuel)}%. Flights flown: ${p.flights}, Air distance: ${p.air_km.toFixed(1)} km.`);
   syncButtons($("plane-actions"), [
     ["plane-start", "Start plane engine", startPlaneEngine],
@@ -715,7 +715,7 @@ function refreshPlane() {
     const fuelNeed = Math.max(4, Math.round(km * 2.2));
     const cargoPay = Math.round(km * 150);
     items.push(["fly-" + d, `Fly to ${d} (${km} km, uses ${fuelNeed}% fuel)`, () => flyPlane(d, false)]);
-    items.push(["cargo-" + d, `Fly Air Cargo to ${d} (${km} km, pays ${money(cargoPay)})`, () => flyPlane(d, true)]);
+    // 2.17.0: no more air cargo deliveries.
   }
   syncButtons($("plane-list"), items);
 }

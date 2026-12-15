@@ -7,17 +7,26 @@
 <meta name="theme-color" content="#13324a">
 <title>Open World</title>
 <link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Open World">
 </head>
 <body>
 <header>
   <h1>Open World</h1>
   <p id="money-line" class="money"></p>
+  <p id="topbar" class="topbar"></p>
 </header>
 
 <nav id="tabs" aria-label="Game screens">
   <button data-page="drive">Drive</button>
   <button data-page="jobs">Jobs</button>
   <button data-page="home">Home</button>
+  <button data-page="office">Home Office</button>
+  <button data-page="kitchen">Kitchen</button>
+  <button data-page="gym">Gym</button>
   <button data-page="store">Store</button>
   <button data-page="mall">Mall</button>
   <button data-page="combat">Combat</button>
@@ -30,15 +39,17 @@
   <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="classes">Classes: Archery and College</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
+  <button data-page="family">Family and Joint Banking</button>
+  <button data-page="church">Church</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
-  <button data-page="travel">Airport, Train and Bus</button>
+  <button data-page="travel">Airport, Plane, Train and Bus</button>
   <button data-page="fun">Music and Movies</button>
   <button data-page="library">Library: Audiobooks</button>
   <button data-page="marina">Marina and Yacht Club</button>
   <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
-  <button data-page="plane">Plane</button>
+  <button data-page="mechanic">Mechanic</button>
   <button data-page="school">School</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -49,6 +60,7 @@
 </nav>
 
 <p id="status" role="status" aria-live="polite">Welcome to Open World!</p>
+<pre id="captions" class="captions" aria-label="Recent messages" hidden></pre>
 
 <main>
   <!-- First run -->
@@ -57,6 +69,8 @@
     <p>You arrive in Maple Ridge with $50,467.49, a starter truck, and your own SkyRunner Prop Plane. Every home has a full-size kitchen with a Coffee Pot and Fridge, plus a Biometric Fingerprint Smart Lock on the front door. Shop and get groceries at the Mall, train and fight in the Combat Arena, rent an apartment, get a job, open a bank account, buy a phone, make friends, and explore the open world.</p>
     <label for="driver-name">What is your player name?</label>
     <input id="driver-name" type="text" value="Driver" autocomplete="off" maxlength="30">
+    <button id="sr-mode-welcome" class="big" role="switch">Screen reader mode: On</button>
+    <p>Screen reader mode sends game messages to TalkBack or your screen reader. Sighted players can turn it off; messages then show on screen.</p>
     <button id="start-game" class="big primary">Start</button>
   </section>
 
@@ -70,8 +84,9 @@
     </div>
     <div class="road-wrap"><canvas id="road" aria-hidden="true"></canvas></div>
     <div id="no-job" class="nojob" hidden>
-      <p>You have no job yet.</p>
-      <button class="big primary" data-goto="jobs">Open the job board</button>
+      <h3>Your vehicle</h3>
+      <p id="commute-info"></p>
+      <div id="commute-actions" class="stack"></div>
     </div>
     <div id="controls" class="controls" role="group" aria-label="Driving controls">
       <button id="c-left" class="ctl" aria-label="Left lane">◀ Left lane</button>
@@ -109,19 +124,15 @@
       <button id="i-dest">Destination</button>
       <button id="i-law">Police</button>
       <button id="i-pause">Pause</button>
-      <button id="i-abandon">Abandon job</button>
+      <button id="i-abandon">End drive</button>
     </div>
   </section>
 
   <!-- Jobs -->
   <section id="page-jobs" hidden>
-    <h2 id="jobs-title">Job board</h2>
-    <h3>Deliveries</h3>
-    <div id="job-list" class="stack"></div>
-    <div class="row">
-      <button id="new-jobs" class="big">New jobs ($50)</button>
-      <button id="buy-fuel" class="big">Buy fuel</button>
-    </div>
+    <h2 id="jobs-title">Jobs</h2>
+    <div id="job-list" hidden></div>
+    <p>Drive to work on the Drive screen for a 10 percent in-person bonus, or work from home on the Home Office screen if your job allows it.</p>
     <h3>Regular work</h3>
     <p id="work-info"></p>
     <p>Every job has an interview: 4 multiple-choice questions about that job. Get 3 or more right and you are hired.</p>
@@ -290,6 +301,18 @@
     <div id="lp-actions" class="stack"></div>
   </section>
 
+  <section id="page-family" hidden>
+    <h2>Family and Joint Banking</h2>
+    <p id="family-info" aria-live="polite"></p>
+    <div id="family-actions" class="stack" role="group" aria-label="Family and joint banking actions"></div>
+  </section>
+
+  <section id="page-church" hidden>
+    <h2>Church</h2>
+    <p id="church-info"></p>
+    <div id="church-actions" class="stack" role="group" aria-label="Church activities"></div>
+  </section>
+
   <section id="page-town" hidden>
     <h2>Town Plaza: Schools and Hospital</h2>
     <p id="town-info"></p>
@@ -303,9 +326,14 @@
   </section>
 
   <section id="page-travel" hidden>
-    <h2>Airport, Train and Bus</h2>
+    <h2>Airport, Plane, Train and Bus</h2>
     <p id="travel-info"></p>
     <div id="travel-list" class="stack"></div>
+    <h3 id="plane-title">Your own plane: SkyRunner Prop Plane</h3>
+    <p id="plane-info"></p>
+    <div id="plane-actions" class="stack"></div>
+    <h3>Fly your own plane to a town</h3>
+    <div id="plane-list" class="stack"></div>
   </section>
 
   <section id="page-fun" hidden>
@@ -378,12 +406,38 @@
   </section>
 
   <!-- Plane -->
-  <section id="page-plane" hidden>
-    <h2 id="plane-title">SkyRunner Prop Plane</h2>
-    <p id="plane-info"></p>
-    <div id="plane-actions" class="stack"></div>
-    <h3>Fly to a town</h3>
-    <div id="plane-list" class="stack"></div>
+  <section id="page-mechanic" hidden>
+    <h2>Mechanic Shop</h2>
+    <p id="mech-info"></p>
+    <p id="task-mechanic-info" aria-live="polite">No task started.</p>
+    <div id="task-mechanic" class="stack"></div>
+    <div id="mech-list" class="stack"></div>
+  </section>
+
+  <section id="page-gym" hidden>
+    <h2>Iron Valley Gym</h2>
+    <p id="gym-info"></p>
+    <p id="task-gym-info" aria-live="polite">No task started.</p>
+    <div id="task-gym" class="stack"></div>
+    <div id="gym-list" class="stack"></div>
+  </section>
+
+  <section id="page-kitchen" hidden>
+    <h2>Kitchen</h2>
+    <p id="kitchen-info"></p>
+    <p id="task-kitchen-info" aria-live="polite">No task started.</p>
+    <div id="task-kitchen" class="stack"></div>
+    <div id="kitchen-list" class="stack"></div>
+  </section>
+
+  <section id="page-office" hidden>
+    <h2>Home Office</h2>
+    <p id="office-info"></p>
+    <p id="task-office-info" aria-live="polite">No task started.</p>
+    <div id="task-office" class="stack"></div>
+    <label for="office-search">Search jobs</label>
+    <input id="office-search" type="search" autocomplete="off" placeholder="Job title, employer, it, or remote">
+    <div id="office-list" class="stack"></div>
   </section>
 
   <!-- Map -->
@@ -405,7 +459,18 @@
   <!-- Settings -->
   <section id="page-settings" hidden>
     <h2>Settings</h2>
+    <button id="sr-mode" class="big" role="switch" aria-checked="true">Screen reader mode: On</button>
+    <p>On: game messages go to TalkBack or your screen reader. Off: for sighted players; messages show on screen as captions.</p>
+    <button id="open-a11y" class="big" hidden>Open Android accessibility settings, to turn TalkBack on or off</button>
     <div class="stack" id="settings-checks"></div>
+    <h3>Game clock</h3>
+    <p id="clock-now"></p>
+    <label for="clock-mode">Clock</label>
+    <select id="clock-mode"><option value="real">Real time</option><option value="custom">Custom time</option></select>
+    <label for="clock-time">Custom time</label>
+    <input id="clock-time" type="time" value="08:00">
+    <button id="clock-set" class="big">Set clock</button>
+    <button id="say-time" class="big">Say the time</button>
     <label for="set-rate">Voice speed</label>
     <select id="set-rate">
       <option value="0.75">Slow</option><option value="1">Normal</option>
@@ -422,6 +487,17 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.17.3</h3>
+    <p>The Plane screen is now part of the Airport, Plane, Train and Bus screen. Buy a ticket at the top, or fly your own SkyRunner Prop Plane from the hangar further down.</p>
+    <h3>New in 2.17.2</h3>
+    <p>Every screen has its own real background sound, and choosing a section, like a job category, a place to drive to, a meal or a car, plays a fitting sound.</p>
+    <h3>New in 2.17.1</h3>
+    <p>Drive to work or Drive home with one tap: every step is done for you, with its sounds. Engines now play in full, with nothing filtered out, and there are new real engine and animal recordings.</p>
+    <h3>New in 2.17.0, Daily Life</h3>
+    <p>No more truck deliveries or CDL trucking. On the Drive screen, walk out to your vehicle, get in, start the engine, choose where to drive (work, home, the gym, the mall, the grocery store, the mechanic, church or the park), and drive yourself or take an easy drive. When you arrive, turn off the engine, get out and walk inside. Walk into work before your shift for a 10 percent in-person bonus.</p>
+    <p>Mechanic: oil, tires, brakes, battery, air filter, washing and body work, done by the shop or by you, step by step, with a Mechanic Tool Set. Gym: treadmill, exercise bike, rowing machine, weights, punching bag and stretching. Kitchen: cook breakfast, lunch, dinner and snacks one step at a time, and plan today's menu. Home Office: set up a desk and computer, work from home if your job allows it, and apply for jobs online. New IT jobs and an Information Technology degree.</p>
+    <p>On a keyboard, each step has a key, shown on its button: J to jack up the car, C to chop, Space to keep going at the gym. On a phone, tap the button for the right step. F2 says the time. Ctrl+O opens the Home Office. Ctrl+F searches for players.</p>
+    <p>Settings: Screen reader mode on or off, captions for sighted players, alerts when a player comes online, and the game clock: real time or your own time. Shops: the YEAH! Store, Kitchen Corner, PC Planet, Auto Parts, Fresh Market Grocery and more products in every shop.</p>
     <h3>Your life</h3>
     <p>You start with $50,000 minimum ($50,467.49 after player starter grant) and your own SkyRunner Prop Plane right away. Every home includes a full-size kitchen with a Coffee Pot and Fridge. Shop and buy groceries at the Mall, train and fight opponents in the Combat Arena &amp; Gym (listen for enemy stance telegraphs to Block or Dodge and unleash Combo Finishers, and recover HP and stamina at your Kitchen), rent the Starter Apartment or buy any of 14 houses on the Home screen, and get hired for regular work on the Jobs screen.
        Once you have both, you can open an account on the Bank and Phone screen. The Store sells furniture, phones and more, and the Plane screen lets you start engines and fly immediately between towns.
@@ -471,6 +547,7 @@
     <p>Restaurants, Bars and Clubs: 11 restaurants and 5 bars and clubs, each with its own menu. Airport, Train and Bus: travel to another city. Music and Movies: concerts and a movie theater with snacks, audio description and captions. Map: places to live, work, shop, eat and have fun; rent an apartment in any town. Daily Journal: answer 8 multiple-choice questions about your day. Bank and Phone: text other players.</p>
     <h3>New in 2.11.0: Life Update</h3>
     <p>LifePulse Atlas is part of Open World: energy, health, mental health, credit score, monthly bills, a joint household account when married, caring for your children, a quote of the day and the end of day check-in, on the Daily Journal and Life screen, which writes down your day for you. The Town Plaza has the hospital, schools by age, and an adult education center. Friends has a search box and a list of players online now. Six more majors (Agriculture, Culinary Arts, Music, Veterinary Technology, Psychology and Civil Engineering) with jobs, starter jobs that are not trucking, and more farm animals.</p>
+    <p>Family and Joint Banking has its own tab for your spouse, children, household balance, care action and joint account transfer. Church has a worship and prayer activity with church bells.</p>
     <h3>New in 2.9.0: Classes</h3>
     <p>Archery range: take five archery classes with a coach, from 10 meters up to 70 meters, or shoot a $15 practice end. Each end is 6 arrows. Before every arrow the coach tells you the wind. Choose Shoot aiming left, Shoot at center, or Shoot aiming right. You hear the bow, the arrow fly to the left or right and hit the target, and your score is spoken: 10 for a bullseye, down to 0 for a miss. Pass a class to unlock the next one.</p>
     <p>College: choose a major (Business, Nursing, Computer Science, Education, or Criminal Justice). Each has 3 courses. Pay $1,500 tuition, attend 3 lectures, then take a 3-question final exam; get 2 right to pass. Review notes any time. Pass all 3 courses to graduate. Every degree makes each job shift pay 20 percent more.</p>
@@ -499,5 +576,7 @@
 <script src="city.js"></script>
 <script src="fun_data.js"></script>
 <script src="fun.js"></script>
+<script src="daily_data.js"></script>
+<script src="daily.js"></script>
 </body>
 </html>

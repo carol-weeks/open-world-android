@@ -915,8 +915,6 @@ function setupInput() {
   on("w-steal", () => { if (driving()) { const v = roadsideCar(); if (data.broken_in.includes(v.id)) hotwire(v); else breakIn(v); } });
   on("w-smoke", doSmoke);
   on("w-drink", doDrink);
-  on("new-jobs", paidNewJobs);
-  on("buy-fuel", townRefuel);
   on("repair", repair);
   on("read-stats", () => say($("stats-text").textContent));
   $("set-rate").addEventListener("change", e => { setSetting("rate", parseFloat(e.target.value)); say("Voice speed changed."); });

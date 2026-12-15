@@ -50,3 +50,35 @@ with open(out, "w", encoding="utf-8") as f:
     for n in names:
         f.write(f"const {n} = {json.dumps(getattr(fw, n), ensure_ascii=False)};\n")
 print("wrote", out)
+
+# 2.17.0: Daily Life (commute, mechanic, gym, kitchen, home office, IT jobs, YEAH! Store), from daily_life.py.
+import daily_life as dl  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "daily_data.js")
+names = ["VERSION", "REMOVED_ROLE_IDS", "COMMERCIAL_TRUCKS", "REMOVED_LESSONS", "NEW_VEHICLES", "NEW_VEHICLE_SOUNDS",
+         "DESTINATIONS", "COMMUTE_KM", "ONSITE_BONUS", "PARTS", "WEAR_PER_KM", "TOOL_SET_PRICE", "MECHANIC_JOBS",
+         "BODY_DIY_PER_PERCENT", "BODY_SHOP_PER_PERCENT", "GYM_NAME", "GYM_DAY_PASS", "GYM_MONTH", "GYM_EQUIPMENT",
+         "RECIPES", "MEALS", "HUNGER_DROP_SECONDS", "HOME_OFFICE_PRICE", "HOME_OFFICE_ITEMS", "REMOTE_CATEGORIES",
+         "REMOTE_ROLE_IDS", "WFH_STEPS", "IT_WFH_STEPS", "APPLY_STEPS", "IT_DEGREE", "IT_MAJOR", "IT_ROLES", "IT_INTERVIEW",
+         "NEW_MALL_STORES", "NEW_TOWN_SHOPS", "MORE_STOCK", "STORE_SCENES",
+         "TAB_SCENES", "JOB_CATEGORY_SOUNDS", "DESTINATION_SOUNDS", "MEAL_SOUNDS"]
+
+
+def plain(v):
+    if isinstance(v, (set, frozenset)):
+        return sorted(v)
+    if isinstance(v, tuple):
+        return [plain(x) for x in v]
+    if isinstance(v, list):
+        return [plain(x) for x in v]
+    if isinstance(v, dict):
+        return {k: plain(x) for k, x in v.items()}
+    return v
+
+
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write(f"// Open World {dl.VERSION} Daily Life data, made from daily_life.py by tools/export_life.py. Do not edit by hand.\n")
+    for n in names:
+        f.write(f"const DAILY_{n} = {json.dumps(plain(getattr(dl, n)), ensure_ascii=False)};\n")
+print("wrote", out)
