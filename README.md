@@ -6,6 +6,10 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.20.1: upright or sideways
+
+- Play with the phone upright (portrait) or sideways (landscape) on Android and iPhone. Every screen fits upright, even on the narrowest iPhone. Checked by tests/portrait_check.py.
+
 ## New in 2.20.0: stores, Car Dealership, Playground, Day Care, School for the Blind, iPhone
 
 - 160 more mall stores with 40 products each, 8 more Main Street shops, 40 products in every older shop; Departments and Colors.
