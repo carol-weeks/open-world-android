@@ -175,7 +175,29 @@ function commuteStatus() {
            seated: `You are sitting in your ${v} at ${where} with the engine off. Next: start the engine, or get out.`,
            running: `Your ${v} is running at ${where}. Next: choose where to drive, or turn off the engine.` }[c.stage];
 }
-function playSeq(seq) { for (const [n, d] of seq) { if (n === "engine_start") { if (snd()) setTimeout(() => Sfx.startEngine(soundKind()), d); } else sfx(n, d); } }
+function playSeq(seq) {
+  for (const [n, d] of seq) {
+    if (n === "engine_start") { if (snd()) setTimeout(() => Sfx.startEngine(soundKind()), d); }
+    else if (n === "engine_off") sfx(["diesel", "truck"].includes(soundKind()) ? "engine_off_diesel" : "engine_off", d);
+    else sfx(n, d);
+  }
+}
+// 2.17.1: one tap to drive to work or home. Every step plays its own sounds, then you drive.
+function driveAllSteps(dest) {
+  if (trip) return no("You are already driving.");
+  if (dest === "work" && !data.employment.hired) return no("You do not have a job yet. Get hired on the Jobs screen first.");
+  const c = daily().commute;
+  if (c.place === dest) return no(`You are already at ${placeName(dest)}.`);
+  const order = { inside: ["walk_out", "get_in", "start"], at_vehicle: ["get_in", "start"], seated: ["start"], running: [] }[c.stage];
+  destPick = DAILY_DESTINATIONS.findIndex(d => d[0] === dest);
+  const next = steps => {
+    if (!steps.length) return startCommute(false);
+    if (!commuteStep(steps[0])) return false;
+    setTimeout(() => next(steps.slice(1)), window.DRIVE_STEP_MS === undefined ? (steps[0] === "walk_out" ? 3600 : 2800) : window.DRIVE_STEP_MS);
+    return true;
+  };
+  return next(order);
+}
 function commuteStep(action) {
   if (trip) return no("You are driving. Stop and end the drive first.");
   const c = daily().commute, st = c.stage, v = truckDef().name, here = placeName(c.place);
@@ -284,6 +306,8 @@ function refreshCommute() {
       ["dest", `Drive to: ${DAILY_DESTINATIONS[destPick][1]}. Tap to change`, () => { destPick = (destPick + 1) % DAILY_DESTINATIONS.length; refreshAll(); say(`Drive to ${placeName(DAILY_DESTINATIONS[destPick][0])}.`); }],
       ["go", "Drive there yourself", () => startCommute(false)],
       ["easy", "Easy drive", () => startCommute(true)]] : []),
+    ...(data.employment.hired && c.place !== "work" ? [["to-work", "Drive to work, all steps", () => driveAllSteps("work")]] : []),
+    ...(c.place !== "home" ? [["to-home", "Drive home, all steps", () => driveAllSteps("home")]] : []),
     ["fuel", "Buy fuel", townRefuel],
   ]);
 }

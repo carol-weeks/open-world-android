@@ -212,7 +212,7 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()"); pg.wait_for_timeout(1500)
-    check("all sounds load", js("Sfx.loaded()") == "297 of 297", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "314 of 314", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")
@@ -507,6 +507,15 @@ with sync_playwright() as p:
           and js("['autoparts', 'grocery'].every(id => TOWN_SHOPS.some(s => s.id === id))"))
     check("every new sound file is there", js("""async () => {
         const n = ['gym_treadmill', 'cook_fry', 'impact_wrench', 'typing_fast', 'engine_off', 'store_supermarket', 'shop_chime'];
+        return (await Promise.all(n.map(async x => (await fetch(`sounds/${x}.wav`)).ok))).every(Boolean); }"""))
+    js("window.DRIVE_STEP_MS = 0; trip = null; daily().commute.place = 'gym'; daily().commute.stage = 'inside'; refreshAll()")
+    go("drive"); key("commute-actions", "to-home")
+    pg.wait_for_function("!!trip", timeout=5000)
+    check("drive home with every step done for you", js("trip.job.dest") == "home", status())
+    js("finishTrip()")
+    check("arrive home", js("trip") is None and js("daily().commute.place") == "home", status())
+    check("new engine and animal sounds are there", js("""async () => {
+        const n = ['engine_sedan', 'engine_diesel', 'engine_start_sedan', 'engine_off_diesel', 'dog_bark_3', 'farm_cow_2', 'farm_chicken_3'];
         return (await Promise.all(n.map(async x => (await fetch(`sounds/${x}.wav`)).ok))).every(Boolean); }"""))
     check("big rigs are not for sale", not any(js("[...document.querySelectorAll('#dealer button')].map(b => b.dataset.key)").count(k) for k in ["t1", "t2", "t3"]))
     pg.reload()
