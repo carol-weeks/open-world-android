@@ -541,6 +541,10 @@ with sync_playwright() as p:
           and js("FW_TRACKS[concertSongs(CONCERTS.find(c => c.genre === 'jazz'))[0]][1].includes('jazz')"))
     go("settings")
     check("music on by default with a volume", js("data.settings.music") is True and pg.input_value("#set-music-volume") == "30")
+    labels = js("[...document.querySelectorAll('#settings-checks label')].map(l => l.textContent.trim())")
+    check("sound effects and music switches, both on", labels.index("Music: on or off (Ctrl+M)") == labels.index("Sound effects: on or off") + 1
+          and js("[...document.querySelectorAll('#settings-checks input')].slice(0, 3).filter(c => c.checked).length") >= 2
+          and js("data.settings.sounds && data.settings.music"), str(labels))
     pg.keyboard.press("Control+m")
     check("Ctrl+M turns music off", js("data.settings.music") is False and "Music off" in status(), status())
     pg.keyboard.press("Control+m")

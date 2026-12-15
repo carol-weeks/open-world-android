@@ -117,6 +117,7 @@ syncButtons = (orig => function (box, items) {
 
 // ---------------------------------------------------------------- concerts play their own style
 function concertPreview(c) {
+  if (!data.settings.music) return no("Music is off. Turn it on in Settings or with Control M.");
   const songs = concertSongs(c);
   if (!MUSIC_OK) return no("This device cannot play the music files.");
   concertOn = true;
@@ -124,7 +125,7 @@ function concertPreview(c) {
   return say(`A 15 second preview of ${c.artist}, ${c.genre}: ${trackTitle(songs[0])}.`);
 }
 function startConcertMusic(c) {
-  if (!snd() || !MUSIC_OK) return;
+  if (!snd() || !MUSIC_OK || !data.settings.music) return;
   const songs = concertSongs(c);
   concertOn = true;
   musicStop();
@@ -328,7 +329,8 @@ function refreshAllPlayers() {
 if ($("friend-search")) $("friend-search").addEventListener("input", () => refreshAllPlayers());
 
 // ---------------------------------------------------------------- settings, keys, and hooks into the game
-CHECKS.push(["music", "Background music in every screen (Ctrl+M)", "Turn the music off or on. Sound effects keep playing either way"]);
+// Music sits right under Sound effects in Settings. Both are on to start.
+CHECKS.splice(CHECKS.findIndex(c => c[0] === "sounds") + 1, 0, ["music", "Music: on or off (Ctrl+M)", "Music on every screen and at concerts"]);
 newSave = (orig => function () {
   const d = orig();
   d.settings.music = true;

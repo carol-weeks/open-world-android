@@ -390,7 +390,7 @@ function refreshStats() {
 const CHECKS = [
   ["speech", "Built-in voice", "Speak messages with the phone voice. Best for driving."],
   ["talkback", "Send messages to TalkBack", "When TalkBack is on, it reads game messages too."],
-  ["sounds", "Sound effects and traffic beeps", ""],
+  ["sounds", "Sound effects: on or off", "Every sound effect, background sound and traffic beep"],
   ["engine", "Engine sound", ""],
   ["vibrate", "Vibration", "Buzz for crashes, close traffic and warnings"],
   ["autobrake", "Auto brake assist", "The truck slows down for traffic ahead by itself"],
