@@ -35,6 +35,8 @@ with sync_playwright() as p:
     pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
     js = pg.evaluate
     status = lambda: pg.inner_text("#status")
+    # 2.21.0: greetings speak a moment after each tab; they are tested on their own at the end.
+    js("data.settings.greetings = false")
 
     def go(n):
         pg.click(f'#tabs button[data-page="{n}"]')
@@ -656,6 +658,24 @@ with sync_playwright() as p:
     js("startPregnancy('days')")
     check("twins", js("data.pregnancy.babies") == 2, status())
     check("big rigs are not for sale", not any(js("[...document.querySelectorAll('#dealer button')].map(b => b.dataset.key)").count(k) for k in ["t1", "t2", "t3"]))
+    # 2.21.0: a funny greeting a moment after walking into a screen.
+    js("data.settings.greetings = true; for (const k in greetLast) delete greetLast[k]")
+    go("store"); pg.wait_for_timeout(1600)
+    check("greeting in the store", status() in js("OW_GREETINGS.store"), status())
+    go("mall"); go("bank"); pg.wait_for_timeout(1600)
+    check("moving on quickly skips a greeting", js("greetLast.mall") is None and status() in js("OW_GREETINGS.bank"), status())
+    go("store"); pg.wait_for_timeout(1600)
+    check("no second greeting in the same screen soon", status() not in js("OW_GREETINGS.store") or js("Date.now() - greetLast.store") > 1500, status())
+    check("every screen has three greetings", js("[...document.querySelectorAll('#tabs button')].every(b => (OW_GREETINGS[b.dataset.page] || []).length === 3)"),
+          js("[...document.querySelectorAll('#tabs button')].map(b => b.dataset.page).filter(n => !OW_GREETINGS[n]).join(' ')"))
+    js("window._played = []; window.Audio = function (src) { _played.push(src); this.play = () => Promise.resolve(); this.pause = () => {}; this.addEventListener = () => {}; };"
+       "OW_GREETINGS_RECORDED.home = [true, true, true]")
+    go("home"); pg.wait_for_timeout(1600)
+    check("a recorded greeting plays its clip", len(js("_played")) == 1 and js("_played[0]").startswith("sounds/greetings/home_"), str(js("_played")))
+    js("delete greetLast.garage"); key_box = js("[...document.querySelectorAll('#settings-checks label')].map(l => l.textContent).join('|')")
+    check("Settings has the greetings switch", "Greetings when you walk into a screen" in key_box, key_box)
+    js("setSetting('greetings', false)"); go("garage"); pg.wait_for_timeout(1600)
+    check("greetings can be turned off", js("greetLast.garage") is None)
     pg.reload()
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))
     check("no script errors", not errs, str(errs))
