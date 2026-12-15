@@ -103,7 +103,8 @@ with sync_playwright() as p:
     check("combat victory awards cash and wins", js("data.combat.wins") >= 1 and js("data.combat.active") is None and js("data.money") > money_pre_fight, status())
     key("combat-actions", "rest")
     check("combat rest restores full HP and stamina", js("data.combat.hp === data.combat.max_hp && data.combat.stamina === 100"), status())
-    go("plane"); key("plane-actions", "plane-start"); key("plane-list", "fly-Ironport")
+    check("no separate Plane screen", pg.locator('#tabs button[data-page="plane"]').count() == 0 and pg.locator("#page-travel #plane-list").count() == 1)
+    go("travel"); key("plane-actions", "plane-start"); key("plane-list", "fly-Ironport")
     check("starter plane flies immediately to another town", js("data.city") == "Ironport" and js("data.plane.flights") == 1, status())
     js("flyPlane('Maple Ridge', false); data.money = 650; data.home.inside = true; data.home.room = 0; refreshAll()")
     go("jobs"); take_job()
@@ -205,7 +206,7 @@ with sync_playwright() as p:
     check("save survives closing", js("data.spouse") == "Maya" and js("trip") is None)
     take_job(); pg.click("#i-abandon")
     check("end a drive", js("trip") is None and "pull over" in status(), status())
-    for n in ["drive", "jobs", "home", "store", "mall", "combat", "bank", "friends", "garage", "plane", "school", "jail", "court", "map", "stats", "settings", "help",
+    for n in ["drive", "jobs", "home", "store", "mall", "combat", "bank", "friends", "garage", "school", "jail", "court", "map", "stats", "settings", "help",
               "notifications", "streak", "pregnancy", "build", "pets", "classes", "lifepulse", "town", "restaurants", "travel", "fun", "library", "marina", "arcade",
               "mechanic", "gym", "kitchen", "office"]:
         go(n)
