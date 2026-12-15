@@ -81,3 +81,7 @@ nav { flex-wrap: wrap; overflow-x: visible; }
 .topbar { margin: 0; font-weight: bold; }
 .captions { white-space: pre-wrap; background: #fff; color: #222; border: 1px solid #9aa; padding: 6px; font-size: 0.95rem; margin: 4px 8px; }
 body.contrast .captions { background: #000; color: #ff0; border-color: #ff0; }
+
+/* 2.20.0: skip link for VoiceOver, TalkBack and keyboard users; hidden until it has focus */
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 8px; top: 8px; z-index: 1000; background: #fff; color: #13324a; padding: 12px; font-size: 1.2em; }

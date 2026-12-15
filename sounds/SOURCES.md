@@ -256,6 +256,22 @@ Real recordings from BigSoundBank.com (CC0), uncompressed 44100 Hz 16-bit PCM WA
 
 - `drawer_open.wav`: #1499 Wooden drawer, opening. `drawer_close.wav`: #1500 Wooden drawer, closing. `cupboard.wav`: #0046 Cupboard.
 
+## Added in 2.20.0 (Car Dealership, Playground and Park, Day Care, Nursery, School for the Blind)
+
+Real recordings from BigSoundBank.com (CC0), trimmed and saved as uncompressed 44100 Hz 16-bit mono PCM WAV with nothing filtered out.
+Every Car Dealership vehicle has its own recording (`veh_<id>.wav`) and a 2 second seamless engine loop cut from the same recording (`veh_<id>_loop.wav`):
+breeze #0189, pip #0966, valor #0291, roadster32 #0290, viper427 #0534, monarch #0600, faithful #0872, thunder #0675, racer #0677, rally #0676,
+lowrider #1571, wagon #0187, barnfind #0678, carnival #0967, courier #0896, deliveryvan #0512, workvan #1145, boxtruck #1147, utility #1146,
+towtruck #1443, farmtruck #0674, granturismo #0884, street75 #0603, cruiser #0281, motocross #0888, caferacer #0906, scooter #0533,
+trailboss #0712, ranchhand #0713, youthatv #0711, sportquad #0714, sidebyside #0715, dunebuggy #0673, trailjeep #0557, crawler #0849,
+compacttractor #0499, farmtractor #0132, ridingmower #1770, classictractor #0949, lawntractor #1018.
+
+- Bicycles: `bike_bell` #1102, `bike_ride` #1282, `bike_gravel` #1284, `bike_brake` #1087.
+- Playground: `pg_seesaw` #1817, `pg_merry` #2674, `pg_park` #2746, `pg_girl` #1662, `pg_boy` #1664, `pg_kids` #1681, `pg_kick` #1044, `pg_bounce` #1045, `pg_trampoline` #1535, `pg_slide` #1818, `pg_bars` #0995, `pg_climb` #3440.
+- Day Care: `daycare_room` #2744, `school_bus` #1700. Nursery: `vacuum` #2695, `pg_broom` #0163, `paint_brush` #1106, `newborn_cry` #0873, `music_box_wind` #1674.
+- School for the Blind: `brailler` #2839 and `brailler_bell` #2844 (a mechanical typewriter, which sounds like a Perkins brailler and has the same bell).
+- Shops and the dealership: `shop_door` #3588, `register_beep` #1417, `dealer_door` #1526, `dealer_horn` #0258, `dealer_lock` #0190.
+
 ## Music (2.18.0)
 
 The music in `music/` is compressed (Ogg Vorbis, 44100 Hz stereo, about 128 kbit/s). Only the music is compressed; every sound effect stays an uncompressed WAV.
