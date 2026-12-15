@@ -92,6 +92,11 @@ window.Sfx = (() => {
     "backpack_zip", "child_bath", "child_feed", "child_giggle", "child_laugh", "music_box", "playground_swing", "shift_bell", "toy_squeak",
     // 2.19.0 closet and putting things away
     "cupboard", "drawer_close", "drawer_open",
+    // 2.20.0 park, day care, nursery, School for the Blind, shops and the dealership (vehicle sounds load when needed)
+    "bike_bell", "bike_brake", "bike_gravel", "bike_ride", "brailler", "brailler_bell", "daycare_room", "dealer_door",
+    "dealer_horn", "dealer_lock", "music_box_wind", "newborn_cry", "paint_brush", "pg_bars", "pg_bounce", "pg_boy",
+    "pg_broom", "pg_climb", "pg_girl", "pg_kick", "pg_kids", "pg_merry", "pg_park", "pg_seesaw", "pg_slide",
+    "pg_trampoline", "register_beep", "school_bus", "shop_door", "vacuum",
     // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
     "air_compressor", "car_door_in", "car_door_out", "cook_boil", "cook_bread", "cook_chop", "cook_chop_2", "cook_egg", "cook_fry", "cook_fry_2", "cook_kettle", "cook_mixer", "cook_oven", "cook_plate", "cook_saute", "cook_stove", "cook_timer", "engine_off", "gym_ambience", "gym_bike", "gym_breath", "gym_rower", "gym_treadmill", "gym_weights", "hood_close", "impact_wrench", "impact_wrench_2", "mall_arcade", "mouse_click", "mouse_double", "office_printer", "ratchet", "ratchet_big", "shop_chime", "store_scan", "store_supermarket", "typing_fast", "typing_slow"];
   const bufs = {};
@@ -128,8 +133,21 @@ window.Sfx = (() => {
     }
   }
 
+  // 2.20.0: sounds that are not in NAMES (the 80 vehicle recordings) load the first time they are needed.
+  const lazy = {};
+  function need(name, then) {
+    if (bufs[name] || !ac()) { if (then && bufs[name]) then(); return; }
+    if (!lazy[name]) {
+      lazy[name] = [];
+      fetch(`sounds/${name}.wav`).then(r => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); })
+        .then(a => ctx.decodeAudioData(a)).then(b => { bufs[name] = b; for (const f of lazy[name]) f(); lazy[name] = []; })
+        .catch(() => console.error("sound missing: " + name));
+    }
+    if (then) lazy[name].push(then);
+  }
   function play(name, pan = 0, vol = 0.75) {
     if (!enabled || !ac()) return false;
+    if (name.startsWith("veh_") && !bufs[name]) { need(name, () => play(name, pan, vol)); return true; }
     name = pick(name);
     if (!bufs[name]) return false;
     const s = ctx.createBufferSource(), g = ctx.createGain();
@@ -188,6 +206,11 @@ window.Sfx = (() => {
                     sedan: ["engine_sedan", "engine_sedan"], diesel: ["engine_diesel", "engine_diesel"] };
 
   function engineStart(kind) {
+    const want = kind;   // keep the vehicle's name, so a stand-in engine is not restarted on every tick
+    if (kind.startsWith("veh_")) {
+      const l = kind + "_loop";
+      if (!bufs[l]) { need(l); kind = "car"; } else ENGINES[kind] = [l, l];
+    }
     const [a, b] = ENGINES[kind];
     if (!bufs[a] || !bufs[b]) return;
     const filter = ctx.createBiquadFilter(), gain = ctx.createGain();
@@ -202,7 +225,7 @@ window.Sfx = (() => {
       return [s, g];
     };
     const [idle, idleG] = loop(a), [rev, revG] = loop(b);
-    eng = { kind, idle, idleG, rev, revG, filter, gain };
+    eng = { kind: want, idle, idleG, rev, revG, filter, gain };
   }
 
   function engineKill() {
@@ -216,7 +239,7 @@ window.Sfx = (() => {
   function engine(speed, throttle, on, kind = "truck") {
     if (!ctx) return;
     if (!on || !enabled) return engineKill();
-    if (!ENGINES[kind]) kind = "truck";
+    if (!ENGINES[kind] && !String(kind).startsWith("veh_")) kind = "truck";
     if (eng && eng.kind !== kind) engineKill();
     if (!eng) engineStart(kind);
     if (!eng) return;
@@ -241,9 +264,9 @@ window.Sfx = (() => {
     unlock() { ac(); },
     setEnabled(v) { enabled = v; if (!v) { engineOff(); hush("room"); hush("zone"); hush("weather"); } },
     setVibrate(v) { vibrate = v; },
-    tone, engine, engineOff, buzz, play, scene, hush,
+    tone, engine, engineOff, buzz, play, scene, hush, need,
     loaded() { return NAMES.filter(n => bufs[n]).length + " of " + NAMES.length; },
-    startEngine(kind = "truck") { play(kind === "truck" ? "engine_start" : bufs["engine_start_" + kind] ? "engine_start_" + kind : "engine_start_car"); buzz([60, 80, 60]); },
+    startEngine(kind = "truck") { if (String(kind).startsWith("veh_")) { play(kind); need(kind + "_loop"); buzz([60, 80, 60]); return; } play(kind === "truck" ? "engine_start" : bufs["engine_start_" + kind] ? "engine_start_" + kind : "engine_start_car"); buzz([60, 80, 60]); },
     beep(gap) { tone(500 + (90 - gap) * 9, 55, 0, 0.32); if (gap < 30) buzz(30); },
     sideKnock(dir, kind) { play(kind === "lorry" ? "lorry_beside" : "car_beside", 0.9 * dir, 0.52); },
     indicator(dir) {
