@@ -6,6 +6,24 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.17.0: Daily Life
+
+- No more truck deliveries or CDL trucking. The delivery job board, the CDL tests, air cargo runs and the big rigs for sale are gone. A big rig you already own stays yours.
+- Drive: walk out to your vehicle, get in, start the engine, choose where to go (work, home, the gym, the mall, the grocery store, the mechanic, church or the park), drive yourself with the on-screen buttons or the arrow keys or take an easy drive, then turn off the engine, get out and walk inside. Walk into work before your shift for a 10 percent in-person bonus. New everyday cars: Family Sedan, Hybrid Hatchback, Family Minivan and Midsize SUV.
+- Mechanic: oil, tires, brakes, battery, air filter, washing and body work for every vehicle you own. Pay the shop, or do it yourself with a Mechanic Tool Set, tapping each step, or pressing its key.
+- Gym: Iron Valley Gym with a day pass or a month. Treadmill, exercise bike, rowing machine, dumbbells and bench, punching bag, and stretching. Tap Keep going, or press Space.
+- Kitchen: cook breakfast, lunch, dinner and snacks yourself, one step at a time, and plan today's menu. Hunger goes down over time.
+- Home Office: set up a desk and computer at home, work from home if your job allows it, and apply for jobs online with a video interview.
+- IT jobs: IT Help Desk Technician, Desktop Support Specialist and Computer Repair Technician, plus Network Administrator, Systems Administrator and Cybersecurity Analyst with the new Information Technology degree.
+- Game clock: real time or a time you choose. F2 says the time.
+- Shops: the YEAH! Store, Kitchen Corner and PC Planet at the mall, Auto Parts and Fresh Market Grocery on Main Street, and every shop has at least 10 products, with real store sounds.
+- Friends: a sound and a notification when a player comes online, and search reads out the names it finds. Ctrl+F jumps to the search.
+- Sighted players: a top bar with the time, money, place, hunger and energy, and captions of recent messages (Settings).
+- 38 new sounds, all real recordings from BigSoundBank (CC0), saved as 44.1 kHz uncompressed WAV: impact wrench, ratchets, air compressor, frying, chopping, mixer, gas stove, kettle, keyboard typing, mouse clicks, printer, car doors, engine turning off, a supermarket and a shopping arcade.
+
+- Settings: a Screen reader mode switch (on for TalkBack, NVDA, JAWS and Narrator; off for sighted players, with captions), and on Android a button that opens the phone's Accessibility settings to turn TalkBack on or off.
+- iPhone and iPad: play in Safari and add it to your Home Screen (see Play on iPhone below).
+
 ## New in 2.16.0: church, family and joint banking
 
 - Visit the church to worship and pray. Church bells play, and worship improves mental health.
@@ -65,6 +83,15 @@ It works with NVDA, JAWS and Narrator. When a screen reader is running, it reads
 3. Open the game called Open World. It needs Android 8 or newer.
 
 The Help screen in the game explains how to play.
+
+## Play on iPhone and iPad
+
+Apple only lets apps into the App Store through a Mac and a paid Apple developer account, so there is no iPhone app file. Instead, the same game runs in Safari:
+
+1. On your iPhone or iPad, open https://sona-groop.github.io/open-world-android/ in Safari.
+2. Tap Share, then Add to Home Screen. Open World then opens like an app, full screen.
+
+It works with VoiceOver. Your game is saved on the phone, in Safari.
 
 ## Build
 
