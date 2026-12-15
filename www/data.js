@@ -497,6 +497,14 @@ const DEFAULT_PLAYERS = [
   "city": "Westbrook",
   "vehicle": "Titan XL",
   "status": "In Driving School"
+ },
+ {
+  "name": "Josh",
+  "city": "Maple Ridge",
+  "vehicle": "Family Sedan",
+  "status": "Offline for now",
+  "joined": "2026-12-10",
+  "last_seen": 1797278400000
  }
 ];
 const STREET_VEHICLES = [

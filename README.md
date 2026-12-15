@@ -6,6 +6,21 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.20.0: stores, Car Dealership, Playground, Day Care, School for the Blind, iPhone
+
+- 160 more mall stores with 40 products each, 8 more Main Street shops, 40 products in every older shop; Departments and Colors.
+- Bright Path Blind and Low Vision Shop (160 products) and the Velvet Rose Adult Boutique (18 and over, asks first).
+- Car Dealership: 40 vehicles incl. four wheelers and off-road, each with its own real recording; 20 colors.
+- Playground and Park with Listen to my children; bicycles to rent or buy and the park bike path.
+- Day Care, Nursery and Playroom at home, School for the Blind and the Guide Dog School; twins to quadruplets.
+- iPhone and iPad: made for VoiceOver (the game's voice starts off, focus moves to each screen's heading, a skip link). Open https://sona-groop.github.io/open-world-android/ in Safari and use Add to Home Screen.
+
+## New in 2.19.0: Closet and Put Things Away
+
+- Home screen: Closet (Control L) to choose an outfit and shoes and get dressed, and Put Things Away (Control P).
+- Everything you buy goes in your shopping bags. Put each thing where it belongs (18 places at home), choose your own place, or put it all away. Look inside any place, or take something back out.
+- New real uncompressed recordings: drawer and cupboard.
+
 ## New in 2.18.0: music, Work Day and Children
 
 - Music on every screen (compressed Ogg Vorbis). Control M or Settings turns it off or on, and Settings has a music volume.
