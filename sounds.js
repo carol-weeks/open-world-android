@@ -83,7 +83,9 @@ window.Sfx = (() => {
     // 2.13.0 farm animals
     "farm_alpaca", "farm_bees", "farm_duck", "farm_duck_2", "farm_horse", "farm_pig", "farm_rabbit", "farm_sheep",
     // 2.14.0 marina, spa and arcade
-    "arcade", "arcade_coin", "arcade_hit", "arcade_miss", "arcade_prize", "arcade_start", "arcade_win", "boat_engine", "marina", "ship_horn", "spa", "splash", "waves"];
+    "arcade", "arcade_coin", "arcade_hit", "arcade_miss", "arcade_prize", "arcade_start", "arcade_win", "boat_engine", "marina", "ship_horn", "spa", "splash", "waves",
+    // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
+    "air_compressor", "car_door_in", "car_door_out", "cook_boil", "cook_bread", "cook_chop", "cook_chop_2", "cook_egg", "cook_fry", "cook_fry_2", "cook_kettle", "cook_mixer", "cook_oven", "cook_plate", "cook_saute", "cook_stove", "cook_timer", "engine_off", "gym_ambience", "gym_bike", "gym_breath", "gym_rower", "gym_treadmill", "gym_weights", "hood_close", "impact_wrench", "impact_wrench_2", "mall_arcade", "mouse_click", "mouse_double", "office_printer", "ratchet", "ratchet_big", "shop_chime", "store_scan", "store_supermarket", "typing_fast", "typing_slow"];
   const bufs = {};
   let loading = false;
   // Some sounds have several recordings (footstep, footstep_2, ...). Pick one at random,

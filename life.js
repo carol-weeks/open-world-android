@@ -715,7 +715,7 @@ function refreshPlane() {
     const fuelNeed = Math.max(4, Math.round(km * 2.2));
     const cargoPay = Math.round(km * 150);
     items.push(["fly-" + d, `Fly to ${d} (${km} km, uses ${fuelNeed}% fuel)`, () => flyPlane(d, false)]);
-    items.push(["cargo-" + d, `Fly Air Cargo to ${d} (${km} km, pays ${money(cargoPay)})`, () => flyPlane(d, true)]);
+    // 2.17.0: no more air cargo deliveries.
   }
   syncButtons($("plane-list"), items);
 }
