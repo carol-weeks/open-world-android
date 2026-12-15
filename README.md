@@ -6,6 +6,10 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.17.3: the plane is at the airport
+
+- The Plane tab is now part of the Airport, Plane, Train and Bus tab. Buy a ticket for a plane, train or bus at the top, or fly your own SkyRunner Prop Plane from the hangar further down. On the computer, Alt+2 opens it, and Alt+P still works too.
+
 ## New in 2.17.2: a sound for every tab
 
 - Every tab now has its own real background sound: a quiet street on Drive, a fireplace on Daily Streak, a maternity hallway on Pregnancy, pencil and clock on the Daily Journal, a home with children on Family, a church square on Church, a town square with a fountain on Town Plaza, a garage on Mechanic, a quiet office on Home Office, and quiet rooms for Notifications, Stats, Settings, Help and the Library (the audiobook takes over while it plays).

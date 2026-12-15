@@ -1,6 +1,6 @@
 // Primary owners: Carol Weeks and Joshua Hildebrand
-// Open World 2.17.2 Daily Life data, made from daily_life.py by tools/export_life.py. Do not edit by hand.
-const DAILY_VERSION = "2.17.2";
+// Open World 2.17.3 Daily Life data, made from daily_life.py by tools/export_life.py. Do not edit by hand.
+const DAILY_VERSION = "2.17.3";
 const DAILY_REMOVED_ROLE_IDS = ["courier", "freight"];
 const DAILY_COMMERCIAL_TRUCKS = [1, 2, 3];
 const DAILY_REMOVED_LESSONS = ["cdl", "written"];
