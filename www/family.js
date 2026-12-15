@@ -15,7 +15,7 @@ const musicAudio = new Audio();
 musicAudio.preload = "auto";
 const MUSIC_OK = !!(musicAudio.canPlayType && musicAudio.canPlayType('audio/ogg; codecs="vorbis"'));
 let musicSlug = null, concertOn = false, musicQueue = [], musicLoop = true, musicDone = null, musicVolNow = 0.18;
-let previewTimer = 0, fadeTimer = 0, fwTouched = false;
+let previewTimer = 0, fadeTimer = 0, fwTouched = false, musicFailUntil = 0;
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { fwTouched = true; }, { passive: true }));
 
 function musicVol() { return Math.max(0, Math.min(100, Number(data.settings.music_volume ?? 30))) / 100 * 0.6; }
@@ -31,7 +31,8 @@ function musicStart(slug) {
   musicAudio.loop = musicLoop && !musicQueue.length;
   musicAudio.volume = 0;
   const p = musicAudio.play();
-  if (p && p.catch) p.catch(() => { musicSlug = null; });
+  // Before the first tap the browser may refuse to play; that is not a failure, so try again after a tap.
+  if (p && p.catch) p.catch(e => { musicSlug = null; if (!e || e.name !== "NotAllowedError") musicFailUntil = Date.now() + 30000; });
   let step = 0;
   clearInterval(fadeTimer);
   fadeTimer = setInterval(() => {
@@ -41,7 +42,7 @@ function musicStart(slug) {
   }, 120);
 }
 function musicPlay(slugs, vol, loop = true, onDone = null, seconds = 0) {
-  if (!MUSIC_OK) return false;
+  if (!MUSIC_OK || Date.now() < musicFailUntil) return false;
   if (typeof slugs === "string") slugs = [slugs];
   if (loop && musicLoop && musicSlug === slugs[0] && !musicAudio.paused && !seconds) {
     musicVolNow = vol; musicAudio.volume = vol; return true;
@@ -52,6 +53,7 @@ function musicPlay(slugs, vol, loop = true, onDone = null, seconds = 0) {
   musicStart(slugs[0]);
   return true;
 }
+musicAudio.addEventListener("error", () => { if (musicSlug) { musicFailUntil = Date.now() + 30000; musicStop(); } });
 musicAudio.addEventListener("ended", () => {
   if (musicQueue.length) { musicStart(musicQueue.shift()); return; }
   const d = musicDone;
