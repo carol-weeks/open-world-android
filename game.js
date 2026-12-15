@@ -397,6 +397,7 @@ const CHECKS = [
   ["chatty", "Speak road signs and stops", ""],
   ["large", "Large text", ""],
   ["contrast", "High contrast", "Yellow on black"],
+  ["greetings", "Greetings when you walk into a screen", "A short, funny welcome a moment after you open a screen"],
   ["everyday", "Everyday neighborhood sounds", "Church bells, kids at the playground, dogs, traffic and more, now and then when you are not driving"],
 ];
 

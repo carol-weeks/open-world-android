@@ -1,0 +1,219 @@
+// Open World 2.21.0 tab greetings. Made from tools/greetings.json by tools/make_greetings.py. Do not edit by hand.
+const OW_GREETINGS = {
+ "drive": [
+  "Buckle up, buttercup! The road missed you.",
+  "Welcome to the driver's seat. Mirrors checked, snacks loaded, let's roll.",
+  "Ah, the open road. Please keep all arms, legs and sandwiches inside the vehicle."
+ ],
+ "jobs": [
+  "Welcome to the job board! Somebody, somewhere, needs a thing moved.",
+  "Jobs! The magical place where time turns into money.",
+  "Fresh jobs, hot off the bulletin board. Pick one before the guy with the clipboard does."
+ ],
+ "workday": [
+  "Good morning, employee of the month! Probably.",
+  "Clock in, champ. The coffee machine believes in you.",
+  "Work Day! Look busy, the boss is somewhere nearby."
+ ],
+ "garage": [
+  "Welcome to the garage, where your vehicles nap between adventures.",
+  "Smells like motor oil and big dreams in here.",
+  "Garage sweet garage. Mind the toolbox, it bites."
+ ],
+ "dealership": [
+  "Welcome to the dealership! Every car here is the deal of a lifetime. Allegedly.",
+  "Step right up! Kick the tires, but gently, they're sensitive.",
+  "Hi there, friend! Can I interest you in something shiny with four wheels?"
+ ],
+ "mechanic": [
+  "Welcome to the mechanic. That noise your car makes? We've heard worse.",
+  "Pop the hood and say ahh.",
+  "Our mechanics can fix anything. Except Mondays."
+ ],
+ "school": [
+  "Welcome to driving school! Ten and two, my friend. Ten and two.",
+  "Class is in session. Please do not honk at the teacher.",
+  "Driving school! Where the cones are orange and the instructors are nervous."
+ ],
+ "home": [
+  "Welcome home! The couch has been waiting for you.",
+  "Home sweet home. Shoes off, slippers on.",
+  "Honey, I'm home! Even if it's just you and the fridge."
+ ],
+ "office": [
+  "Welcome to the home office, where pajama pants are business casual.",
+  "Ah, the home office. The commute was great today.",
+  "Desk, chair, computer, and a coffee cup of courage. Let's work."
+ ],
+ "kitchen": [
+  "Welcome to the kitchen! Something smells delicious. It might be you.",
+  "Kitchen time! Remember, the smoke alarm is just a very enthusiastic timer.",
+  "Chef in the house! Grab a spoon and taste responsibly."
+ ],
+ "gym": [
+  "Welcome to the gym! Your muscles called. They said hurry.",
+  "Feel the burn! Or at least feel a mild warmth.",
+  "Gym time! Lift with your legs, and also your dreams."
+ ],
+ "store": [
+  "Welcome to the store! Aisle five has everything. Probably.",
+  "Hi, welcome in! Let us know if you need help finding anything. Like your wallet.",
+  "Clean up on aisle three! Oh, sorry, that wasn't for you. Welcome!"
+ ],
+ "mall": [
+  "Welcome to the mall! Your wallet has entered the danger zone.",
+  "The mall! Where you came in for socks and left with a recliner.",
+  "Shop till you drop! But please drop near a bench."
+ ],
+ "combat": [
+  "Welcome to the arena! Stretch first. Nobody wants a pulled hamstring.",
+  "Gloves on, game face on! The crowd goes mild.",
+  "Ding ding! Fight fair, fight smart, and duck."
+ ],
+ "friends": [
+  "Your friends are here! Somebody brought snacks, so be nice.",
+  "Friend zone! The good kind.",
+  "Welcome to Friends. Remember, a friend in need is a friend who wants a ride."
+ ],
+ "notifications": [
+  "Ding! You've got news. Some of it might even be good.",
+  "Welcome to your notifications. Brace yourself, the phone has been busy.",
+  "Notifications! The little messages that just can't wait."
+ ],
+ "streak": [
+  "Daily streak check! Don't break the chain, it's very fragile.",
+  "Welcome back! Your streak missed you. It's a clingy little thing.",
+  "Another day, another reward. Look at you being consistent!"
+ ],
+ "pregnancy": [
+  "Welcome! Little feet, big news, and lots of naps ahead.",
+  "Baby on board! Time to practice your lullaby voice.",
+  "Hello, parent to be! Somebody small is already running the show."
+ ],
+ "build": [
+  "Welcome to the building site! Hard hats on, dreams up.",
+  "Let's build something! Measure twice, cut once, snack three times.",
+  "Build your own home or farm! The bulldozer is warmed up and so excited."
+ ],
+ "pets": [
+  "Welcome to the pet center! Everybody here is a good boy. Even the cats.",
+  "Woof! Meow! Squawk! Translation: welcome!",
+  "Pets, shelter and vet! Careful, you may leave with more fur than you came in with."
+ ],
+ "classes": [
+  "Welcome to class! Grab a seat, and try not to sit on the arrows.",
+  "Archery and college! Aim high, both literally and academically.",
+  "Class is in session. The bullseye and the textbook are both waiting."
+ ],
+ "journal": [
+  "Dear diary, today someone very cool opened me.",
+  "Welcome to your journal. Your secrets are safe here. Mostly.",
+  "Journal time! Let's see what kind of adventures you've been up to."
+ ],
+ "lifepulse": [
+  "Welcome to LifePulse! Let's check how life is treating you.",
+  "LifePulse! Your life, at a glance, with no judgment. Okay, a little judgment.",
+  "Checking your pulse! Yep, still alive. Great start."
+ ],
+ "family": [
+  "Welcome to the family! Grab a plate, grandma made too much food again.",
+  "Family time! Love, laughter, and one shared bank account. What could go wrong?",
+  "Ah, family. The people who know all your embarrassing stories."
+ ],
+ "children": [
+  "The kids are here! Hide the cookies, quick.",
+  "Welcome to the children's corner. Warning, sticky fingers ahead.",
+  "Hi, grown-up! The little ones have about a hundred questions for you."
+ ],
+ "daycare": [
+  "Welcome to day care! Nap time is sacred here.",
+  "Day care! Crayons, blocks, and exactly one very loud drum.",
+  "Hello! Please sign in, and mind the toy cars on the floor."
+ ],
+ "playground": [
+  "Welcome to the playground and park! Last one to the swings is a rotten egg.",
+  "Fresh air, green grass, and a slide with your name on it.",
+  "The park! Where the ducks are friendly and the squirrels are suspicious."
+ ],
+ "church": [
+  "Welcome to church! Pull up a pew. The good seats are in the back.",
+  "Peace be with you, and also with your snacks for after the service.",
+  "Welcome! The choir has been practicing. Brace for harmony."
+ ],
+ "town": [
+  "Welcome to the Town Plaza! Schools, the hospital, and a pigeon who thinks he's the mayor.",
+  "Hello, citizen! The plaza is busy today. Watch out for the bike messengers.",
+  "Town Plaza! The heart of town, with free benches."
+ ],
+ "blindschool": [
+  "Welcome to the School for the Blind! The guide dogs say hi, with their tails.",
+  "Come on in! Braille, canes, guide dogs, and the friendliest folks in town.",
+  "Welcome! Here, everybody knows their way around. Including the dogs."
+ ],
+ "restaurants": [
+  "Welcome! Table for one, or did you bring your appetite too?",
+  "Restaurants, bars and clubs! Tonight's special is whatever smells the best.",
+  "Hungry? Thirsty? Ready to dance badly? You're in the right place."
+ ],
+ "travel": [
+  "Welcome to the airport! Please keep your shoes handy.",
+  "Planes, trains and buses! Where to today, globetrotter?",
+  "Now boarding: you! Snacks are not included. Sorry."
+ ],
+ "fun": [
+  "Welcome to Music and Movies! Popcorn is mandatory.",
+  "Lights down, volume up! Let's be entertained.",
+  "Music and movies! The perfect excuse to stay in your comfy pants."
+ ],
+ "library": [
+  "Welcome to the library! Shh. That was a friendly shh.",
+  "So many audiobooks, so little time. Grab your headphones!",
+  "The library! Where the books talk and the people whisper."
+ ],
+ "marina": [
+  "Ahoy, captain! Welcome to the marina and yacht club.",
+  "The marina! Smell that sea breeze. Also the fish. Mostly the fish.",
+  "Welcome aboard! Life jackets are fashionable this season."
+ ],
+ "arcade": [
+  "Welcome to the arcade! Insert coin to continue.",
+  "Beep boop! High scores await. Your thumbs are ready.",
+  "The arcade! Where the prizes are tiny and the excitement is huge."
+ ],
+ "jail": [
+  "Welcome to jail. The food is bland but the company is chatty.",
+  "Uh oh! This is not the hotel you booked.",
+  "Jail! Don't worry, the bars are just for decoration. Okay, they're not."
+ ],
+ "court": [
+  "All rise! Welcome to the courthouse.",
+  "Order in the court! And yes, that includes the snack order.",
+  "Welcome to court. Please speak clearly and try not to look guilty."
+ ],
+ "bank": [
+  "Welcome to the bank! Your money is safe here. It's having a little nap.",
+  "Bank and phone! Check your balance, then check your messages, then breathe.",
+  "Hello, valued customer! The lollipops are at the front desk."
+ ],
+ "map": [
+  "Welcome to the map! You are here. Probably.",
+  "Where to next, explorer? The whole world is on this page.",
+  "The map! No folding required."
+ ],
+ "stats": [
+  "Your stats! Prepare to be impressed by yourself.",
+  "Welcome to your stats. Numbers never lie, but sometimes they exaggerate.",
+  "Stats time! Let's see how awesome you've been."
+ ],
+ "settings": [
+  "Welcome to settings, the control room. Push all the buttons. Responsibly.",
+  "Settings! Make the game just the way you like it.",
+  "Tweak, toggle and tinker. This is your world."
+ ],
+ "help": [
+  "Need a hand? Welcome to help. No question is too silly.",
+  "Help is here! Like a superhero, but with instructions.",
+  "Welcome to help. Even the best drivers read the manual sometimes."
+ ]
+};
+const OW_GREETINGS_RECORDED = {"drive": [false, false, false], "jobs": [false, false, false], "workday": [false, false, false], "garage": [false, false, false], "dealership": [false, false, false], "mechanic": [false, false, false], "school": [false, false, false], "home": [false, false, false], "office": [false, false, false], "kitchen": [false, false, false], "gym": [false, false, false], "store": [false, false, false], "mall": [false, false, false], "combat": [false, false, false], "friends": [false, false, false], "notifications": [false, false, false], "streak": [false, false, false], "pregnancy": [false, false, false], "build": [false, false, false], "pets": [false, false, false], "classes": [false, false, false], "journal": [false, false, false], "lifepulse": [false, false, false], "family": [false, false, false], "children": [false, false, false], "daycare": [false, false, false], "playground": [false, false, false], "church": [false, false, false], "town": [false, false, false], "blindschool": [false, false, false], "restaurants": [false, false, false], "travel": [false, false, false], "fun": [false, false, false], "library": [false, false, false], "marina": [false, false, false], "arcade": [false, false, false], "jail": [false, false, false], "court": [false, false, false], "bank": [false, false, false], "map": [false, false, false], "stats": [false, false, false], "settings": [false, false, false], "help": [false, false, false]};

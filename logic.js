@@ -177,7 +177,7 @@ function newSave() {
     stats: { deliveries: 0, km: 0, earned: 0, fines: 0, crashes: 0, on_time: 0 },
     settings: { speech: true, talkback: true, rate: 1.0, sounds: true, engine: true,
                 vibrate: true, large: false, contrast: false, autobrake: true,
-                traffic: 2, chatty: true, everyday: true },
+                traffic: 2, chatty: true, everyday: true, greetings: true },
     school: { lessons: [], written: false, cdl: false },
     home: { owned: [], active: "apt", inside: false, locked: true, fingerprint_enrolled: false, room: 0,
             furniture: [], apt_rented: false, rent_due: 350 },
