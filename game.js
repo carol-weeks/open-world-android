@@ -122,7 +122,7 @@ function show(name, announce = true) {
   }
   if (name === "map") drawMap();
   if (name === "drive") resizeRoad();
-  if (snd()) Sfx.click();
+  if (snd() && !(typeof tabArrivalSound === "function" && tabArrivalSound(name))) Sfx.click();
   if (snd() && PAGE_SOUNDS.includes(name)) {
     const sn = (name === "mall" && MALL_AREAS[(data.mall_area || 0) % MALL_AREAS.length] === "Food Court") ? "mall_food_court" : "page_" + name;
     Sfx.scene("room", sn, 0.34, true);
