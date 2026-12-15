@@ -154,3 +154,14 @@ Every new sound is a real recording from BigSoundBank.com by Joseph Sardin (CC0 
 - `impact_wrench.wav`, `impact_wrench_2.wav`: #0964 and #0965 Impact wrench. `air_compressor.wav`: #1487 Air compressor. `ratchet.wav`, `ratchet_big.wav`: #0794 Small ratchet and #0795 Large ratchet. `hood_close.wav`: #0119 Car hood closing.
 - `car_door_out.wav`: #1526 Car Door (outside). `car_door_in.wav`: #0655 Car door (inside). `engine_off.wav`: #0966 Small gasoline engine, the engine stopping.
 - `store_supermarket.wav`: #0579 Supermarket cash registers. `mall_arcade.wav`: #0646 Small shopping arcade in London. `shop_chime.wav`: #3588 Shop doorbell chime. `store_scan.wav`: #1417 Beep of a Cash Register.
+
+## Added in 2.17.1 (engines and animals)
+
+More real recordings from BigSoundBank.com (CC0), saved as 44100 Hz, 16-bit stereo PCM WAV with nothing filtered out. The engine hum now also plays with nothing filtered out (before, a filter cut it off at 650 to 3,500 Hz, which made it sound muffled).
+
+- `engine_start_diesel.wav`, `engine_diesel.wav`, `engine_off_diesel.wav`: #0967 Big diesel engine (Kia Carnival 2.9 litre), start, idle and stop. Used by the Family Minivan, and the engine-off sound for trucks.
+- `engine_start_sedan.wav`, `engine_sedan.wav`: #0966 Small gasoline engine (Peugeot 107), start and idle. Used by the Family Sedan and Hybrid Hatchback.
+- `engine_start_car_2.wav`: #0189 Car, starting (Citroen Saxo 1.1).
+- `dog_bark_3.wav`: #0112 Barking Dog Inside. `dog_bark_4.wav`: #0682 Barking of a Spitz. `cat_meow_5.wav`: #1890 Meow Cat.
+- `farm_horse_2.wav`: #0863 Horse Neighing. `farm_cow_2.wav`: #2383 Cow moos. `farm_sheep_2.wav`: #2343 Sheep. `farm_goat_2.wav`: #0880 Dwarf goat bleating. `farm_chicken_2.wav`: #0282 Henhouse. `farm_chicken_3.wav`: #0283 Rooster Song. `farm_duck_3.wav`: #0276 Ducks. `farm_rabbit_2.wav`: #1376 Bunny hutch.
+
