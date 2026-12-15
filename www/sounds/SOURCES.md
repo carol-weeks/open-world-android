@@ -165,3 +165,14 @@ More real recordings from BigSoundBank.com (CC0), saved as 44100 Hz, 16-bit ster
 - `dog_bark_3.wav`: #0112 Barking Dog Inside. `dog_bark_4.wav`: #0682 Barking of a Spitz. `cat_meow_5.wav`: #1890 Meow Cat.
 - `farm_horse_2.wav`: #0863 Horse Neighing. `farm_cow_2.wav`: #2383 Cow moos. `farm_sheep_2.wav`: #2343 Sheep. `farm_goat_2.wav`: #0880 Dwarf goat bleating. `farm_chicken_2.wav`: #0282 Henhouse. `farm_chicken_3.wav`: #0283 Rooster Song. `farm_duck_3.wav`: #0276 Ducks. `farm_rabbit_2.wav`: #1376 Bunny hutch.
 
+
+## Added in 2.17.2 (a sound for every tab)
+
+Real recordings from BigSoundBank.com (CC0), saved as 44100 Hz, 16-bit stereo PCM WAV with nothing filtered out.
+
+- `page_drive.wav`: #1713 Little Parisian Street. `page_town.wav`: #1081 Parisian paved square with a fountain. `page_church.wav`: #0107 Church Square. `church_bell.wav`: #0830 1 church bell.
+- `page_streak.wav`: #2857 Fireplace. `page_pregnancy.wav`: #0874 Motherhood: Corridor (a hospital maternity ward). `ecg_beep.wav`: #0457 Electrocardiogram 60 beats a minute.
+- `page_notifications.wav`, `page_stats.wav`, `page_settings.wav`: #2458 Sound Atmosphere in a House, with the #2816 and #2655 ticking clocks. `page_journal.wav`: #3235 Pencil writing with the #2816 clock. `page_family.wav`: #2458 with #1082 children playing.
+- `page_help.wav`: #0080 Paris Apartment, closed window. `page_library.wav`: #0080 with #3235 pencil. `page_office.wav`: #2458 with #1733 Slow Keyboard.
+- `page_mechanic.wav`: #0604 Underground parking, with #0965 Impact wrench and #1487 Air compressor.
+

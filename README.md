@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.17.2: a sound for every tab
+
+- Every tab now has its own real background sound: a quiet street on Drive, a fireplace on Daily Streak, a maternity hallway on Pregnancy, pencil and clock on the Daily Journal, a home with children on Family, a church square on Church, a town square with a fountain on Town Plaza, a garage on Mechanic, a quiet office on Home Office, and quiet rooms for Notifications, Stats, Settings, Help and the Library (the audiobook takes over while it plays).
+- Choosing a section inside a tab plays a fitting sound: each job category, each place to drive to, each meal in the Kitchen, and each car in the Mechanic.
+- 16 new real recordings, all 44.1 kHz uncompressed WAV.
+
 ## New in 2.17.1: driving to and from work, engines and animals
 
 - One-tap Drive to work and Drive home: every step is done for you, in order, with its sounds: walk out, get in, start the engine, then drive. On the computer, press K or H on the road.

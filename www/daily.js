@@ -303,7 +303,7 @@ function refreshCommute() {
   syncButtons($("commute-actions"), [
     ...steps.map(([a, l]) => ["c-" + a, l, () => commuteStep(a)]),
     ...(c.stage === "running" ? [
-      ["dest", `Drive to: ${DAILY_DESTINATIONS[destPick][1]}. Tap to change`, () => { destPick = (destPick + 1) % DAILY_DESTINATIONS.length; refreshAll(); say(`Drive to ${placeName(DAILY_DESTINATIONS[destPick][0])}.`); }],
+      ["dest", `Drive to: ${DAILY_DESTINATIONS[destPick][1]}. Tap to change`, () => { destPick = (destPick + 1) % DAILY_DESTINATIONS.length; sfx(DAILY_DESTINATION_SOUNDS[DAILY_DESTINATIONS[destPick][0]]); refreshAll(); say(`Drive to ${placeName(DAILY_DESTINATIONS[destPick][0])}.`); }],
       ["go", "Drive there yourself", () => startCommute(false)],
       ["easy", "Easy drive", () => startCommute(true)]] : []),
     ...(data.employment.hired && c.place !== "work" ? [["to-work", "Drive to work, all steps", () => driveAllSteps("work")]] : []),
@@ -311,6 +311,11 @@ function refreshCommute() {
     ["fuel", "Buy fuel", townRefuel],
   ]);
 }
+// Section sound when the job category changes (the button lives in city.js).
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest('#work-cats [data-key="cat"]');
+  if (b && data) setTimeout(() => sfx(DAILY_JOB_CATEGORY_SOUNDS[jobCat] || "menu_click"), 0);
+});
 refreshJobs = function () { setText("jobs-title", `Jobs in ${data.city}`); };
 workShift = (orig => function () {
   const onsite = daily().commute.at_work_day === todayStr() && daily().commute.place === "work" && daily().commute.stage === "inside";
@@ -340,7 +345,7 @@ function refreshMechanic() {
     DAILY_PARTS.map(([k, n]) => `${n} ${Math.round(st[k])} percent, ${conditionWords(st[k])}`).join(", ") + ". " +
     (daily().tool_set ? "You have a Mechanic Tool Set." : "To do work yourself, buy a Mechanic Tool Set at the YEAH! Store, Auto Parts or the Hardware store."));
   syncButtons($("mech-list"), [
-    ["car", `Vehicle: ${TRUCKS[idx].name}. Tap to change`, () => { mechCar = (mechCar + 1) % cars.length; refreshAll(); say(`Working on the ${TRUCKS[ownedCars()[mechCar]].name}.`); }],
+    ["car", `Vehicle: ${TRUCKS[idx].name}. Tap to change`, () => { mechCar = (mechCar + 1) % cars.length; sfx("keys_jingle"); refreshAll(); say(`Working on the ${TRUCKS[ownedCars()[mechCar]].name}.`); }],
     ...DAILY_MECHANIC_JOBS.flatMap(j => [
       [`diy-${j.id}`, `${j.name}, do it myself (${money(mechCost(j, true, dmg))})`, () => mechStart(j, idx, true)],
       [`shop-${j.id}`, `${j.name}, pay the shop (${money(mechCost(j, false, dmg))})`, () => mechStart(j, idx, false)]])]);
@@ -414,7 +419,7 @@ function refreshKitchen() {
   setText("kitchen-info", `${timeWords(now)}, ${mealForTime(now)} time. You feel ${hungerWords(dl.hunger)} (hunger ${dl.hunger} of 100). Today's menu: ${menuText()}` +
     (dl.last_meal ? ` Last meal: ${dl.last_meal}.` : ""));
   syncButtons($("kitchen-list"), [
-    ["meal", `Recipes for: ${meal}. Tap to change`, () => { mealPick = (mealPick + 1) % DAILY_MEALS.length; refreshAll(); say(`${DAILY_MEALS[mealPick]} recipes.`); }],
+    ["meal", `Recipes for: ${meal}. Tap to change`, () => { mealPick = (mealPick + 1) % DAILY_MEALS.length; sfx(DAILY_MEAL_SOUNDS[DAILY_MEALS[mealPick]]); refreshAll(); say(`${DAILY_MEALS[mealPick]} recipes.`); }],
     ["next", "Cook the next meal on my menu", () => cook(mealForTime(gameNow()) === "snack" ? findRecipe("popcorn") : findRecipe(daily().menu[mealForTime(gameNow())]))],
     ...DAILY_RECIPES.filter(r => r.meal === meal).flatMap(r => [
       [`cook-${r.id}`, `Cook ${r.name} (${r.steps.length} steps, ${money(r.cost)})`, () => cook(r)],
@@ -576,10 +581,11 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------------------------------------------------------------- refresh and ticks
-const DAILY_PAGE_SCENES = { gym: "gym_ambience", kitchen: "room_kitchen", office: "room_desk", mechanic: "page_garage" };
+// 2.17.2: every screen has its own real background sound (the audiobook is the sound on the Library screen while it plays).
 show = (orig => function (name, announce = true) {
   orig(name, announce);
-  if (snd() && !trip && DAILY_PAGE_SCENES[name]) Sfx.scene("room", DAILY_PAGE_SCENES[name], 0.22, true);
+  const sc = DAILY_TAB_SCENES[name];
+  if (snd() && !trip && sc && !(name === "library" && typeof bookAudio !== "undefined" && !bookAudio.paused)) Sfx.scene("room", sc[0], sc[1], true);
   if (name === "mall" || name === "store") {
     const s = [...MALL_STORES, ...TOWN_SHOPS].find(x => x.id === shopOpen[name]);
     const scene = s && (s.scene || DAILY_STORE_SCENES[s.id]);
