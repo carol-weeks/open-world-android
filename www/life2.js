@@ -7,7 +7,7 @@
  */
 "use strict";
 
-const DAILY_STREAK_REWARD = 6000;
+const DAILY_STREAK_REWARD = 40000;
 const PET_CARE_REWARD = 800;
 const MAX_NOTIFICATIONS = 200;
 const DAY_MS = 86400000;
@@ -108,7 +108,7 @@ function refreshStreak() {
 function everyoneJoined() {
   const me = { name: data.driver, city: data.city, joined: data.joined || todayStr(), you: true };
   const extra = (data.joined_players || []).filter(p => p.name !== data.driver);
-  return [...DEFAULT_PLAYERS.filter(p => p.name !== data.driver).map(p => ({ ...p, joined: "" })), ...extra, me]
+  return [...DEFAULT_PLAYERS.filter(p => p.name !== data.driver).map(p => ({ ...p, joined: p.joined || "" })), ...extra, me]
     .sort((a, b) => (a.joined || "0000").localeCompare(b.joined || "0000"));
 }
 function finishPendingRequests() {

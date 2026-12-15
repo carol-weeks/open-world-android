@@ -82,3 +82,52 @@ with open(out, "w", encoding="utf-8") as f:
     for n in names:
         f.write(f"const DAILY_{n} = {json.dumps(plain(getattr(dl, n)), ensure_ascii=False)};\n")
 print("wrote", out)
+
+# 2.18.0: music, sounds for every screen and category, Work Day and Children
+import music_world as mw  # noqa: E402
+import family_work as fwk  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "family_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.18.0 music, Work Day and Children data, made from music_world.py and family_work.py "
+            "by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("TRACKS", "TAB_MUSIC", "GENRE_MUSIC", "TAB_ARRIVAL_SOUNDS", "COMBO_SOUNDS", "CREDIT_LINE"):
+        f.write(f"const FW_{n} = {json.dumps(plain(getattr(mw, n)), ensure_ascii=False)};\n")
+    f.write(f"const FW_CHILD_CARE = {json.dumps(plain(fwk.CHILD_CARE), ensure_ascii=False)};\n")
+    f.write(f"const FW_PLAYER_FILTERS = {json.dumps(plain(fwk.PLAYER_FILTERS), ensure_ascii=False)};\n")
+print("wrote", out)
+
+# 2.19.0: Closet and Put Things Away
+import home_life as hlf  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "home_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.19.0 Closet and Put Things Away data, made from home_life.py by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("PLACES", "STORE_PLACES", "NAME_PLACES", "STORE_ONLY", "STARTER_OUTFITS", "STARTER_SHOES",
+              "OUTFIT_DETAILS", "SHOE_DETAILS", "PLACE_DETAILS"):
+        f.write(f"const HL_{n} = {json.dumps(plain(getattr(hlf, n)), ensure_ascii=False)};\n")
+print("wrote", out)
+
+# 2.20.0: stores, colors, the Car Dealership, the park, day care, nursery, playroom, School for the Blind
+import mall_world as mwd  # noqa: E402
+import world_more as wmr  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "more_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.20.0 data, made from mall_world.py and world_more.py by tools/export_life.py. Do not edit by hand.\n")
+    stores = {"NEW_MALL": mwd.build_mall_stores() + [mwd.build_blind_store(), mwd.build_adult_store()],
+              "NEW_MAIN": mwd.build_main_street(), "COLORS": mwd.COLORS, "TOP_UP": mwd.TOP_UP,
+              "DEPTS": {d[0]: [d[1], d[2], d[4], mwd._split(d[7])] for d in mwd.DEPARTMENTS},
+              "STORE_PLACES": mwd.store_places()}
+    for n, v in stores.items():
+        f.write(f"const MW_{n} = {json.dumps(plain(v), ensure_ascii=False)};\n")
+    for n in ("DEALER_CATEGORIES", "VEHICLES", "BIKES", "BIKE_RENT_PRICE", "BIKE_PATH", "PLAYGROUND", "DAYCARE_NAME",
+              "DAYCARE_DAY", "DAYCARE_ACTIVITIES", "PLAYROOM_BUILD", "PLAYROOM_ITEMS", "NURSERY_COLORS", "NURSERY_THEMES",
+              "NURSERY_ITEMS", "NURSERY_CLEAN", "BLIND_SCHOOL_NAME", "BLIND_COURSES", "GUIDE_DOG_SCHOOL", "GUIDE_DOGS",
+              "GUIDE_TRAINING"):
+        f.write(f"const WM_{n} = {json.dumps(plain(getattr(wmr, n)), ensure_ascii=False)};\n")
+    f.write("const WM_VEHICLE_RGB = " + json.dumps([wmr.vehicle_rgb(i) for i in range(len(wmr.VEHICLES))]) + ";\n")
+print("wrote", out)

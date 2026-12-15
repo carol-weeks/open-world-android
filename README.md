@@ -6,6 +6,37 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.20.1: upright or sideways
+
+- Play with the phone upright (portrait) or sideways (landscape) on Android and iPhone. Every screen fits upright, even on the narrowest iPhone. Checked by tests/portrait_check.py.
+
+## New in 2.20.0: stores, Car Dealership, Playground, Day Care, School for the Blind, iPhone
+
+- 160 more mall stores with 40 products each, 8 more Main Street shops, 40 products in every older shop; Departments and Colors.
+- Bright Path Blind and Low Vision Shop (160 products) and the Velvet Rose Adult Boutique (18 and over, asks first).
+- Car Dealership: 40 vehicles incl. four wheelers and off-road, each with its own real recording; 20 colors.
+- Playground and Park with Listen to my children; bicycles to rent or buy and the park bike path.
+- Day Care, Nursery and Playroom at home, School for the Blind and the Guide Dog School; twins to quadruplets.
+- iPhone and iPad: made for VoiceOver (the game's voice starts off, focus moves to each screen's heading, a skip link). Open https://sona-groop.github.io/open-world-android/ in Safari and use Add to Home Screen.
+
+## New in 2.19.0: Closet and Put Things Away
+
+- Home screen: Closet (Control L) to choose an outfit and shoes and get dressed, and Put Things Away (Control P).
+- Everything you buy goes in your shopping bags. Put each thing where it belongs (18 places at home), choose your own place, or put it all away. Look inside any place, or take something back out.
+- New real uncompressed recordings: drawer and cupboard.
+
+## New in 2.18.0: music, Work Day and Children
+
+- Music on every screen (compressed Ogg Vorbis). Control M or Settings turns it off or on, and Settings has a music volume.
+- Every concert plays its own style: country, jazz, rock, pop, gospel, classical, hip hop and Latin, with 15 second previews.
+- Every screen plays its own uncompressed sound when you open it, and so does every category you choose. 9 new real recordings.
+- Work Day screen (Control W): Drive to work, Drive home, Start shift and End shift.
+- Children screen (Control K): opens when you start your family, with feeding, bath time, stories, play, the playground, school bags, homework and lullabies.
+- Friends: every player, online and offline, with when each was last seen.
+- iPhone note: the music needs an iPhone system that plays Ogg Vorbis (iOS 18.4 or newer). Older iPhones still get every sound effect.
+
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License. The song list is in www/sounds/SOURCES.md.
+
 ## New in 2.17.3: the plane is at the airport
 
 - The Plane tab is now part of the Airport, Plane, Train and Bus tab. Buy a ticket for a plane, train or bus at the top, or fly your own SkyRunner Prop Plane from the hangar further down. On the computer, Alt+2 opens it, and Alt+P still works too.
@@ -85,7 +116,7 @@ A new Classes screen with an archery range and a college. Take five archery clas
 
 ## New in 2.8.0
 
-Notifications, friend requests and a list of everyone who joined, a daily streak ($6,000 each day you play), pregnancy (traditional 9 months or quick 9 days) with doctor appointments, cravings and baby names, build your own home or farm, an animal shelter with groomer, vet and pet store ($800 every time you care for your pet), a daily routine, and real everyday neighborhood sounds.
+Notifications, friend requests and a list of everyone who joined, a daily streak ($40,000 each day you play), pregnancy (traditional 9 months or quick 9 days) with doctor appointments, cravings and baby names, build your own home or farm, an animal shelter with groomer, vet and pet store ($800 every time you care for your pet), a daily routine, and real everyday neighborhood sounds.
 
 ## Install on Windows
 

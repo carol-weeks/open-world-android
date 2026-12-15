@@ -8,12 +8,14 @@
 <title>Open World</title>
 <link rel="stylesheet" href="style.css">
 <link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Open World">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the game screen</a>
 <header>
   <h1>Open World</h1>
   <p id="money-line" class="money"></p>
@@ -23,6 +25,8 @@
 <nav id="tabs" aria-label="Game screens">
   <button data-page="drive">Drive</button>
   <button data-page="jobs">Jobs</button>
+  <button data-page="workday">Work Day</button>
+  <button data-page="dealership">Car Dealership</button>
   <button data-page="home">Home</button>
   <button data-page="office">Home Office</button>
   <button data-page="kitchen">Kitchen</button>
@@ -40,7 +44,11 @@
   <button data-page="classes">Classes: Archery and College</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
   <button data-page="family">Family and Joint Banking</button>
+  <button data-page="children" hidden>Children</button>
+  <button data-page="daycare">Day Care</button>
+  <button data-page="playground">Playground and Park</button>
   <button data-page="church">Church</button>
+  <button data-page="blindschool">School for the Blind and Guide Dogs</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
   <button data-page="travel">Airport, Plane, Train and Bus</button>
@@ -62,7 +70,7 @@
 <p id="status" role="status" aria-live="polite">Welcome to Open World!</p>
 <pre id="captions" class="captions" aria-label="Recent messages" hidden></pre>
 
-<main>
+<main id="main" tabindex="-1">
   <!-- First run -->
   <section id="page-welcome" hidden>
     <h2>Welcome, driver</h2>
@@ -142,6 +150,7 @@
 
   <section id="page-home" hidden>
     <h2 id="home-title">Home</h2>
+    <div id="home-nav" class="stack" aria-label="Home tabs"></div>
     <p id="home-info"></p>
     <div id="home-actions" class="stack"></div>
     <h3>Daily routine</h3>
@@ -208,8 +217,74 @@
     <input id="friend-search" type="search" autocomplete="off">
     <p id="online-list" aria-live="off"></p>
     <div id="friends-list" class="stack"></div>
+    <h3 id="all-players-title">All players, online and offline</h3>
+    <div id="all-players-filter" class="stack"></div>
+    <div id="all-players" class="stack" role="group" aria-label="All players, online and offline"></div>
     <h3>Everyone who joined Open World</h3>
     <p id="joined-list"></p>
+  </section>
+
+  <section id="page-closet" hidden>
+    <h2>Closet</h2>
+    <p id="closet-info"></p>
+    <div id="closet-actions" class="stack"></div>
+  </section>
+
+  <section id="page-storage" hidden>
+    <h2>Put Things Away</h2>
+    <p id="storage-info"></p>
+    <div id="storage-actions" class="stack"></div>
+  </section>
+
+  <section id="page-dealership" hidden>
+    <h2>Car Dealership</h2>
+    <p id="dealer-info"></p>
+    <div id="dealer-actions" class="stack"></div>
+  </section>
+
+  <section id="page-playground" hidden>
+    <h2>Playground and Park</h2>
+    <p id="pg-info"></p>
+    <div id="pg-actions" class="stack"></div>
+  </section>
+
+  <section id="page-daycare" hidden>
+    <h2>Day Care</h2>
+    <p id="dc-info"></p>
+    <div id="dc-actions" class="stack"></div>
+  </section>
+
+  <section id="page-nursery" hidden>
+    <h2>Nursery</h2>
+    <p id="nursery-info"></p>
+    <div id="nursery-actions" class="stack"></div>
+  </section>
+
+  <section id="page-playroom" hidden>
+    <h2>Playroom</h2>
+    <p id="playroom-info"></p>
+    <div id="playroom-actions" class="stack"></div>
+  </section>
+
+  <section id="page-blindschool" hidden>
+    <h2>School for the Blind and Guide Dogs</h2>
+    <p id="bs-info"></p>
+    <div id="bs-actions" class="stack"></div>
+  </section>
+
+  <section id="page-workday" hidden>
+    <h2>Work Day</h2>
+    <p id="workday-info"></p>
+    <div id="workday-actions" class="stack"></div>
+    <p id="workday-log"></p>
+  </section>
+
+  <section id="page-children" hidden>
+    <h2>Children</h2>
+    <p id="children-info"></p>
+    <div id="children-actions" class="stack"></div>
+    <h3>Every child</h3>
+    <p id="children-list"></p>
   </section>
 
   <section id="page-notifications" hidden>
@@ -229,6 +304,7 @@
   <section id="page-pregnancy" hidden>
     <h2 id="preg-title">Pregnancy</h2>
     <p id="preg-info"></p>
+    <div id="preg-babies" class="stack"></div>
     <div id="preg-actions" class="stack"></div>
     <div id="preg-active" hidden>
       <label for="baby-name">Baby name box (type a name to suggest, or the name for the birth)</label>
@@ -340,6 +416,8 @@
     <h2>Music and Movies</h2>
     <p id="fun-info"></p>
     <div id="fun-list" class="stack"></div>
+    <h3>Concert music</h3>
+    <div id="fun-extra" class="stack"></div>
   </section>
 
   <section id="page-library" hidden>
@@ -462,6 +540,8 @@
     <button id="sr-mode" class="big" role="switch" aria-checked="true">Screen reader mode: On</button>
     <p>On: game messages go to TalkBack or your screen reader. Off: for sighted players; messages show on screen as captions.</p>
     <button id="open-a11y" class="big" hidden>Open Android accessibility settings, to turn TalkBack on or off</button>
+    <h3>Sound and music</h3>
+    <p>Sound effects and music are both on to start. Uncheck either one to turn it off.</p>
     <div class="stack" id="settings-checks"></div>
     <h3>Game clock</h3>
     <p id="clock-now"></p>
@@ -481,12 +561,31 @@
     <select id="set-traffic">
       <option value="1">Light</option><option value="2">Normal</option><option value="3">Heavy</option>
     </select>
+    <label for="set-music-volume">Music volume</label>
+    <select id="set-music-volume">
+      <option value="10">Very quiet</option><option value="20">Quiet</option><option value="30">Normal</option>
+      <option value="50">Loud</option><option value="70">Louder</option><option value="100">Loudest</option>
+    </select>
+    <p id="music-note" hidden>This device cannot play the music files (Ogg Vorbis). Sound effects still play.</p>
     <button id="reset" class="big danger">Start a new game</button>
   </section>
 
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.20.0: stores, Car Dealership, Playground, Day Care, School for the Blind</h3>
+    <p>160 more stores in the Mall, each with 40 products, 8 more Main Street shops, and 40 products in every older shop. Choose a department, then a shop. Clothes, shoes, home goods, tech and toys come in colors: tap Color before you buy. The Bright Path Blind and Low Vision Shop has 160 products. The Velvet Rose Adult Boutique is for adults 18 and over and asks first.</p>
+    <p>Car Dealership: 40 vehicles, including four wheelers and off-road vehicles, each with its own real recording, in 20 colors. Playground and Park: swings, slides, a merry-go-round, a seesaw, picnic tables and more, with Listen to my children, and bicycles to rent or buy for the park bike path. Day Care, a Nursery and a Playroom at home (buttons at the top of Home), the School for the Blind and the Guide Dog School. Pregnancy: one baby, twins, triplets or quadruplets. Josh is an offline player.</p>
+    <h3>New in 2.19.0: Closet and Put Things Away</h3>
+    <p>The Home screen has two new buttons at the top. Closet (Control L): choose an outfit and shoes, then tap Get dressed. Clothes and shoes you buy show up there once they are put away. Put Things Away (Control P): everything you buy goes in your shopping bags. Put each thing where it belongs (the fridge, the pantry, the closet, the shoe rack, the bathroom cabinet, the bookshelf, the toy box and more), choose your own place, or put everything away at once. Look inside any place to hear what is there.</p>
+    <h3>New in 2.18.0: music, Work Day and Children</h3>
+    <p>Music on every screen, and Control M or the Settings screen turns it off or on. Settings also has a music volume. No music plays while you drive or listen to an audiobook. Every concert plays its own style: country at the country concert, jazz at the jazz club, rock, pop, gospel, classical, hip hop and Latin. Hear a 15 second preview first, and leave early with Leave the concert. The music is compressed; every sound effect stays uncompressed. Each screen plays its own sound when you open it, and so does every category you choose.</p>
+    <p>Work Day (Control W): Drive to work and Drive home do the whole trip, from the front door to walking inside. Start shift clocks you in; End shift clocks you out and pays you. Children (Control K): the screen opens when you start your family. Feed, bathe, read a story, play, go to the playground, pack the school bag, help with homework or sing a lullaby. Friends: a list of every player, online and offline, with when each was last seen.</p>
+    <p>Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License.</p>
+    <h3>Upright or sideways</h3>
+    <p>Hold your phone upright (portrait) or sideways (landscape): every screen fits either way. If the screen does not turn, check the rotation lock in Control Center on iPhone, or Auto-rotate in Quick Settings on Android.</p>
+    <h3>iPhone and iPad with VoiceOver</h3>
+    <p>Open the game in Safari, then use Share, Add to Home Screen to keep it like an app. VoiceOver reads every message, so the game's own voice starts off. Swipe right to move, double tap to press a button. Use the rotor set to Headings to jump between parts of a screen. The first link skips past the list of screens. Tap anywhere once at the start so sound can play. Music needs iOS 18.4 or newer; every sound effect works on all iPhones.</p>
     <h3>New in 2.17.3</h3>
     <p>The Plane screen is now part of the Airport, Plane, Train and Bus screen. Buy a ticket at the top, or fly your own SkyRunner Prop Plane from the hangar further down.</p>
     <h3>New in 2.17.2</h3>
@@ -554,7 +653,7 @@
     <h3>New in 2.8.0</h3>
     <p>Notifications: friend requests, your daily streak, pregnancy updates, building and pets all show up on the Notifications screen.</p>
     <p>Friends: send friend requests, accept or decline the ones you get, and see everyone who has joined Open World.</p>
-    <p>Daily Streak: every day you join on your account you get $6,000.</p>
+    <p>Daily Streak: every day you join on your account you get $40,000.</p>
     <p>Pregnancy: once married, choose the traditional 9 months (40 weeks) or quick 9 days, where each day is one month and each trimester lasts 3 days. Track the weeks, baby size, symptoms, cravings, doctor appointments with the baby's heartbeat, kicks, baby name talks with your spouse, and the nursery, then have the baby.</p>
     <p>Build Home or Farm: buy land, build in six stages, and move in. Farms grow crops and keep chickens, goats and cows.</p>
     <p>Pets, Shelter and Vet: adopt a dog, cat or rabbit, shop at the pet store, book the groomer and see the vet. Every time you care for your pet you earn $800.</p>
@@ -578,5 +677,12 @@
 <script src="fun.js"></script>
 <script src="daily_data.js"></script>
 <script src="daily.js"></script>
+<script src="family_data.js"></script>
+<script src="family.js"></script>
+<script src="home_data.js"></script>
+<script src="home2.js"></script>
+<script src="more_data.js"></script>
+<script src="more.js"></script>
+<script src="ios.js"></script>
 </body>
 </html>
