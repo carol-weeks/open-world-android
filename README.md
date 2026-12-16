@@ -6,6 +6,11 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.24.1: car sounds and a 1968 Corvette
+
+- The Chevy Camaro, Cadillac DeVille, Dodge Viper, 1967 Chevy Impala and Chevy Nova each have their own real engine recording, uncompressed WAV. The Food Delivery, Uber and Lyft screen has its own background sound.
+- Buy a home and a navy blue 1968 Chevy Corvette Stingray comes with it, first in your Garage, with no engine. Build its 427 V8 in 12 steps on the Garage screen, then drive it.
+
 ## New in 2.24.0: food delivery, Uber and Lyft, and free cars
 
 - Everyone has a Driver's License and a CDL, so the Driving School screen is gone. The boating and ship captain tests are still at the Marina.

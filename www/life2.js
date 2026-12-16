@@ -483,7 +483,7 @@ function workBuildStage() {
   if (b.stage >= BUILD_STAGES[b.kind].length) {
     b.done = true; b.collected = nowSec();
     data.home.owned.push(b.id);
-    msg += ` ${b.name} is finished! Tap Move in to live there.`;
+    msg += ` ${b.name} is finished! Tap Move in to live there. ` + (typeof homeCorvetteGift === "function" ? homeCorvetteGift() : "");
     notify(`${b.name} in ${b.city} is finished!`, null);
     sfx("fanfare", 4000);
   }

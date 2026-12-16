@@ -181,7 +181,7 @@ with sync_playwright() as p:
     check("everyone has a license and a CDL", js("data.licenses.drivers === true && data.school.cdl === true"))
     check("free cars in the garage", js("""['Chevy Camaro', 'Cadillac DeVille', 'Dodge Viper', '1967 Chevy Impala', 'Chevy Nova']
         .every(n => data.owned.includes(TRUCKS.findIndex(t => t.name === n)))"""))
-    check("free cars are last, same as the computer", js("TRUCKS.slice(-4).map(t => t.name).join()") == "Cadillac DeVille,Dodge Viper,1967 Chevy Impala,Chevy Nova")
+    check("free cars are last, same as the computer", js("TRUCKS.slice(-5).map(t => t.name).join()") == "Cadillac DeVille,Dodge Viper,1967 Chevy Impala,Chevy Nova,1968 Chevy Corvette Stingray")
     check("an old save gets them too", js("""(() => { const d = { owned: [0], licenses: {}, school: {} }; giveEveryone(d);
         return d.owned.length === 6 && giveEveryone(d).length === 0 && d.licenses.drivers; })()"""))
     # Food delivery, Uber and Lyft (the waits are shortened for the test).
@@ -203,6 +203,29 @@ with sync_playwright() as p:
         while (trip === t && t && n++ < 60000) { const ev = []; t.update(0.05, ev); handleEvents(ev); }
         return [trip === null, data.rides_food.gigs.ubereats]; })()""")
     check("the Uber Eats trip pays when you arrive", gig == [True, 1] and js("data.money") > m, str(gig))
+    # 2.24.1: every free car has its own engine recording, and the screen has its own sound.
+    check("free cars have their own engine sounds", js("""async () => {
+        const kinds = ['Chevy Camaro', 'Cadillac DeVille', 'Dodge Viper', '1967 Chevy Impala', 'Chevy Nova', '1968 Chevy Corvette Stingray']
+            .map(n => TRUCKS.find(t => t.name === n).sound);
+        if (new Set(kinds).size !== 6 || !kinds.every(k => k.startsWith('veh_'))) return false;
+        const files = kinds.flatMap(k => [k, k + '_loop']).concat(['page_delivery']);
+        return (await Promise.all(files.map(async f => (await fetch(`sounds/${f}.wav`)).ok))).every(Boolean); }"""))
+    check("delivery screen has its own background", js("DAILY_TAB_SCENES.delivery[0]") == "page_delivery")
+    # A home comes with a navy blue 1968 Corvette with no engine; build the engine, then drive it.
+    js("trip = null; data.money = 10000000; data.home.inside = false; refreshAll()")
+    cv = js("corvetteIndex()")
+    js("buyHome(HOMES.find(h => h.id !== 'apt' && !data.home.owned.includes(h.id)))")
+    check("a home comes with the Corvette, first in the garage", js("data.owned[0]") == cv and js("!data.corvette68.built"))
+    go("garage")
+    check("Corvette is first in the garage", pg.locator("#dealer button").first.get_attribute("data-key") == f"t{cv}")
+    t0 = js("data.truck"); key("dealer", f"t{cv}")
+    check("cannot drive it with no engine", js("data.truck") == t0 and "no engine" in status(), status())
+    for _ in range(js("RF_ENGINE_STEPS.length")):
+        key("rf-corvette", "step")
+    check("engine built", js("data.corvette68.built") and "ready to drive" in status(), status())
+    key("dealer", f"t{cv}")
+    check("drive the Corvette", js("data.truck") == cv and js("truckDef().sound") == "veh_corvette68", status())
+    js(f"data.truck = {t0}; data.home.inside = false; data.home.locked = true; refreshAll()")
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
     js("data.home.inside = false; data.home.locked = true; daily().commute.place = 'home'; daily().commute.stage = 'running'; destPick = 2; data.fuel = 60; trip = null")

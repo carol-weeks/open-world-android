@@ -299,3 +299,21 @@ Holidays at the mall (real BigSoundBank.com recordings, CC0, uncompressed 44100 
 Holiday songs in sounds/music, uncompressed 44100 Hz 16-bit stereo WAV (made from the composer's MP3 files):
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 Songs: Monster Promenade, Ghost Dance, Lone Harvest, Heartwarming, Cupids Revenge, Achaidh Cheide, Celtic Impulse, Fife and Drum, Street Party, Thaxted (Gustav Holst, arranged by Kevin MacLeod), Spring Thaw.
+
+## 2.24.1: engines for the free cars and the 1968 Corvette, and the Food Delivery tab
+
+Real engine and exhaust recordings from Wikimedia Commons, cut and saved as uncompressed 44100 Hz 16-bit mono WAV:
+`veh_<id>.wav` (start and drive, about 7 seconds) and `veh_<id>_loop.wav` (a 2 second seamless engine loop from the same recording).
+The Commons copies are compressed (Opus or Ogg Vorbis), so these WAV files are made from those.
+
+- `veh_camaro`: "Chevrolet Camaro Z28 - engine and exhaust sound (YouTube b4ruFRha5dI)" by Luciano's Classics (YouTube), CC BY 3.0.
+- `veh_cadillac`: "Cadillac DeVille - engine and exhaust sound (YouTube 3F5ktbb-zhs)" by Zachary Petty (YouTube), CC BY 3.0.
+- `veh_viper`: "Dodge Viper GTS - engine and exhaust sound (YouTube Kcy6fjTiun8)" by Erwin Lindsen (YouTube), CC BY 3.0.
+- `veh_nova`: "Chevrolet Nova - engine and exhaust sound (YouTube rWx6H2hl0mI)" by Luciano's Classics (YouTube), CC BY 3.0.
+- `veh_impala67`: no free recording of an Impala was found, so it uses the closest one: "Chevrolet Bel Air - engine and exhaust sound (YouTube h2EslS4y9Ds)" by DREAMGOATINC (YouTube), CC BY 3.0. The Impala began as the top Bel Air and shared its V8s.
+- `veh_corvette68`: no free recording of a 1968 Corvette was found, so it uses the closest classic one: "Chevrolet Corvette Grand Sport (1963)" by Edvvc, CC BY-SA 3.0 (this file and veh_corvette68_loop.wav are shared under CC BY-SA 3.0 too).
+
+Licenses: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/licenses/by-sa/3.0/
+
+- `page_delivery.wav` (the Food Delivery, Uber and Lyft tab, a 30 second seamless stereo loop): mixed from the game's own CC0 recordings
+  `restaurant.wav`, `place_city.wav`, `phone_text.wav`, `shop_door.wav`, `register_beep.wav`, `veh_scooter.wav`, `car_horn.wav` and `pass_whoosh.wav`.

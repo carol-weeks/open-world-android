@@ -11,12 +11,15 @@
 "use strict";
 
 // ---------------------------------------------------------------- free cars (always last in the list)
-RF_FREE_CARS.forEach(v => {
+[...RF_FREE_CARS, RF_CORVETTE_68].forEach(v => {
   if (TRUCKS.some(t => t.name === v[0])) return;
   const hex = "#" + v[7].map(c => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
   TRUCKS.push({ name: v[0], cls: v[1], price: v[2], top: v[3], accel: v[4], tank: v[5], lpk: v[6],
                 colour: hex, about: v[8], sound: RF_FREE_CAR_SOUNDS[v[0]] || "car" });
 });
+
+// 2.24.1: every free car, the Camaro too, uses its own engine recording.
+for (const t of TRUCKS) if (RF_FREE_CAR_SOUNDS[t.name]) t.sound = RF_FREE_CAR_SOUNDS[t.name];
 
 function giveEveryone(d) {
   d.owned = d.owned || [0];
@@ -39,11 +42,74 @@ function ensureRides(d) {
   return rf;
 }
 newSave = (orig => function () { const s = orig(); giveEveryone(s); ensureRides(s); return s; })(newSave);
-load = (orig => function () { const d = orig(); giveEveryone(d); ensureRides(d); return d; })(load);
+load = (orig => function () { const d = orig(); giveEveryone(d); ensureRides(d); giveHomeCorvette(d); return d; })(load);
+
+// ---------------------------------------------------------------- 2.24.1: the 1968 Corvette with no engine
+const corvetteIndex = () => TRUCKS.findIndex(t => t.name === RF_CORVETTE_NAME);
+const ownsHome = d => ((d.home && d.home.owned) || []).some(x => x !== "apt");   // renting does not count
+function giveHomeCorvette(d) {
+  const cv = corvetteIndex();
+  if (cv < 0 || !ownsHome(d)) return false;
+  d.owned = d.owned || [0];
+  d.corvette68 = d.corvette68 || { steps: 0, built: false };
+  if (d.owned.includes(cv)) return false;
+  d.owned.unshift(cv);
+  return true;
+}
+const engineBuilt = () => !!(data.corvette68 && data.corvette68.built);
+function homeCorvetteGift() {
+  if (!giveHomeCorvette(data)) return "";
+  sfx("hood_close", 2500);
+  return "A navy blue 1968 Chevy Corvette Stingray comes with your home! It is first in your Garage, with no engine: build its 427 V8 yourself on the Garage screen. ";
+}
+function engineStatus() {
+  const c = data.corvette68 || { steps: 0 };
+  if (c.built) return "Your 1968 Corvette's 427 V8 is built.";
+  return `Your 1968 Corvette has no engine. ${c.steps} of ${RF_ENGINE_STEPS.length} engine steps done. Next: ${RF_ENGINE_STEPS[c.steps][0]}`;
+}
+function corvetteEngineStep() {
+  if (trip) return no("Finish your drive before working in the garage.");
+  if (!data.owned.includes(corvetteIndex())) return no("Buy a home first. A 1968 Corvette with no engine comes with it.");
+  const c = data.corvette68;
+  if (c.built) return no("The Corvette's 427 V8 is already built and running.");
+  const n = c.steps, [text, sound] = RF_ENGINE_STEPS[n];
+  c.steps = n + 1;
+  sfx(sound);
+  if (c.steps >= RF_ENGINE_STEPS.length) {
+    c.built = true;
+    sfx("fanfare", 7500);
+    return done(`Step ${n + 1} of ${RF_ENGINE_STEPS.length}: ${text} The 427 big-block fires up and rumbles! Your navy blue 1968 Corvette is ready to drive. Choose it in the Garage.`);
+  }
+  return done(`Step ${n + 1} of ${RF_ENGINE_STEPS.length}: ${text} Next: ${RF_ENGINE_STEPS[c.steps][0]}`);
+}
+buyHome = (orig => function (hs) {
+  const had = data.home.owned.includes(hs.id), r = orig(hs);
+  if (!had && data.home.owned.includes(hs.id)) { const g = homeCorvetteGift(); if (g) { save(); refreshAll(); say(g, false); } }
+  return r;
+})(buyHome);
+buyTruck = (orig => function (i) {
+  if (i === corvetteIndex() && !engineBuilt()) {
+    const c = data.corvette68 || { steps: 0 };
+    return say(`Your 1968 Corvette has no engine yet. Build it in the Garage: ${c.steps} of ${RF_ENGINE_STEPS.length} steps done.`);
+  }
+  return orig(i);
+})(buyTruck);
+refreshGarage = (orig => function () {
+  orig();
+  const cv = corvetteIndex(), has = data.owned.includes(cv);
+  setText("rf-corvette-info", has ? engineStatus() : "Buy a home and a navy blue 1968 Corvette with no engine comes with it. You build the engine here.");
+  syncButtons($("rf-corvette"), has && !engineBuilt() ? [["step", "Build the Corvette engine: next step", corvetteEngineStep]] : []);
+  const dealer = $("dealer"), b = dealer.querySelector(`[data-key="t${cv}"]`);
+  if (b && !has) b.remove();
+  else if (b) {
+    if (!engineBuilt()) b.textContent = `${RF_CORVETTE_NAME} (no engine yet: build it above). ${TRUCKS[cv].about}`;
+    if (dealer.firstChild !== b) dealer.insertBefore(b, dealer.firstChild);   // the Corvette comes first
+  }
+})(refreshGarage);
 
 // The Driving School screen is gone.
 refreshSchool = function () {};
-if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.delivery = ["mall_food_court", 0.22];
+if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.delivery = ["page_delivery", 0.24];
 if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.delivery = "bossa_antigua";
 if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.delivery = "notification";
 
@@ -185,14 +251,14 @@ function refreshDelivery() {
     ...p.items.map(([n, price], i) => ["item" + i, `Order ${n}, ${rfCents(price)}. With delivery, fees and tip ${rfCents(foodTotal(price).total)}`, () => rfOrderFood(i)]),
   ]);
   syncButtons($("rf-ride"), [
-    ["ride", `Ride: ${r.name}. ${r.about} Tap to change`, () => { rfRide = (rfRide + 1) % RF_RIDE_OPTIONS.length; refreshAll(); say(RF_RIDE_OPTIONS[rfRide].name); }],
-    ["dest", `Ride to: ${placeName(dest)}. Tap to change`, () => { rfDest = (rfDest + 1) % DAILY_DESTINATIONS.length; refreshAll(); say(placeName(DAILY_DESTINATIONS[rfDest][0])); }],
+    ["ride", `Ride: ${r.name}. ${r.about} Tap to change`, () => { rfRide = (rfRide + 1) % RF_RIDE_OPTIONS.length; sfx("car_door_out"); refreshAll(); say(RF_RIDE_OPTIONS[rfRide].name); }],
+    ["dest", `Ride to: ${placeName(dest)}. Tap to change`, () => { rfDest = (rfDest + 1) % DAILY_DESTINATIONS.length; sfx(DAILY_DESTINATION_SOUNDS[DAILY_DESTINATIONS[rfDest][0]]); refreshAll(); say(placeName(DAILY_DESTINATIONS[rfDest][0])); }],
     ["book", `Book the ride, ${rfCents(ridePrice(r, km))}`, bookRide],
   ]);
   setText("rf-gig-info", RF_GIGS.map(g => `${g.name}: ${rf.gigs[g.id] || 0} trips`).join(". ") +
     `. Earned ${rfCents(rf.earned)} in all. Rating ${rating().toFixed(2)} stars. Food orders ${rf.orders}, rides taken ${rf.rides}.`);
   syncButtons($("rf-gig"), [
-    ["gig", `Work for: ${RF_GIGS[rfGig].name}. Tap to change`, () => { rfGig = (rfGig + 1) % RF_GIGS.length; refreshAll(); say(RF_GIGS[rfGig].name); }],
+    ["gig", `Work for: ${RF_GIGS[rfGig].name}. Tap to change`, () => { rfGig = (rfGig + 1) % RF_GIGS.length; sfx("phone_text"); refreshAll(); say(RF_GIGS[rfGig].name); }],
     ["take", "Take a trip, hear the whole drive", () => startGig(false)],
     ["quick", "Quick trip, there in a few seconds", () => startGig(true)],
   ]);
