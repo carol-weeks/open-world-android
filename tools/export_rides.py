@@ -13,11 +13,20 @@ sys.path.insert(0, src)
 import rides_food as rf  # noqa: E402
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "rides_data.js")
-names = ["FREE_CARS", "FREE_CAR_SOUNDS", "GIVEN_CARS", "CORVETTE_68", "CORVETTE_NAME", "ENGINE_STEPS", "FOOD_PLACES", "DELIVERY_FEE", "SERVICE_FEE", "TIP",
+names = ["FREE_CARS", "FREE_CAR_SOUNDS", "GIVEN_CARS", "CORVETTE_68", "CORVETTE_NAME", "CORVETTE_VALUE", "CORVETTE_EV",
+         "CORVETTE_EV_SOUND", "TO_ELECTRIC_STEPS", "TO_V8_STEPS", "FOOD_PLACES", "DELIVERY_FEE", "SERVICE_FEE", "TIP",
          "RIDE_OPTIONS", "MIN_FARE", "GIGS", "RIDERS", "DROP_OFFS"]
 with open(out, "w", encoding="utf-8") as f:
     f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
-    f.write("// Open World 2.24.1 food delivery, Uber and Lyft data, made from rides_food.py by tools/export_rides.py. Do not edit by hand.\n")
+    f.write("// Open World 2.25.0 food delivery, Uber and Lyft data, made from rides_food.py by tools/export_rides.py. Do not edit by hand.\n")
     for n in names:
         f.write(f"const RF_{n} = {json.dumps(getattr(rf, n), ensure_ascii=False)};\n")
 print("wrote", out)
+
+# 2.25.0: electric vehicles and the marketplace, from market.py.
+import market as mk  # noqa: E402
+
+with open(out, "a", encoding="utf-8") as f:
+    for n in ["EVS", "CHARGE_PRICE", "SELL_BIG", "SELL_SMALL", "STARTER_VALUE"]:
+        f.write(f"const MK_{n} = {json.dumps(getattr(mk, n), ensure_ascii=False)};\n")
+print("added the market lists")

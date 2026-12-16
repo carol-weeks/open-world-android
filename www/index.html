@@ -58,6 +58,7 @@
   <button data-page="marina">Marina and Yacht Club</button>
   <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
+  <button data-page="market">Electric Vehicles and Marketplace</button>
   <button data-page="mechanic">Mechanic</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -353,6 +354,15 @@
     <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
   </section>
 
+  <section id="page-market" hidden>
+    <h2>Electric Vehicles and Marketplace</h2>
+    <p id="mk-info"></p>
+    <h3>Electric vehicles: buy one, drive one you own, or sell it</h3>
+    <div id="mk-evs" class="stack" role="group" aria-label="Electric vehicles"></div>
+    <h3>Marketplace: sell what you own for extra cash</h3>
+    <div id="mk-sell" class="stack" role="group" aria-label="Things you can sell"></div>
+  </section>
+
   <section id="page-delivery" hidden>
     <h2>Food Delivery, Uber and Lyft</h2>
     <p id="rf-info"></p>
@@ -479,7 +489,7 @@
     <button id="repair" class="big">Repair truck</button>
     <h3>Your 1968 Corvette</h3>
     <p id="rf-corvette-info"></p>
-    <div id="rf-corvette" class="stack" role="group" aria-label="Build the Corvette engine"></div>
+    <div id="rf-corvette" class="stack" role="group" aria-label="Convert the Corvette"></div>
     <h3>Upgrades</h3>
     <div id="upgrades" class="stack"></div>
     <h3>Vehicle dealer</h3>
@@ -576,6 +586,8 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.25.0: electric vehicles and a marketplace</h3>
+    <p>New Electric Vehicles and Marketplace screen. Buy, drive and sell 8 electric vehicles: Tesla Model 3 and Model Y, Chevy Bolt EV, Nissan Leaf, Ford Mustang Mach-E, Ford F-150 Lightning, Hyundai Ioniq 5 and Rivian R1T, each with its own electric sound. Electric vehicles charge at a charging station for less than gas. In the Marketplace, sell what you own for extra cash: vehicles, extra homes, boats, bikes, furniture, mall and shop items, combat gear, and playroom and nursery things. Vehicles, homes and boats sell for 60 percent of their price, everything else for half. The 1968 Corvette that comes with a home now has its 427 V8, and you can convert it to electric on the Garage screen, step by step, and back again.</p>
     <h3>New in 2.24.1: car sounds and a 1968 Corvette</h3>
     <p>The Chevy Camaro, Cadillac DeVille, Dodge Viper, 1967 Chevy Impala and Chevy Nova each have their own real engine recording, and the Food Delivery, Uber and Lyft screen has its own background sound, all uncompressed. Buy a home and a navy blue 1968 Chevy Corvette Stingray comes with it, first in your Garage, with no engine: build its 427 V8 yourself in 12 steps on the Garage screen, then drive it.</p>
     <h3>New in 2.24.0: food delivery, Uber and Lyft, and free cars</h3>
@@ -693,6 +705,7 @@
 <script src="xmas.js"></script>
 <script src="rides_data.js"></script>
 <script src="rides.js"></script>
+<script src="market.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.25.0: electric vehicles and a marketplace
+
+- New Electric Vehicles and Marketplace screen. Buy, drive and sell 8 electric vehicles, each with its own electric sound. They charge at a charging station for less than gas.
+- The Marketplace: sell what you own for extra cash (vehicles, extra homes, boats, bikes, furniture, mall and shop items, combat gear, playroom and nursery things). Vehicles, homes and boats sell for 60 percent; everything else for half.
+- The 1968 Corvette now comes with its 427 V8; convert it to electric on the Garage screen, and back.
+- The self-driving car only goes through a yellow light when it is clear before the light turns red.
+
 ## New in 2.24.1: car sounds and a 1968 Corvette
 
 - The Chevy Camaro, Cadillac DeVille, Dodge Viper, 1967 Chevy Impala and Chevy Nova each have their own real engine recording, uncompressed WAV. The Food Delivery, Uber and Lyft screen has its own background sound.

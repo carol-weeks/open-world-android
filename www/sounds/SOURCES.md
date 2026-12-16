@@ -317,3 +317,18 @@ Licenses: https://creativecommons.org/licenses/by/3.0/ and https://creativecommo
 
 - `page_delivery.wav` (the Food Delivery, Uber and Lyft tab, a 30 second seamless stereo loop): mixed from the game's own CC0 recordings
   `restaurant.wav`, `place_city.wav`, `phone_text.wav`, `shop_door.wav`, `register_beep.wav`, `veh_scooter.wav`, `car_horn.wav` and `pass_whoosh.wav`.
+
+## 2.25.0: electric vehicles and the marketplace
+
+Only two free recordings of real electric cars were found, so every electric vehicle's sound is made from them,
+each tuned to a different pitch (like different electric motors), and saved as uncompressed 44100 Hz 16-bit mono WAV:
+the pedestrian warning hum as it pulls away, then the drive; plus a 2 second seamless loop.
+
+- "Tesla Roadster" by Edvvc, Wikimedia Commons, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+- "Avertisseur piétons Renault Zoe" by Erwin Lindsen, Wikimedia Commons, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+- Files (shared under CC BY-SA 3.0 because they use the Tesla Roadster recording): `veh_ev_tesla3`, `veh_ev_teslay`, `veh_ev_bolt`,
+  `veh_ev_leaf`, `veh_ev_mache`, `veh_ev_lightning`, `veh_ev_ioniq5`, `veh_ev_rivian` and `veh_corvette68_ev` (the Corvette after it is
+  converted to electric), each with a `_loop` file.
+- `page_market.wav` (the Electric Vehicles and Marketplace tab, a 30 second seamless stereo loop): mixed from the game's own
+  `mall_crowd.wav`, `dealer_door.wav`, `keys_jingle.wav`, `register_beep.wav`, `cash.wav` and `shop_door.wav` (CC0),
+  with `veh_ev_tesla3.wav` and `veh_ev_bolt.wav` driving past.

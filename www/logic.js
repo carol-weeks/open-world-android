@@ -512,8 +512,8 @@ class Trip {
     for (const lt of this.lights) {
       if (lt.done || lt.state === "green") continue;
       const d = lt.pos - p;
-      if (d <= 6) continue;
-      if (lt.state === "yellow" && d < this.stopDist(v) * 0.7) continue;   // too close to stop safely
+      if (d < -10) continue;      // already across
+      if (lt.state === "yellow" && (d + 18) / Math.max(v / 3.6, 0.1) < lt.timer - 0.4) continue;   // 2.25.0: only go on yellow if clear before red
       if (d < this.stopDist(v) + 45) target = 0;
     }
     const tank = this.stats.tank || 100;

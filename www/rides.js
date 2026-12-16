@@ -44,43 +44,58 @@ function ensureRides(d) {
 newSave = (orig => function () { const s = orig(); giveEveryone(s); ensureRides(s); return s; })(newSave);
 load = (orig => function () { const d = orig(); giveEveryone(d); ensureRides(d); giveHomeCorvette(d); return d; })(load);
 
-// ---------------------------------------------------------------- 2.24.1: the 1968 Corvette with no engine
+// ---------------------------------------------------------------- 2.24.1: the 1968 Corvette
+// 2.25.0: it comes with its 427 V8, and you can convert it to electric and back.
 const corvetteIndex = () => TRUCKS.findIndex(t => t.name === RF_CORVETTE_NAME);
 const ownsHome = d => ((d.home && d.home.owned) || []).some(x => x !== "apt");   // renting does not count
+function corvetteState(d) {
+  const c = d.corvette68 = d.corvette68 || {};
+  if (!c.job && !c.electric) c.steps = 0;     // an old engine build in progress is simply finished
+  c.built = true; c.electric = !!c.electric; c.job = c.job || null; c.steps = c.steps || 0;
+  return c;
+}
 function giveHomeCorvette(d) {
   const cv = corvetteIndex();
   if (cv < 0 || !ownsHome(d)) return false;
   d.owned = d.owned || [0];
-  d.corvette68 = d.corvette68 || { steps: 0, built: false };
-  if (d.owned.includes(cv)) return false;
+  const c = corvetteState(d);
+  if (d.owned.includes(cv) || c.sold) return false;
   d.owned.unshift(cv);
   return true;
 }
-const engineBuilt = () => !!(data.corvette68 && data.corvette68.built);
+const corvetteElectric = () => !!(data.corvette68 && data.corvette68.electric);
 function homeCorvetteGift() {
   if (!giveHomeCorvette(data)) return "";
   sfx("hood_close", 2500);
-  return "A navy blue 1968 Chevy Corvette Stingray comes with your home! It is first in your Garage, with no engine: build its 427 V8 yourself on the Garage screen. ";
+  return "A navy blue 1968 Chevy Corvette Stingray with a 427 V8 comes with your home! It is first in your Garage. You can convert it to electric there. ";
 }
+const convertSteps = c => (c.job === "to_ev" ? RF_TO_ELECTRIC_STEPS : RF_TO_V8_STEPS);
 function engineStatus() {
-  const c = data.corvette68 || { steps: 0 };
-  if (c.built) return "Your 1968 Corvette's 427 V8 is built.";
-  return `Your 1968 Corvette has no engine. ${c.steps} of ${RF_ENGINE_STEPS.length} engine steps done. Next: ${RF_ENGINE_STEPS[c.steps][0]}`;
+  const c = corvetteState(data);
+  if (c.job) return `Your 1968 Corvette is being converted ${c.job === "to_ev" ? "to electric" : "back to the V8"}: ` +
+    `${c.steps} of ${convertSteps(c).length} steps done. Next: ${convertSteps(c)[c.steps][0]}`;
+  return c.electric ? "Your 1968 Corvette is electric. You can put the 427 V8 back in."
+                    : "Your 1968 Corvette has its 427 big-block V8. You can convert it to electric.";
 }
-function corvetteEngineStep() {
+function corvetteConvertStep() {
   if (trip) return no("Finish your drive before working in the garage.");
-  if (!data.owned.includes(corvetteIndex())) return no("Buy a home first. A 1968 Corvette with no engine comes with it.");
-  const c = data.corvette68;
-  if (c.built) return no("The Corvette's 427 V8 is already built and running.");
-  const n = c.steps, [text, sound] = RF_ENGINE_STEPS[n];
+  const cv = corvetteIndex();
+  if (!data.owned.includes(cv)) return no("Buy a home first. A 1968 Corvette comes with it.");
+  const c = corvetteState(data);
+  if (!c.job) {
+    if (data.truck === cv && !data.stolen_vehicle) return no("Drive a different vehicle while you work on the Corvette. Choose one in the Garage.");
+    c.job = c.electric ? "to_v8" : "to_ev"; c.steps = 0;
+  }
+  const steps = convertSteps(c), n = c.steps, [text, sound] = steps[n];
   c.steps = n + 1;
   sfx(sound);
-  if (c.steps >= RF_ENGINE_STEPS.length) {
-    c.built = true;
+  if (c.steps >= steps.length) {
+    c.electric = c.job === "to_ev"; c.job = null; c.steps = 0;
     sfx("fanfare", 7500);
-    return done(`Step ${n + 1} of ${RF_ENGINE_STEPS.length}: ${text} The 427 big-block fires up and rumbles! Your navy blue 1968 Corvette is ready to drive. Choose it in the Garage.`);
+    return done(`Step ${n + 1} of ${steps.length}: ${text} ` + (c.electric ? "Your 1968 Corvette is electric now: quick, quiet, and cheap to charge."
+                                                                         : "Your 1968 Corvette has its 427 V8 again."));
   }
-  return done(`Step ${n + 1} of ${RF_ENGINE_STEPS.length}: ${text} Next: ${RF_ENGINE_STEPS[c.steps][0]}`);
+  return done(`Step ${n + 1} of ${steps.length}: ${text} Next: ${steps[c.steps][0]}`);
 }
 buyHome = (orig => function (hs) {
   const had = data.home.owned.includes(hs.id), r = orig(hs);
@@ -88,21 +103,30 @@ buyHome = (orig => function (hs) {
   return r;
 })(buyHome);
 buyTruck = (orig => function (i) {
-  if (i === corvetteIndex() && !engineBuilt()) {
-    const c = data.corvette68 || { steps: 0 };
-    return say(`Your 1968 Corvette has no engine yet. Build it in the Garage: ${c.steps} of ${RF_ENGINE_STEPS.length} steps done.`);
+  if (i === corvetteIndex() && data.corvette68 && data.corvette68.job) {
+    const c = data.corvette68;
+    return say(`Your 1968 Corvette is half way through its conversion: ${c.steps} of ${convertSteps(c).length} steps done. Finish it in the Garage first.`);
   }
   return orig(i);
 })(buyTruck);
+// The electric Corvette sounds and drives like an electric car.
+const truckDefPlain = truckDef;
+truckDef = function () {
+  const t = truckDefPlain();
+  if (!data.stolen_vehicle && t.name === RF_CORVETTE_NAME && corvetteElectric())
+    return { ...t, top: RF_CORVETTE_EV.top, accel: RF_CORVETTE_EV.accel, lpk: RF_CORVETTE_EV.lpk, sound: RF_CORVETTE_EV_SOUND };
+  return t;
+};
 refreshGarage = (orig => function () {
   orig();
-  const cv = corvetteIndex(), has = data.owned.includes(cv);
-  setText("rf-corvette-info", has ? engineStatus() : "Buy a home and a navy blue 1968 Corvette with no engine comes with it. You build the engine here.");
-  syncButtons($("rf-corvette"), has && !engineBuilt() ? [["step", "Build the Corvette engine: next step", corvetteEngineStep]] : []);
+  const cv = corvetteIndex(), has = data.owned.includes(cv), c = has ? corvetteState(data) : {};
+  setText("rf-corvette-info", has ? engineStatus() : "Buy a home and a navy blue 1968 Corvette comes with it. You can convert it to electric here.");
+  const toEv = (c.job || (c.electric ? "to_v8" : "to_ev")) === "to_ev";
+  syncButtons($("rf-corvette"), has ? [["step", toEv ? "Convert the Corvette to electric: next step" : "Put the Corvette's V8 back in: next step", corvetteConvertStep]] : []);
   const dealer = $("dealer"), b = dealer.querySelector(`[data-key="t${cv}"]`);
   if (b && !has) b.remove();
   else if (b) {
-    if (!engineBuilt()) b.textContent = `${RF_CORVETTE_NAME} (no engine yet: build it above). ${TRUCKS[cv].about}`;
+    if (c.job) b.textContent = `${RF_CORVETTE_NAME} (conversion under way: finish it above). ${TRUCKS[cv].about}`;
     if (dealer.firstChild !== b) dealer.insertBefore(b, dealer.firstChild);   // the Corvette comes first
   }
 })(refreshGarage);
