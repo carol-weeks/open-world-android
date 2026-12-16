@@ -12,7 +12,8 @@ It is the Android version of [Open World](https://github.com/sona-groop/open-wor
 - New Touch and Tone Blind Living Store: 200 products only for blind and low vision people (10 kinds, 20 each), none the same as Bright Path's 160.
 - Walk around the mall: real recordings of shoppers, the escalator, the fountain, the coffee shop, registers, heels and children.
 - Christmas at the mall from November 20 to January 6 (or always, or never, in Settings): decorations, Santa, the bell ringer, gift wrapping, and 11 Christmas carols by Kevin MacLeod (CC BY 4.0) in the background on the Mall screen.
-- The carols and all new sounds are uncompressed 44.1 kHz WAV.
+- Holidays at the mall: choose New Year's, Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween, Thanksgiving or Christmas (or Automatic by the calendar, or none) on the Mall screen or in Settings. Each has decorations, its own mall sounds, music and an activity.
+- The carols, the holiday songs and all new sounds are uncompressed 44.1 kHz WAV.
 
 ## New in 2.21.2: Carol is now Amy
 

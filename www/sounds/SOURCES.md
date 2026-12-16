@@ -291,3 +291,11 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 Christmas carols in sounds/music, uncompressed 44100 Hz 16-bit stereo PCM WAV (made from the composer's MP3 files):
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 Carols: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls B, Oh Christmas Tree, Up on a Housetop, Silent Night, Angels We Have Heard on High, Oh Little Town of Bethlehem, Oh Holy Night, Adeste Fideles (Shorter), Dance of the Sugar Plum Fairies.
+
+Holidays at the mall (real BigSoundBank.com recordings, CC0, uncompressed 44100 Hz 16-bit WAV):
+- `hol_creak_door.wav` #3205, `hol_witch_laugh.wav` #0489, `hol_chains.wav` #0359, `hol_fireplace.wav` #2857, `hol_kisses.wav` #2202, `hol_fireworks.wav` #0831, `hol_party_horn.wav` #1556, `hol_champagne.wav` #0648, `hol_cheers.wav` #1335, `hol_birds.wav` #0100, `hol_firecracker.wav` #1137.
+- `page_mall_new_year.wav`, `page_mall_valentines.wav`, `page_mall_st_patricks.wav`, `page_mall_easter.wav`, `page_mall_july4.wav`, `page_mall_halloween.wav`, `page_mall_thanksgiving.wav`: 30 second loops of the mall background with those sounds mixed in.
+
+Holiday songs in sounds/music, uncompressed 44100 Hz 16-bit stereo WAV (made from the composer's MP3 files):
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+Songs: Monster Promenade, Ghost Dance, Lone Harvest, Heartwarming, Cupids Revenge, Achaidh Cheide, Celtic Impulse, Fife and Drum, Street Party, Thaxted (Gustav Holst, arranged by Kevin MacLeod), Spring Thaw.

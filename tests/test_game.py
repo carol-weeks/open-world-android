@@ -215,12 +215,12 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()")
-    for _ in range(20):    # 2.22.0: 388 sounds, some of them long mall scenes
+    for _ in range(20):    # 2.22.0: 406 sounds, some of them long mall scenes
         pg.wait_for_timeout(500)
         got, _of, total = js("Sfx.loaded()").split(" ")
         if got == total:
             break
-    check("all sounds load", js("Sfx.loaded()") == "388 of 388", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "406 of 406", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")
@@ -688,26 +688,42 @@ with sync_playwright() as p:
     # 2.22.0: 160 different stores, mall sounds and Christmas at the mall.
     check("160 stores, 40 different products each", js("(() => { const st = MW_NEW_MALL.filter(s => s.specialty); const n = new Set(st.flatMap(s => s.items.map(i => i.name.toLowerCase()))); return st.length === 160 && st.every(s => s.items.length === 40) && n.size === 6400; })()"))
     check("Touch and Tone blind store has 200 products", js("(() => { const t = MALL_STORES.find(s => s.id === 'touchtone'); return !!t && t.items.length === 200 && new Set(t.items.map(i => i.name)).size === 200; })()"))
-    js("data.settings.christmas = 'on'; data.money = 1000; refreshAll()")
+    js("data.settings.mall_holiday = 'christmas'; data.money = 1000; refreshAll()")
     go("mall")
     xm = js("[...document.querySelectorAll('#mall-xmas button')].map(b => b.textContent).join('|')")
     check("Christmas buttons on the Mall screen", "Look at the decorations" in xm and "Visit Santa" in xm and "Walk around the mall" in xm, xm)
     check("Christmas greeting", "decorated for Christmas" in js("document.getElementById('mall-xmas-info').textContent"))
+    check("Holiday box on the Mall screen", js("document.getElementById('mall-holiday').value") == "christmas"
+          and js("document.querySelector('label[for=mall-holiday]').textContent") == "Holiday at the mall")
     js("xmDecoration()"); check("first decoration", "Center court" in status(), status())
     js("xmSanta()"); check("visit Santa", js("data.money") == 1000 - js("XM_SANTA_PHOTO") and "Ho ho ho" in status(), status())
     js("xmGive(5)"); check("bell ringer", js("data.christmas.given") == 5, status())
     js("xmWrap()"); check("gift wrap", js("data.christmas.wrapped") == 1, status())
     js("xmWalk()"); check("walk around the mall", status() == js("XM_MALL_WALK[0][0]"), status())
-    check("carols are WAV and cycle", js("XM_CAROL_ORDER.every(s => MUSIC_EXT[s] === 'wav')"))
+    check("carols and holiday songs are WAV", js("XM_CAROL_ORDER.every(s => MUSIC_EXT[s] === 'wav') && Object.keys(HOL_MUSIC_WAV).every(s => MUSIC_EXT[s] === 'wav')"))
     js("data.settings.music = true; musicStop(); updateMusic('mall')")
     check("carols play on the Mall screen", js("musicCycle && musicCycle.length === XM_CAROL_ORDER.length && musicAudio.src.endsWith('.wav')"), js("musicAudio.src"))
+    check("holiday calendar", js("[holForDate(new Date(2026, 0, 1)), holForDate(new Date(2026, 3, 5)), holForDate(new Date(2026, 9, 31)), holForDate(new Date(2026, 10, 26)), holForDate(new Date(2026, 10, 27)), holForDate(new Date(2026, 7, 20))].join()")
+          == "new_year,easter,halloween,thanksgiving,christmas,", js("holForDate(new Date(2026, 3, 5))"))
+    for hid in js("HOL_ORDER"):
+        js(f"const hs = document.getElementById('mall-holiday'); hs.value = '{hid}'; hs.dispatchEvent(new Event('change'))")
+        xm = js("[...document.querySelectorAll('#mall-xmas button')].map(b => b.textContent).join('|')")
+        ok = "Look at the decorations" in xm and (("Visit Santa" in xm) == (hid == "christmas"))
+        act = js(f"HOL_HOLIDAYS['{hid}'].activity")
+        if act:
+            ok = ok and act[0] in xm
+            js("holActivity()")
+            check(f"holiday {hid}: activity", js(f"data.holidays['{hid}']") == 1, str(js("data.holidays")) + status())
+        js("musicStop(); updateMusic('mall')")
+        check(f"holiday {hid}: music", js(f"!!musicCycle && musicCycle.every(s => HOL_HOLIDAYS['{hid}'].music.includes(s))"), str(js("[musicCycle, musicSlug, page, data.settings.music, holCurrent(), musicFailUntil - Date.now(), MUSIC_OK, concertOn, trip, bookPlaying(), HOL_HOLIDAYS[holCurrent()].music.filter(musicCanPlay)]")))
+        check(f"holiday {hid}: buttons", ok, xm)
     js("buildSettings()")
-    check("Settings has Christmas at the mall", js("!!document.getElementById('set-christmas') && document.querySelector('label[for=set-christmas]').textContent === 'Christmas at the mall'"))
-    js("const sc = document.getElementById('set-christmas'); sc.value = 'off'; sc.dispatchEvent(new Event('change'))")
+    check("Settings has Holiday at the mall", js("!!document.getElementById('set-holiday') && document.querySelector('label[for=set-holiday]').textContent === 'Holiday at the mall'"))
+    js("const sc = document.getElementById('set-holiday'); sc.value = 'none'; sc.dispatchEvent(new Event('change'))")
     go("mall")
     xm = js("[...document.querySelectorAll('#mall-xmas button')].map(b => b.textContent).join('|')")
-    check("no Christmas when set to Never", "Visit Santa" not in xm and "Walk around the mall" in xm, xm)
-    for snd in ["page_mall_xmas", "mall_escalator", "xmas_santa", "xmas_sleigh_bells"]:
+    check("no holiday when set to No holiday", "Look at the decorations" not in xm and "Walk around the mall" in xm, xm)
+    for snd in ["page_mall_xmas", "mall_escalator", "xmas_santa", "xmas_sleigh_bells", "page_mall_halloween", "hol_fireworks"]:
         r = pg.request.get(f"http://127.0.0.1:{srv.server_port}/sounds/{snd}.wav")
         check(f"sound {snd} is there", r.ok and r.body()[:4] == b"RIFF")
     r = pg.request.get(f"http://127.0.0.1:{srv.server_port}/sounds/music/xmas_jingle_bells.wav")

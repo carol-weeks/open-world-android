@@ -142,4 +142,7 @@ with open(out, "w", encoding="utf-8") as f:
     for n in ("CAROLS", "CAROL_ORDER", "SETTING_CHOICES", "DECORATIONS", "SANTA_PHOTO", "GIFT_WRAP", "SANTA_LINES",
               "MALL_WALK", "MALL_WALK_XMAS"):
         f.write(f"const XM_{n} = {json.dumps(plain(getattr(xm, n)), ensure_ascii=False)};\n")
+    import holidays as hol  # noqa: E402
+    for n in ("HOLIDAYS", "ORDER", "SETTING_CHOICES", "MUSIC_WAV"):
+        f.write(f"const HOL_{n} = {json.dumps(plain(getattr(hol, n)), ensure_ascii=False)};\n")
 print("wrote", out)

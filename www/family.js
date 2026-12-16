@@ -36,7 +36,12 @@ function musicStart(slug) {
   musicAudio.volume = 0;
   const p = musicAudio.play();
   // Before the first tap the browser may refuse to play; that is not a failure, so try again after a tap.
-  if (p && p.catch) p.catch(e => { musicSlug = null; if (!e || e.name !== "NotAllowedError") musicFailUntil = Date.now() + 30000; });
+  // 2.22.0: AbortError only means another song (or a stop) came first: not a failure either.
+  if (p && p.catch) p.catch(e => {
+    if (e && e.name === "AbortError") return;
+    musicSlug = null;
+    if (!e || e.name !== "NotAllowedError") musicFailUntil = Date.now() + 30000;
+  });
   let step = 0;
   clearInterval(fadeTimer);
   fadeTimer = setInterval(() => {
@@ -62,7 +67,12 @@ function musicPlay(slugs, vol, loop = true, onDone = null, seconds = 0, cycle = 
   musicStart(slugs[0]);
   return true;
 }
-musicAudio.addEventListener("error", () => { if (musicSlug) { musicFailUntil = Date.now() + 30000; musicStop(); } });
+musicAudio.addEventListener("error", () => {
+  // 2.22.0: a song that was switched away from (aborted, or not the current file) is not a failure.
+  const e = musicAudio.error;
+  if (!musicSlug || (e && e.code === 1) || !decodeURIComponent(musicAudio.currentSrc || musicAudio.src).includes(`/${musicSlug}.`)) return;
+  musicFailUntil = Date.now() + 30000; musicStop();
+});
 musicAudio.addEventListener("ended", () => {
   if (musicQueue.length) { musicStart(musicQueue.shift()); return; }
   if (musicCycle) { musicQueue = musicCycle.slice(1); musicStart(musicCycle[0]); return; }
