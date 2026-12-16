@@ -16,6 +16,10 @@ musicAudio.preload = "auto";
 const MUSIC_OK = !!(musicAudio.canPlayType && musicAudio.canPlayType('audio/ogg; codecs="vorbis"'));
 let musicSlug = null, concertOn = false, musicQueue = [], musicLoop = true, musicDone = null, musicVolNow = 0.18;
 let previewTimer = 0, fadeTimer = 0, fwTouched = false, musicFailUntil = 0;
+// 2.22.0: songs listed here are uncompressed WAV (the Christmas carols); the rest are Ogg Vorbis.
+const MUSIC_EXT = {};
+let musicCycle = null;   // a list of songs that plays again and again (carols at the mall)
+function musicCanPlay(slug) { return MUSIC_EXT[slug] === "wav" || MUSIC_OK; }
 ["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, () => { fwTouched = true; }, { passive: true }));
 
 function musicVol() { return Math.max(0, Math.min(100, Number(data.settings.music_volume ?? 30))) / 100 * 0.6; }
@@ -23,16 +27,21 @@ function concertVol() { return Math.max(0.3, Math.min(0.9, musicVol() * 2)); }
 function musicStop() {
   clearTimeout(previewTimer); clearInterval(fadeTimer);
   musicAudio.pause();
-  musicSlug = null; musicQueue = []; musicDone = null;
+  musicSlug = null; musicQueue = []; musicDone = null; musicCycle = null;
 }
 function musicStart(slug) {
   musicSlug = slug;
-  musicAudio.src = `sounds/music/${slug}.ogg`;
-  musicAudio.loop = musicLoop && !musicQueue.length;
+  musicAudio.src = `sounds/music/${slug}.${MUSIC_EXT[slug] || "ogg"}`;
+  musicAudio.loop = musicLoop && !musicQueue.length && !musicCycle;
   musicAudio.volume = 0;
   const p = musicAudio.play();
   // Before the first tap the browser may refuse to play; that is not a failure, so try again after a tap.
-  if (p && p.catch) p.catch(e => { musicSlug = null; if (!e || e.name !== "NotAllowedError") musicFailUntil = Date.now() + 30000; });
+  // 2.22.0: AbortError only means another song (or a stop) came first: not a failure either.
+  if (p && p.catch) p.catch(e => {
+    if (e && e.name === "AbortError") return;
+    musicSlug = null;
+    if (!e || e.name !== "NotAllowedError") musicFailUntil = Date.now() + 30000;
+  });
   let step = 0;
   clearInterval(fadeTimer);
   fadeTimer = setInterval(() => {
@@ -41,21 +50,32 @@ function musicStart(slug) {
     if (step >= 10) clearInterval(fadeTimer);
   }, 120);
 }
-function musicPlay(slugs, vol, loop = true, onDone = null, seconds = 0) {
-  if (!MUSIC_OK || Date.now() < musicFailUntil) return false;
+function musicPlay(slugs, vol, loop = true, onDone = null, seconds = 0, cycle = false) {
   if (typeof slugs === "string") slugs = [slugs];
-  if (loop && musicLoop && musicSlug === slugs[0] && !musicAudio.paused && !seconds) {
+  slugs = slugs.filter(musicCanPlay);
+  if (!slugs.length || Date.now() < musicFailUntil) return false;
+  if (cycle && musicCycle && !musicAudio.paused && musicCycle.length === slugs.length && slugs.every(x => musicCycle.includes(x))) {
+    musicVolNow = vol; musicAudio.volume = vol; return true;   // the carols are already playing
+  }
+  if (loop && !cycle && musicLoop && !musicCycle && musicSlug === slugs[0] && !musicAudio.paused && !seconds) {
     musicVolNow = vol; musicAudio.volume = vol; return true;
   }
   musicStop();
   musicLoop = loop; musicQueue = slugs.slice(1); musicDone = onDone; musicVolNow = vol;
+  musicCycle = cycle ? slugs.slice() : null;
   if (seconds) previewTimer = setTimeout(() => { const d = musicDone; musicStop(); if (d) d(); }, seconds * 1000);
   musicStart(slugs[0]);
   return true;
 }
-musicAudio.addEventListener("error", () => { if (musicSlug) { musicFailUntil = Date.now() + 30000; musicStop(); } });
+musicAudio.addEventListener("error", () => {
+  // 2.22.0: a song that was switched away from (aborted, or not the current file) is not a failure.
+  const e = musicAudio.error;
+  if (!musicSlug || (e && e.code === 1) || !decodeURIComponent(musicAudio.currentSrc || musicAudio.src).includes(`/${musicSlug}.`)) return;
+  musicFailUntil = Date.now() + 30000; musicStop();
+});
 musicAudio.addEventListener("ended", () => {
   if (musicQueue.length) { musicStart(musicQueue.shift()); return; }
+  if (musicCycle) { musicQueue = musicCycle.slice(1); musicStart(musicCycle[0]); return; }
   const d = musicDone;
   musicStop();
   if (d) d();

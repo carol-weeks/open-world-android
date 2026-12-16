@@ -5,7 +5,8 @@ Name "Open World"
 OutFile "${OUT}"
 InstallDir "$LOCALAPPDATA\Programs\Open World"
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
+; 2.22.0: not /SOLID, which crashes makensis on the 2.3 GB build with uncompressed songs
+SetCompressor lzma
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenWorld"
 !define MUI_ICON "${SRC}/resources/app/icon.ico"
 !insertmacro MUI_PAGE_LICENSE "${SRC}/LICENSE-OPEN-WORLD.txt"

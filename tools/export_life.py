@@ -118,7 +118,7 @@ out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "mor
 with open(out, "w", encoding="utf-8") as f:
     f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
     f.write("// Open World 2.20.0 data, made from mall_world.py and world_more.py by tools/export_life.py. Do not edit by hand.\n")
-    stores = {"NEW_MALL": mwd.build_mall_stores() + [mwd.build_blind_store(), mwd.build_adult_store()],
+    stores = {"NEW_MALL": mwd.build_mall_stores() + [mwd.build_blind_store(), mwd.build_touch_tone_store(), mwd.build_adult_store()],
               "NEW_MAIN": mwd.build_main_street(), "COLORS": mwd.COLORS, "TOP_UP": mwd.TOP_UP,
               "DEPTS": {d[0]: [d[1], d[2], d[4], mwd._split(d[7])] for d in mwd.DEPARTMENTS},
               "STORE_PLACES": mwd.store_places()}
@@ -130,4 +130,19 @@ with open(out, "w", encoding="utf-8") as f:
               "GUIDE_TRAINING"):
         f.write(f"const WM_{n} = {json.dumps(plain(getattr(wmr, n)), ensure_ascii=False)};\n")
     f.write("const WM_VEHICLE_RGB = " + json.dumps([wmr.vehicle_rgb(i) for i in range(len(wmr.VEHICLES))]) + ";\n")
+print("wrote", out)
+
+# 2.22.0: Christmas at the mall and the mall walk
+import christmas as xm  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "xmas_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.22.0 data, made from christmas.py by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("CAROLS", "CAROL_ORDER", "SETTING_CHOICES", "DECORATIONS", "SANTA_PHOTO", "GIFT_WRAP", "SANTA_LINES",
+              "MALL_WALK", "MALL_WALK_XMAS"):
+        f.write(f"const XM_{n} = {json.dumps(plain(getattr(xm, n)), ensure_ascii=False)};\n")
+    import holidays as hol  # noqa: E402
+    for n in ("HOLIDAYS", "ORDER", "SETTING_CHOICES", "MUSIC_WAV"):
+        f.write(f"const HOL_{n} = {json.dumps(plain(getattr(hol, n)), ensure_ascii=False)};\n")
 print("wrote", out)

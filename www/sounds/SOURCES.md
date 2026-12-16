@@ -280,3 +280,22 @@ Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By At
 "Hall of the Mountain King" (Edvard Grieg) uses source recordings placed in the public domain by the Musopen project. Songs longer than 3 minutes are shortened to 3 minutes with a fade out.
 
 Songs: Sunshine, Guts and Bourbon, River Valley Breakdown, In Your Arms, Cool Vibes, Exhilarate, Amazing Grace 2011, Hall of the Mountain King, Vicious, Arroz Con Pollo, Fireflies and Stardust, Local Forecast, Daily Beetle, Funky Chunk, Carefree, Morning, Wallpaper, Fluffing a Duck, Werq, Easy Lemon, Lobby Time, Hidden Agenda, Happy Alley, Dreamy Flashback, Monkeys Spinning Monkeys, Cattails, Wagon Wheel, Investigations, Meditation Impromptu 01, Evening, With Regards, Merry Go, Bossa Antigua, Airport Lounge, The Entertainer, Gymnopedie No. 1, Secret of Tiki Island, 8bit Dungeon Level, Thief in the Night, Sneaky Snitch, Mining by Moonlight, Peaceful Desolation.
+
+## 2.22.0: mall sounds and Christmas at the mall
+
+Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit PCM WAV with nothing filtered out.
+- `page_mall.wav` (45 second stereo loop): #2562 Hall of the Capuchins (indoor shopping hall), #2561 Coffee Shop at the Capucins, #3066 Escalator, #0579 Supermarket cash registers, #2627 Heels, #1420 child laughing, #0980 baby laughing, #0913 fountain, plus the game's `shop_door.wav` and `register_beep.wav`.
+- `page_mall_xmas.wav`: the same, with #1124 Bells of Santa Claus (sleigh bells), #0292 Small Bell (the bell ringer), #2077 and #2075 Santa Claus "Ho ho ho".
+- `mall_escalator.wav` #3064, `mall_fountain.wav` #0913, `mall_heels.wav` #2627, `mall_steps.wav` #1318, `mall_registers.wav` #0579, `mall_checkout.wav` #0578, `mall_kids_laugh.wav` #1420, `mall_baby_laugh.wav` #0980, `mall_cafe.wav` #2561, `mall_crowd.wav` #2562, `xmas_sleigh_bells.wav` #1124, `xmas_bell_ringer.wav` #0292, `xmas_santa.wav` #2077, `xmas_santa_2.wav` #2075, `xmas_gift_open.wav` #3533.
+
+Christmas carols in sounds/music, uncompressed 44100 Hz 16-bit stereo PCM WAV (made from the composer's MP3 files):
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+Carols: Jingle Bells, We Wish You a Merry Christmas, Deck the Halls B, Oh Christmas Tree, Up on a Housetop, Silent Night, Angels We Have Heard on High, Oh Little Town of Bethlehem, Oh Holy Night, Adeste Fideles (Shorter), Dance of the Sugar Plum Fairies.
+
+Holidays at the mall (real BigSoundBank.com recordings, CC0, uncompressed 44100 Hz 16-bit WAV):
+- `hol_creak_door.wav` #3205, `hol_witch_laugh.wav` #0489, `hol_chains.wav` #0359, `hol_fireplace.wav` #2857, `hol_kisses.wav` #2202, `hol_fireworks.wav` #0831, `hol_party_horn.wav` #1556, `hol_champagne.wav` #0648, `hol_cheers.wav` #1335, `hol_birds.wav` #0100, `hol_firecracker.wav` #1137.
+- `page_mall_new_year.wav`, `page_mall_valentines.wav`, `page_mall_st_patricks.wav`, `page_mall_easter.wav`, `page_mall_july4.wav`, `page_mall_halloween.wav`, `page_mall_thanksgiving.wav`: 30 second loops of the mall background with those sounds mixed in.
+
+Holiday songs in sounds/music, uncompressed 44100 Hz 16-bit stereo WAV (made from the composer's MP3 files):
+Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+Songs: Monster Promenade, Ghost Dance, Lone Harvest, Heartwarming, Cupids Revenge, Achaidh Cheide, Celtic Impulse, Fife and Drum, Street Party, Thaxted (Gustav Holst, arranged by Kevin MacLeod), Spring Thaw.

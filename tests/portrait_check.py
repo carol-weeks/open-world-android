@@ -30,6 +30,10 @@ with sync_playwright() as p:
         ctx = b.new_context(**p.devices[dev])
         pg = ctx.new_page()
         pg.add_init_script("try { Object.defineProperty(window, 'speechSynthesis', { value: undefined }); } catch (e) {}")
+        # The Linux WebKit used for testing has no media player: loading any WAV in an <audio> element closes it.
+        # (2.22.0's carols are WAV and play on the Mall screen.) Real Safari plays them; here the player is faked.
+        pg.add_init_script("Object.defineProperty(HTMLMediaElement.prototype, 'src', { set() {}, get() { return ''; } });"
+                           "HTMLMediaElement.prototype.play = function () { return Promise.resolve(); };")
         pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
         js = pg.evaluate
         check(f"{label}: upright", js("innerHeight > innerWidth"), js("[innerWidth, innerHeight]"))
