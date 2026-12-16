@@ -119,7 +119,7 @@ function keepAwake(on) {
 const snd = () => data.settings.sounds;
 
 // ---------------------------------------------------------------- pages
-const PAGE_SOUNDS = ["jobs", "store", "mall", "combat", "plane", "bank", "friends", "garage", "school", "jail", "court", "map"];
+const PAGE_SOUNDS = ["jobs", "store", "mall", "combat", "plane", "bank", "friends", "garage", "jail", "court", "map"];
 function show(name, announce = true) {
   page = name;
   document.querySelectorAll("main > section").forEach(s => { s.hidden = s.id !== "page-" + name; });
@@ -972,7 +972,7 @@ function setupInput() {
 // Android Back button: pause, then go back to the job board, then let the app close.
 window.truckBack = function () {
   if (page === "welcome") return false;
-  if (page === "exam") { show("school"); return true; }
+  if (page === "exam") { exam = null; show("jobs"); return true; }
   if (trip && page === "drive" && !paused) { togglePause(); return true; }
   if (trip && page !== "drive") { show("drive"); return true; }
   if (!trip && page !== "jobs") { show("jobs"); return true; }

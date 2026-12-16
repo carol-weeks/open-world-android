@@ -51,6 +51,7 @@
   <button data-page="blindschool">School for the Blind and Guide Dogs</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
+  <button data-page="delivery">Food Delivery, Uber and Lyft</button>
   <button data-page="travel">Airport, Plane, Train and Bus</button>
   <button data-page="fun">Music and Movies</button>
   <button data-page="library">Library: Audiobooks</button>
@@ -58,7 +59,6 @@
   <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
   <button data-page="mechanic">Mechanic</button>
-  <button data-page="school">School</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
   <button data-page="map">Map</button>
@@ -353,10 +353,16 @@
     <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
   </section>
 
-  <section id="page-school" hidden>
-    <h2>Driving School</h2>
-    <p id="school-info"></p>
-    <div id="school-list" class="stack"></div>
+  <section id="page-delivery" hidden>
+    <h2>Food Delivery, Uber and Lyft</h2>
+    <p id="rf-info"></p>
+    <h3>Order food delivery to your door</h3>
+    <div id="rf-food" class="stack" role="group" aria-label="Food delivery"></div>
+    <h3>Get a ride with Uber or Lyft</h3>
+    <div id="rf-ride" class="stack" role="group" aria-label="Uber and Lyft rides"></div>
+    <h3>Optional job: drive for Uber or Lyft, or deliver food for Uber Eats. Your car drives itself.</h3>
+    <p id="rf-gig-info"></p>
+    <div id="rf-gig" class="stack" role="group" aria-label="Driving job"></div>
   </section>
 
   <section id="page-lifepulse" hidden>
@@ -567,6 +573,8 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.24.0: food delivery, Uber and Lyft, and free cars</h3>
+    <p>Everyone has a Driver's License and a CDL, so the Driving School screen is gone. The boating and ship captain tests are still at the Marina. New Food Delivery, Uber and Lyft screen: order food from 12 delivery restaurants and it comes to your door; book an Uber or Lyft ride to work, home and other places; or take the optional job and drive for Uber or Lyft or deliver food for Uber Eats. No interview. Every trip drives itself: Take a trip to hear the whole drive, or Quick trip. Everyone also gets a Chevy Camaro, a Cadillac DeVille, a Dodge Viper, a 1967 Chevy Impala and a Chevy Nova in the garage, parked at home.</p>
     <h3>New in 2.23.0: every drive drives itself</h3>
     <p>There is no manual driving any more. Trips to work, home and other places, the driving school lessons and the CDL road test all drive themselves from start to destination. Your vehicle keeps to the right lane and the speed limit, stops at red lights, slows down for traffic, pulls in for fuel when the tank is low, and stops when you arrive. On the Drive screen tap Drive there to hear the whole drive, or Quick drive (it was Easy drive) to get there in a few seconds. The Faster, Slower, Brake, lane, Pass and Fuel stop buttons are gone.</p>
     <h3>New in 2.22.0: a different mall, and Christmas at the mall</h3>
@@ -629,7 +637,7 @@
     <p>Library: listen to free audiobooks read by people, from LibriVox. Choose from a bookshelf of 33 classics, or type any title or author and tap Search. Open a book, then tap a chapter. Play, pause, skip 30 seconds, change chapters, and resume your bookmark. The book keeps playing while you play, and every player keeps their own bookmarks. Needs the internet.</p>
     <p>Marina and Yacht Club: buy anything from a kayak to a superyacht and take it out for a work trip or for fun. Motorboats need a Boating License, and yachts and ships need a Ship Captain's License; both are written tests at the marina. Large boats dock at the yacht club.</p>
     <p>Arcade: buy tokens and play Sound Whack, Tone Memory, Stop the Climb and Skee-Ball, all by sound, with the screen showing what you hear. Use the four game buttons, or the keys 1, 2, 3 and Space on a keyboard. Trade tickets for prizes.</p>
-    <p>Driving School: the Driver's License and the CDL are written tests: 6 multiple-choice questions, get 4 right. No driving needed. Mall: a liquor store and a day spa, and every store has many more products.</p>
+    <p>Since 2.24.0 everyone has a Driver's License and a CDL. Mall: a liquor store and a day spa, and every store has many more products.</p>
     <h3>New in 2.13.0: Livestock Market</h3>
     <p>On the Store screen, the Willow Farm Livestock Market sells ten kinds of farm animals. Tap Hear to hear each one. If you have no farm yet, your first animal can come with a ready Starter Farm at Willow Farm for $2,500. Every farm animal has its own clear, full-quality recording.</p>
     <h3>New in 2.12.0: City Life</h3>
@@ -678,6 +686,8 @@
 <script src="more.js"></script>
 <script src="xmas_data.js"></script>
 <script src="xmas.js"></script>
+<script src="rides_data.js"></script>
+<script src="rides.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

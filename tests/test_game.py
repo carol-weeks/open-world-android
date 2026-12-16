@@ -176,12 +176,34 @@ with sync_playwright() as p:
     go("drive"); key("commute-actions", "c-turn_off"); key("commute-actions", "c-get_out"); key("commute-actions", "c-walk_in")
     check("park and walk in", js("daily().commute.stage") == "inside" and "walk from the parking lot" in status(), status())
 
-    for lesson in ["l1", "l2", "l3"]:
-        for _ in range(8):
-            go("school"); key("school-list", lesson); js("paused = true"); js("bot()")
-            if js(f"data.school.lessons.includes('{lesson}')"):
-                break
-        check("school " + lesson, js(f"data.school.lessons.includes('{lesson}')"), status())
+    # 2.24.0: no Driving School; everyone has a Driver's License, a CDL and five free cars.
+    check("no Driving School screen", pg.locator('#tabs button[data-page="school"]').count() == 0 and pg.locator("#page-school").count() == 0)
+    check("everyone has a license and a CDL", js("data.licenses.drivers === true && data.school.cdl === true"))
+    check("free cars in the garage", js("""['Chevy Camaro', 'Cadillac DeVille', 'Dodge Viper', '1967 Chevy Impala', 'Chevy Nova']
+        .every(n => data.owned.includes(TRUCKS.findIndex(t => t.name === n)))"""))
+    check("free cars are last, same as the computer", js("TRUCKS.slice(-4).map(t => t.name).join()") == "Cadillac DeVille,Dodge Viper,1967 Chevy Impala,Chevy Nova")
+    check("an old save gets them too", js("""(() => { const d = { owned: [0], licenses: {}, school: {} }; giveEveryone(d);
+        return d.owned.length === 6 && giveEveryone(d).length === 0 && d.licenses.drivers; })()"""))
+    # Food delivery, Uber and Lyft (the waits are shortened for the test).
+    money_before = js("data.money")
+    js("window.RF_WAIT_MS = 50; data.money = 500; daily().hunger = 10; rfPlace = 3; trip = null")
+    go("delivery"); js("refreshAll()")
+    check("delivery screen", pg.is_visible("#page-delivery") and "Burger Barn" in pg.inner_text("#rf-food"))
+    key("rf-food", "item0"); pg.wait_for_timeout(300)
+    check("food is delivered and eaten", js("daily().hunger") > 10 and "Burger Barn" in status(), status())
+    js("data.home.inside = false; data.home.locked = true; daily().commute.place = 'home'; daily().commute.stage = 'inside'; rfRide = 3; rfDest = 2; refreshAll()")
+    m = js("data.money"); key("rf-ride", "book"); pg.wait_for_timeout(300)
+    check("Lyft ride to the gym", js("daily().commute.place") == "gym" and js("data.money") < m, status())
+    m = js("data.money"); key("rf-gig", "quick"); pg.wait_for_timeout(300)
+    check("quick Uber trip pays", js("data.money") > m and js("data.rides_food.gigs.uber") == 1, status())
+    js("rfGig = 2; data.fuel = truckStats().tank; refreshAll()"); key("rf-gig", "take")
+    check("Uber Eats trip starts and drives itself", js("trip && trip.job.gig") == "ubereats", status())
+    m = js("data.money")
+    gig = js("""(() => { const t = trip; let n = 0;
+        while (trip === t && t && n++ < 60000) { const ev = []; t.update(0.05, ev); handleEvents(ev); }
+        return [trip === null, data.rides_food.gigs.ubereats]; })()""")
+    check("the Uber Eats trip pays when you arrive", gig == [True, 1] and js("data.money") > m, str(gig))
+    js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
     js("data.home.inside = false; data.home.locked = true; daily().commute.place = 'home'; daily().commute.stage = 'running'; destPick = 2; data.fuel = 60; trip = null")
     js("startCommute(false)")
@@ -218,7 +240,7 @@ with sync_playwright() as p:
     check("save survives closing", js("data.spouse") == "Maya" and js("trip") is None)
     take_job(); pg.click("#i-abandon")
     check("end a drive", js("trip") is None and "pull over" in status(), status())
-    for n in ["drive", "jobs", "home", "store", "mall", "combat", "bank", "friends", "garage", "school", "jail", "court", "map", "stats", "settings", "help",
+    for n in ["drive", "jobs", "home", "store", "mall", "combat", "bank", "friends", "garage", "delivery", "jail", "court", "map", "stats", "settings", "help",
               "notifications", "streak", "pregnancy", "build", "pets", "classes", "lifepulse", "town", "restaurants", "travel", "fun", "library", "marina", "arcade",
               "mechanic", "gym", "kitchen", "office"]:
         go(n)
@@ -437,13 +459,7 @@ with sync_playwright() as p:
     blank = js("[...document.querySelectorAll('input')].filter(i => !((i.id && document.querySelector(`label[for='${i.id}']`)) || i.closest('label') || i.ariaLabel)).length")
     check("every text box has a label", blank == 0)
     # ---- 2.14.0
-    js("data.money = 5000000; data.city_life.pay_with = 'cash'; data.school.cdl = false; data.licenses = {}; show('school'); refreshAll()")
-    def right_license():
-        return js("""(() => { const q = quiz.questions[quiz.choices.length]; return q.answer; })()""")
-    key("school-list", "lic-drivers")
-    for _ in range(6):
-        pg.locator("#quiz-choices button").nth(right_license()).click()
-    check("driver's license by written test", js("data.licenses.drivers") is True, status())
+    js("data.money = 5000000; data.city_life.pay_with = 'cash'; data.licenses = {drivers: true}; refreshAll()")
     go("marina"); key("marina-list", "buy-fishing")
     check("buy a fishing boat", js("data.marina.boats.includes('fishing')"), status())
     key("marina-list", "out-fishing")

@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.24.0: food delivery, Uber and Lyft, and free cars
+
+- Everyone has a Driver's License and a CDL, so the Driving School screen is gone. The boating and ship captain tests are still at the Marina.
+- New Food Delivery, Uber and Lyft screen: order food from 12 delivery restaurants and it comes to your door; book an Uber or Lyft ride; or take the optional job and drive for Uber or Lyft, or deliver for Uber Eats. Every trip drives itself.
+- Everyone gets a Chevy Camaro, a Cadillac DeVille, a Dodge Viper, a 1967 Chevy Impala and a Chevy Nova in the garage, parked at home. Old saves get them too.
+- The restaurant, ride and car lists come from rides_food.py in the computer version: run python3 tools/export_rides.py ../open-world to make www/rides_data.js.
+
 ## New in 2.23.0: every drive drives itself
 
 - There is no manual driving any more. Trips to work, home and other places and the driving school lessons all drive themselves from start to destination.
