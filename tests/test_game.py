@@ -676,6 +676,9 @@ with sync_playwright() as p:
     check("Settings has the greetings switch", "Greetings when you walk into a screen" in key_box, key_box)
     js("setSetting('greetings', false)"); go("garage"); pg.wait_for_timeout(1600)
     check("greetings can be turned off", js("greetLast.garage") is None)
+    # 2.21.2: the built-in player Carol is now Amy, and an old save moves over.
+    check("built-in player is Amy", js("DEFAULT_PLAYERS.some(p => p.name === 'Amy') && !DEFAULT_PLAYERS.some(p => p.name === 'Carol')"))
+    check("old save: Carol becomes Amy", js("(() => { const d = { driver: 'x', friends: ['Carol', 'Sam'], spouse: 'Carol', friend_requests: { sent: ['Carol'], received: [] } }; renameBuiltInPlayers(d); return d.friends.join() === 'Amy,Sam' && d.spouse === 'Amy' && d.friend_requests.sent[0] === 'Amy'; })()"))
     pg.reload()
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))
     check("no script errors", not errs, str(errs))

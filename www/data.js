@@ -463,7 +463,7 @@ const PHONE_CONTACTS = [
 ];
 const DEFAULT_PLAYERS = [
  {
-  "name": "Carol",
+  "name": "Amy",
   "city": "Cedar Falls",
   "vehicle": "Road Hauler",
   "status": "Hauling timber online"

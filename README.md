@@ -6,6 +6,10 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.21.2: Carol is now Amy
+
+- The built-in player Carol is now called Amy, at Josh's request. Saved friends, spouse and friend requests move over.
+
 ## New in 2.21.0: a funny greeting on every screen
 
 - Walk into a screen, like the Store, your Home or the Bank, and you get a short, light-hearted welcome. Each screen has three that take turns. It waits a moment so TalkBack or VoiceOver says the screen first, stays quiet when you move through screens quickly, and does not repeat on the same screen for two minutes. Turn it off in Settings. The words come from the computer version's tools/greetings.json; recorded voices (ElevenLabs) go in www/sounds/greetings.

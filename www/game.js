@@ -41,7 +41,22 @@ function load() {
     for (const k in base[sec]) if (!(k in d[sec])) d[sec][k] = base[sec][k];
   }
   if (d.home.apt_rented || (d.home.owned && d.home.owned.length)) d.home.fingerprint_enrolled = true;
+  renameBuiltInPlayers(d);
   return d;
+}
+
+// 2.21.2: built-in players that were renamed (old name: new name). Josh asked for Carol to be Amy.
+const RENAMED_PLAYERS = { Carol: "Amy" };
+function renameBuiltInPlayers(d) {
+  const real = new Set((d.joined_players || []).map(p => p.name));
+  for (const [oldName, newName] of Object.entries(RENAMED_PLAYERS)) {
+    if (real.has(oldName) || d.driver === oldName) continue;
+    const swap = list => [...new Set((list || []).map(n => n === oldName ? newName : n))];
+    d.friends = swap(d.friends);
+    if (d.spouse === oldName) d.spouse = newName;
+    if (d.friend_requests) { d.friend_requests.sent = swap(d.friend_requests.sent); d.friend_requests.received = swap(d.friend_requests.received); }
+    if (Array.isArray(d.seen_players)) d.seen_players = swap(d.seen_players);
+  }
 }
 
 function save() {
