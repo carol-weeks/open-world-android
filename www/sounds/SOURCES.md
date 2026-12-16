@@ -332,3 +332,16 @@ the pedestrian warning hum as it pulls away, then the drive; plus a 2 second sea
 - `page_market.wav` (the Electric Vehicles and Marketplace tab, a 30 second seamless stereo loop): mixed from the game's own
   `mall_crowd.wav`, `dealer_door.wav`, `keys_jingle.wav`, `register_beep.wav`, `cash.wav` and `shop_door.wav` (CC0),
   with `veh_ev_tesla3.wav` and `veh_ev_bolt.wav` driving past.
+
+## 2.25.1: real fight sounds and Brass Knuckles
+
+The fight sounds were made again from real recordings, so they are clear instead of muffled. Real recordings from
+BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV with nothing filtered out:
+- `punch`, `punch_2` to `punch_6`: #2459, #2460, #2461, #2465, #2466, #2468 (Punch 4 to 13).
+- `kick`: #2463. `kick_2`, `kick_3`: #2467 and #2462 with the body thud of #2454 and #2455 (Body fall).
+- `heavy_hit`: #0105 Punch. `heavy_hit_2`: #2460 with #2453 (Body fall 2). `ko_hit`: #0105 with #2456 (Body fall 5).
+- `block`, `block_2`: #0597 Slaps. `hurt`: #2361 Cry of pain.
+- `fight_bell`: #1926 Boxing bell 1. `arena_cheer`: #0020 Applause, 300 people.
+- `page_combat` (a 30 second seamless loop): #3515 Crowd of 50-60 people and #2445 Boxing training.
+- Brass Knuckles: `brass_punch` and `brass_punch_2` are #2460 and #2467 with the metal clink of #0339 (Coin in cup);
+  `brass_on` (slipping them on) is #0445 Keys in a hand.

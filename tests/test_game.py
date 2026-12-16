@@ -253,6 +253,12 @@ with sync_playwright() as p:
     for k in ("s-mall:" + js("MALL_ITEMS[0].id"), "s-gear:boxing_gloves", "s-furn:couch"):
         m = js("data.money"); key("mk-sell", k)
         check("sell " + k, js("data.money") > m, status())
+    # 2.25.1: brass knuckles, and real, clear fight sounds.
+    js("data.money = 100000; refreshAll()")
+    p0 = js("combatBonuses().punch"); js("buyCombatGear(COMBAT_GEAR.find(g => g.id === 'brass_knuckles'))")
+    check("brass knuckles add 6 to punches", js("combatBonuses().punch") == p0 + 6 and "Brass Knuckles" in status(), status())
+    check("brass knuckle sounds are there", js("""async () => (await Promise.all(['brass_on', 'brass_punch', 'brass_punch_2', 'punch_6', 'kick_3', 'heavy_hit_2']
+        .map(async f => (await fetch(`sounds/${f}.wav`)).ok))).every(Boolean)"""))
     check("cannot sell the home you live in", pg.locator(f'#mk-sell [data-key="s-home:{js("data.home.active")}"]').count() == 0)
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
@@ -298,12 +304,12 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()")
-    for _ in range(20):    # 2.22.0: 406 sounds, some of them long mall scenes
+    for _ in range(20):    # 2.25.1: 414 sounds, some of them long mall scenes
         pg.wait_for_timeout(500)
         got, _of, total = js("Sfx.loaded()").split(" ")
         if got == total:
             break
-    check("all sounds load", js("Sfx.loaded()") == "406 of 406", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "414 of 414", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")

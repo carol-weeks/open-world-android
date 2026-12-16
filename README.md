@@ -6,6 +6,11 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.25.1: real fight sounds and Brass Knuckles
+
+- The Fighting and Combat sounds were made again from real recordings (punches, kicks, blocks, a knockout with a body fall, the boxing bell, the crowd and the arena background), uncompressed, so nothing sounds muffled. The crowd reacts to a Combo Finisher.
+- New Brass Knuckles in the combat gear: plus 6 on every punch, and every punch rings with metal.
+
 ## New in 2.25.0: electric vehicles and a marketplace
 
 - New Electric Vehicles and Marketplace screen. Buy, drive and sell 8 electric vehicles, each with its own electric sound. They charge at a charging station for less than gas.

@@ -596,5 +596,7 @@ const COMBAT_GEAR = [
  {"id": "shin_guards", "name": "Carbon Shin & Forearm Guards", "price": 500,
   "desc": "Adds +5 kick damage and cuts blocked damage by 85 percent."},
  {"id": "mma_belt", "name": "Championship Sparring Belt", "price": 1200,
-  "desc": "Adds +8 to all strikes and raises max HP by +25."}
+  "desc": "Adds +8 to all strikes and raises max HP by +25."},
+ {"id": "brass_knuckles", "name": "Brass Knuckles", "price": 350,
+  "desc": "Adds +6 punch damage, and every punch rings with metal."}
 ];
