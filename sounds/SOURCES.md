@@ -299,3 +299,59 @@ Holidays at the mall (real BigSoundBank.com recordings, CC0, uncompressed 44100 
 Holiday songs in sounds/music, uncompressed 44100 Hz 16-bit stereo WAV (made from the composer's MP3 files):
 Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
 Songs: Monster Promenade, Ghost Dance, Lone Harvest, Heartwarming, Cupids Revenge, Achaidh Cheide, Celtic Impulse, Fife and Drum, Street Party, Thaxted (Gustav Holst, arranged by Kevin MacLeod), Spring Thaw.
+
+## 2.24.1: engines for the free cars and the 1968 Corvette, and the Food Delivery tab
+
+Real engine and exhaust recordings from Wikimedia Commons, cut and saved as uncompressed 44100 Hz 16-bit mono WAV:
+`veh_<id>.wav` (start and drive, about 7 seconds) and `veh_<id>_loop.wav` (a 2 second seamless engine loop from the same recording).
+The Commons copies are compressed (Opus or Ogg Vorbis), so these WAV files are made from those.
+
+- `veh_camaro`: "Chevrolet Camaro Z28 - engine and exhaust sound (YouTube b4ruFRha5dI)" by Luciano's Classics (YouTube), CC BY 3.0.
+- `veh_cadillac`: "Cadillac DeVille - engine and exhaust sound (YouTube 3F5ktbb-zhs)" by Zachary Petty (YouTube), CC BY 3.0.
+- `veh_viper`: "Dodge Viper GTS - engine and exhaust sound (YouTube Kcy6fjTiun8)" by Erwin Lindsen (YouTube), CC BY 3.0.
+- `veh_nova`: "Chevrolet Nova - engine and exhaust sound (YouTube rWx6H2hl0mI)" by Luciano's Classics (YouTube), CC BY 3.0.
+- `veh_impala67`: no free recording of an Impala was found, so it uses the closest one: "Chevrolet Bel Air - engine and exhaust sound (YouTube h2EslS4y9Ds)" by DREAMGOATINC (YouTube), CC BY 3.0. The Impala began as the top Bel Air and shared its V8s.
+- `veh_corvette68`: no free recording of a 1968 Corvette was found, so it uses the closest classic one: "Chevrolet Corvette Grand Sport (1963)" by Edvvc, CC BY-SA 3.0 (this file and veh_corvette68_loop.wav are shared under CC BY-SA 3.0 too).
+
+Licenses: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/licenses/by-sa/3.0/
+
+- `page_delivery.wav` (the Food Delivery, Uber and Lyft tab, a 30 second seamless stereo loop): mixed from the game's own CC0 recordings
+  `restaurant.wav`, `place_city.wav`, `phone_text.wav`, `shop_door.wav`, `register_beep.wav`, `veh_scooter.wav`, `car_horn.wav` and `pass_whoosh.wav`.
+
+## 2.25.0: electric vehicles and the marketplace
+
+Only two free recordings of real electric cars were found, so every electric vehicle's sound is made from them,
+each tuned to a different pitch (like different electric motors), and saved as uncompressed 44100 Hz 16-bit mono WAV:
+the pedestrian warning hum as it pulls away, then the drive; plus a 2 second seamless loop.
+
+- "Tesla Roadster" by Edvvc, Wikimedia Commons, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+- "Avertisseur piétons Renault Zoe" by Erwin Lindsen, Wikimedia Commons, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+- Files (shared under CC BY-SA 3.0 because they use the Tesla Roadster recording): `veh_ev_tesla3`, `veh_ev_teslay`, `veh_ev_bolt`,
+  `veh_ev_leaf`, `veh_ev_mache`, `veh_ev_lightning`, `veh_ev_ioniq5`, `veh_ev_rivian` and `veh_corvette68_ev` (the Corvette after it is
+  converted to electric), each with a `_loop` file.
+- `page_market.wav` (the Electric Vehicles and Marketplace tab, a 30 second seamless stereo loop): mixed from the game's own
+  `mall_crowd.wav`, `dealer_door.wav`, `keys_jingle.wav`, `register_beep.wav`, `cash.wav` and `shop_door.wav` (CC0),
+  with `veh_ev_tesla3.wav` and `veh_ev_bolt.wav` driving past.
+
+## 2.25.1: real fight sounds and Brass Knuckles
+
+The fight sounds were made again from real recordings, so they are clear instead of muffled. Real recordings from
+BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV with nothing filtered out:
+- `punch`, `punch_2` to `punch_6`: #2459, #2460, #2461, #2465, #2466, #2468 (Punch 4 to 13).
+- `kick`: #2463. `kick_2`, `kick_3`: #2467 and #2462 with the body thud of #2454 and #2455 (Body fall).
+- `heavy_hit`: #0105 Punch. `heavy_hit_2`: #2460 with #2453 (Body fall 2). `ko_hit`: #0105 with #2456 (Body fall 5).
+- `block`, `block_2`: #0597 Slaps. `hurt`: #2361 Cry of pain.
+- `fight_bell`: #1926 Boxing bell 1. `arena_cheer`: #0020 Applause, 300 people.
+- `page_combat` (a 30 second seamless loop): #3515 Crowd of 50-60 people and #2445 Boxing training.
+- Brass Knuckles: `brass_punch` and `brass_punch_2` are #2460 and #2467 with the metal clink of #0339 (Coin in cup);
+  `brass_on` (slipping them on) is #0445 Keys in a hand.
+
+## 2.26.0: the Gas Station and the cab
+
+Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV:
+- `page_gas` (a 30 second seamless loop): #0524 Service station, with the game's `shop_door.wav` and `register_beep.wav`.
+- `gas_beer`: #1390 Bottle of beer opening. `gas_beer_2`: #0116 Can of soda opening (the tall can of beer).
+- `gas_chips`: #1433 Pack of chips manipulation. `gas_crunch`: #1430 Eating potato chips. `gas_candy`: #1220 Ball of paper (the wrapper).
+- `gas_cigs`: #2131 Cigarette ignition. `gas_lighter`: #0049 Lighter.
+- `gas_scratch`, `gas_scratch_2`: #0785 Paper (scratching the lotto ticket). `lotto_win`: #0479 Counter bell.
+- `taxi_horn`: #0260 Car horn 4. `taxi_door`: #0971 Car door 1.

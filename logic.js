@@ -260,6 +260,8 @@ class Trip {
     this.throttle = 0; this.autobraking = false; this.gear = 0;
     this.lastLimit = null; this.towed = false;
     this.outside = false; this.walkX = -1; this.walkY = 0; this.passedCount = 0;
+    // 2.23.0: every drive drives itself from where you are to where you are going.
+    this.autoFuelled = new Set();
     this.buildRoad();
   }
 
@@ -452,11 +454,13 @@ class Trip {
       this.moveTraffic(dt);
       return;
     }
+    this.autopilot(events);
     let target = Math.min(this.target, this.topSpeed());
     if (this.fuel <= 0) target = 0;
+    // brake assist: the car always keeps a safe gap to the vehicle ahead
     const [gap, front] = this.gapAhead();
     let autobraking = false;
-    if (this.settings.autobrake && front) {
+    if (front) {
       const closing = this.speed - front.speed;
       const stopDist = (this.speed / 3.6) ** 2 / (2 * 5.0) + 12;
       if (gap < 25 || (closing > 0 && gap < stopDist)) {
@@ -476,7 +480,7 @@ class Trip {
     const before = this.fuel;
     this.fuel = Math.max(0, this.fuel - use);
     if (before >= this.stats.tank * 0.15 && this.stats.tank * 0.15 > this.fuel) {
-      events.push(["lowfuel", "Low fuel! Under 15 percent. Find a fuel station."]);
+      events.push(["lowfuel", "Low fuel! Under 15 percent. The car will stop at the next fuel station."]);
     }
     const gear = Math.floor(this.speed / 22);
     if (gear !== this.gear) { if (gear > this.gear) events.push(["gear", null]); this.gear = gear; }
@@ -488,6 +492,46 @@ class Trip {
     this.checkCollisions(events);
     this.checkPassing(events);
     this.checkRoad(events);
+  }
+
+  // Metres needed to slow from v to `to` km/h with normal braking.
+  stopDist(v, to = 0) {
+    const b = 18 * (this.rain ? 0.7 : 1) / 3.6;
+    return Math.max(0, ((v / 3.6) ** 2 - (to / 3.6) ** 2) / (2 * b));
+  }
+
+  // 2.23.0: the vehicle drives itself. It keeps to the right lane and the speed limit,
+  // stops at red lights, follows traffic, pulls in for fuel when it needs it, and parks
+  // at the destination. There is no manual driving any more.
+  autopilot(events) {
+    const p = this.pos, v = this.speed;
+    const look = this.stopDist(v) + 40;
+    let target = this.topSpeed();
+    for (let d = 0; d <= look + 10; d += 10) target = Math.min(target, this.limitAt(p + d));
+    if (this.lane !== 2 && v >= 3) this.changeLane(1);
+    for (const lt of this.lights) {
+      if (lt.done || lt.state === "green") continue;
+      const d = lt.pos - p;
+      if (d < -10) continue;      // already across
+      if (lt.state === "yellow" && (d + 18) / Math.max(v / 3.6, 0.1) < lt.timer - 0.4) continue;   // 2.25.0: only go on yellow if clear before red
+      if (d < this.stopDist(v) + 45) target = 0;
+    }
+    const tank = this.stats.tank || 100;
+    const need = Math.max(0, this.length - p) / 1000 * this.stats.lpk * 1.5 + 2;
+    if (this.fuel < tank * 0.6 || this.fuel < need) {
+      for (const st of this.stations) {
+        if (this.autoFuelled.has(st) || st - p < -40 || st - p > this.stopDist(v, 35) + 160) continue;
+        target = Math.min(target, 35);
+        if (this.canRefuel()[0]) {
+          this.autoFuelled.add(st);
+          target = 0;
+          events.push(["auto_refuel", null]);
+        }
+        break;
+      }
+    }
+    if (this.length - p < this.stopDist(v) + 45) target = 0;
+    this.target = target;
   }
 
   updateLights(dt, events) {
@@ -516,7 +560,7 @@ class Trip {
       }
       if (lt.state === "red" && d >= 10 && d <= 95 && this.speed > 14 && !lt.warned) {
         lt.warned = true;
-        events.push(["light_warn", "Red stop light ahead! Brake now."]);
+        events.push(["light_warn", "Red stop light ahead. Slowing to a stop."]);
       }
       if (d < -12) {
         lt.done = true;
@@ -639,7 +683,7 @@ class Trip {
       const key = "fuelhere|" + st;
       if (st - 120 <= p && p <= st + 30 && !this.announced.has(key)) {
         this.announced.add(key);
-        events.push(["fuelhere", "Fuel station here. Right lane, 40 or slower, then tap Fuel stop."]);
+        events.push(["fuelhere", "Fuel station here."]);
       }
     }
     if (this.length - 150 <= p && p <= this.length + 25 && this.speed < 0.5) {

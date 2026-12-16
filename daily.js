@@ -237,6 +237,8 @@ function commuteStep(action) {
   return done(msg);
 }
 let destPick = 0;
+// 2.23.0: both ways are automatic; there is no manual driving. easy = false is the full
+// self-driving trip on the road (you hear the whole drive); easy = true is the quick drive.
 function startCommute(easy) {
   if (trip) return no("You are already driving.");
   if (!notHandcuffed()) return false;
@@ -258,7 +260,7 @@ function startCommute(easy) {
   }
   beginTrip(new Trip(job, truckStats(), data.settings, data.fuel));
   Sfx.hush("room");
-  say(`Driving to ${job.to}, ${km.toFixed(1)} km. You are in the right lane. Speed limit 50. Tap Faster to set your speed, Brake to slow down, and stop when you get there.`);
+  say(`Driving to ${job.to}, ${km.toFixed(1)} km. Your car drives itself and stops when you get there. Tap Ahead or Traffic to hear how it is going.`);
   return true;
 }
 function carState(i) {
@@ -304,8 +306,8 @@ function refreshCommute() {
     ...steps.map(([a, l]) => ["c-" + a, l, () => commuteStep(a)]),
     ...(c.stage === "running" ? [
       ["dest", `Drive to: ${DAILY_DESTINATIONS[destPick][1]}. Tap to change`, () => { destPick = (destPick + 1) % DAILY_DESTINATIONS.length; sfx(DAILY_DESTINATION_SOUNDS[DAILY_DESTINATIONS[destPick][0]]); refreshAll(); say(`Drive to ${placeName(DAILY_DESTINATIONS[destPick][0])}.`); }],
-      ["go", "Drive there yourself", () => startCommute(false)],
-      ["easy", "Easy drive", () => startCommute(true)]] : []),
+      ["go", "Drive there, hear the whole drive", () => startCommute(false)],
+      ["easy", "Quick drive, there in a few seconds", () => startCommute(true)]] : []),
     ...(data.employment.hired && c.place !== "work" ? [["to-work", "Drive to work, all steps", () => driveAllSteps("work")]] : []),
     ...(c.place !== "home" ? [["to-home", "Drive home, all steps", () => driveAllSteps("home")]] : []),
     ["fuel", "Buy fuel", townRefuel],

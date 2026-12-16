@@ -51,14 +51,16 @@
   <button data-page="blindschool">School for the Blind and Guide Dogs</button>
   <button data-page="town">Town Plaza: Schools and Hospital</button>
   <button data-page="restaurants">Restaurants, Bars and Clubs</button>
+  <button data-page="delivery">Food Delivery, Uber and Lyft</button>
   <button data-page="travel">Airport, Plane, Train and Bus</button>
   <button data-page="fun">Music and Movies</button>
   <button data-page="library">Library: Audiobooks</button>
   <button data-page="marina">Marina and Yacht Club</button>
   <button data-page="arcade">Arcade</button>
   <button data-page="garage">Garage</button>
+  <button data-page="market">Electric Vehicles and Marketplace</button>
+  <button data-page="gas">Gas Station</button>
   <button data-page="mechanic">Mechanic</button>
-  <button data-page="school">School</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
   <button data-page="map">Map</button>
@@ -97,20 +99,11 @@
       <div id="commute-actions" class="stack"></div>
     </div>
     <div id="controls" class="controls" role="group" aria-label="Driving controls">
-      <button id="c-left" class="ctl" aria-label="Left lane">◀ Left lane</button>
-      <button id="c-faster" class="ctl" aria-label="Faster, plus 5">▲ Faster</button>
-      <button id="c-right" class="ctl" aria-label="Right lane">Right lane ▶</button>
-      <button id="c-horn" class="ctl">Horn</button>
-      <button id="c-brake" class="ctl danger" aria-label="Brake to a stop">■ Brake</button>
-      <button id="c-fuel" class="ctl">Fuel stop</button>
       <button id="c-ahead" class="ctl" aria-label="What is ahead">Ahead?</button>
-      <button id="c-slower" class="ctl" aria-label="Slower, minus 5">▼ Slower</button>
       <button id="c-traffic" class="ctl" aria-label="Traffic around me">Traffic?</button>
+      <button id="c-horn" class="ctl">Horn</button>
     </div>
     <div id="more-controls" class="info-row" role="group" aria-label="More driving controls">
-      <button id="c-fast20">Plus 20</button>
-      <button id="c-slow20">Minus 20</button>
-      <button id="c-pass">Pass vehicle</button>
       <button id="c-out">Get out</button>
     </div>
     <div id="walk-controls" class="info-row" role="group" aria-label="On foot" hidden>
@@ -362,10 +355,34 @@
     <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
   </section>
 
-  <section id="page-school" hidden>
-    <h2>Driving School</h2>
-    <p id="school-info"></p>
-    <div id="school-list" class="stack"></div>
+  <section id="page-gas" hidden>
+    <h2>Gas Station</h2>
+    <p id="gas-info"></p>
+    <h3>In the store</h3>
+    <div id="gas-store" class="stack" role="group" aria-label="Gas station store"></div>
+    <h3>Scratch-off lotto tickets</h3>
+    <div id="gas-lotto" class="stack" role="group" aria-label="Lotto tickets"></div>
+  </section>
+
+  <section id="page-market" hidden>
+    <h2>Electric Vehicles and Marketplace</h2>
+    <p id="mk-info"></p>
+    <h3>Electric vehicles: buy one, drive one you own, or sell it</h3>
+    <div id="mk-evs" class="stack" role="group" aria-label="Electric vehicles"></div>
+    <h3>Marketplace: sell what you own for extra cash</h3>
+    <div id="mk-sell" class="stack" role="group" aria-label="Things you can sell"></div>
+  </section>
+
+  <section id="page-delivery" hidden>
+    <h2>Food Delivery, Uber and Lyft</h2>
+    <p id="rf-info"></p>
+    <h3>Order food delivery to your door</h3>
+    <div id="rf-food" class="stack" role="group" aria-label="Food delivery"></div>
+    <h3>Get a ride with Uber or Lyft</h3>
+    <div id="rf-ride" class="stack" role="group" aria-label="Uber and Lyft rides"></div>
+    <h3>Optional job: drive for Uber or Lyft, or deliver food for Uber Eats. Your car drives itself.</h3>
+    <p id="rf-gig-info"></p>
+    <div id="rf-gig" class="stack" role="group" aria-label="Driving job"></div>
   </section>
 
   <section id="page-lifepulse" hidden>
@@ -480,6 +497,9 @@
     <h2 id="garage-title">Garage</h2>
     <p id="garage-info"></p>
     <button id="repair" class="big">Repair truck</button>
+    <h3>Your 1968 Corvette</h3>
+    <p id="rf-corvette-info"></p>
+    <div id="rf-corvette" class="stack" role="group" aria-label="Convert the Corvette"></div>
     <h3>Upgrades</h3>
     <div id="upgrades" class="stack"></div>
     <h3>Vehicle dealer</h3>
@@ -514,6 +534,7 @@
   <section id="page-office" hidden>
     <h2>Home Office</h2>
     <p id="office-info"></p>
+    <div id="office-cab" class="stack" role="group" aria-label="Get to work"></div>
     <p id="task-office-info" aria-live="polite">No task started.</p>
     <div id="task-office" class="stack"></div>
     <label for="office-search">Search jobs</label>
@@ -576,6 +597,18 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.26.0: the Gas Station and a cab to work</h3>
+    <p>New Gas Station screen: fill up or charge, buy beer, potato chips, a candy bar, cigarettes and a lighter, and play scratch-off lotto tickets: Lucky 7s for $2, Cash Blast for $5 and Millionaire Maker for $10, with a top prize of $1,000,000. All with real, uncompressed sounds. On the Home Office screen, Take a cab to work: a Yellow Cab honks at your door and drives you to work, and you walk in for the in-person bonus. The Yellow Cab is also one of the rides on the Food Delivery, Uber and Lyft screen.</p>
+    <h3>New in 2.25.1: real fight sounds and Brass Knuckles</h3>
+    <p>the Fighting and Combat tab sounds real and clear. Every punch, kick, block, knockout, the bell, the crowd and the arena background were made again from real recordings, uncompressed, so nothing sounds muffled, and the crowd reacts to a Combo Finisher. New Brass Knuckles in the combat gear: plus 6 on every punch, and every punch rings with metal.</p>
+    <h3>New in 2.25.0: electric vehicles and a marketplace</h3>
+    <p>New Electric Vehicles and Marketplace screen. Buy, drive and sell 8 electric vehicles: Tesla Model 3 and Model Y, Chevy Bolt EV, Nissan Leaf, Ford Mustang Mach-E, Ford F-150 Lightning, Hyundai Ioniq 5 and Rivian R1T, each with its own electric sound. Electric vehicles charge at a charging station for less than gas. In the Marketplace, sell what you own for extra cash: vehicles, extra homes, boats, bikes, furniture, mall and shop items, combat gear, and playroom and nursery things. Vehicles, homes and boats sell for 60 percent of their price, everything else for half. The 1968 Corvette that comes with a home now has its 427 V8, and you can convert it to electric on the Garage screen, step by step, and back again.</p>
+    <h3>New in 2.24.1: car sounds and a 1968 Corvette</h3>
+    <p>The Chevy Camaro, Cadillac DeVille, Dodge Viper, 1967 Chevy Impala and Chevy Nova each have their own real engine recording, and the Food Delivery, Uber and Lyft screen has its own background sound, all uncompressed. Buy a home and a navy blue 1968 Chevy Corvette Stingray comes with it, first in your Garage, with no engine: build its 427 V8 yourself in 12 steps on the Garage screen, then drive it.</p>
+    <h3>New in 2.24.0: food delivery, Uber and Lyft, and free cars</h3>
+    <p>Everyone has a Driver's License and a CDL, so the Driving School screen is gone. The boating and ship captain tests are still at the Marina. New Food Delivery, Uber and Lyft screen: order food from 12 delivery restaurants and it comes to your door; book an Uber or Lyft ride to work, home and other places; or take the optional job and drive for Uber or Lyft or deliver food for Uber Eats. No interview. Every trip drives itself: Take a trip to hear the whole drive, or Quick trip. Everyone also gets a Chevy Camaro, a Cadillac DeVille, a Dodge Viper, a 1967 Chevy Impala and a Chevy Nova in the garage, parked at home.</p>
+    <h3>New in 2.23.0: every drive drives itself</h3>
+    <p>There is no manual driving any more. Trips to work, home and other places, the driving school lessons and the CDL road test all drive themselves from start to destination. Your vehicle keeps to the right lane and the speed limit, stops at red lights, slows down for traffic, pulls in for fuel when the tank is low, and stops when you arrive. On the Drive screen tap Drive there to hear the whole drive, or Quick drive (it was Easy drive) to get there in a few seconds. The Faster, Slower, Brake, lane, Pass and Fuel stop buttons are gone.</p>
     <h3>New in 2.22.0: a different mall, and Christmas at the mall</h3>
     <p>Every one of the 160 mall stores now sells its own 40 products, 6,400 different products in all. Each store has its own specialty, said after its name. The new Touch and Tone Blind Living Store has 200 products only for blind and low vision people, from games and toys to talking gadgets, travel, braille, crafts and guide dog gear. On the Mall screen, Walk around the mall plays real mall sounds one at a time: the escalator, the fountain, the coffee shop, registers and shoppers. From November 20 to January 6 the mall is decorated for Christmas and Christmas carols play in the background: look at the decorations, visit Santa, give to the bell ringer and have a gift wrapped. Which song is playing says the song. Choose the holiday in the Holiday at the mall box on the Mall screen or in Settings: Automatic by the calendar, New Year's, Valentine's Day, St. Patrick's Day, Easter, Fourth of July, Halloween, Thanksgiving, Christmas, or no holiday. Each one has its own decorations, sounds, music and activity, like the Easter egg hunt, trick-or-treating or the fireworks. The carols and the new sounds are uncompressed WAV.</p>
     <h3>New in 2.21.2: Carol is now Amy</h3>
@@ -602,7 +635,7 @@
     <h3>New in 2.17.1</h3>
     <p>Drive to work or Drive home with one tap: every step is done for you, with its sounds. Engines now play in full, with nothing filtered out, and there are new real engine and animal recordings.</p>
     <h3>New in 2.17.0, Daily Life</h3>
-    <p>No more truck deliveries or CDL trucking. On the Drive screen, walk out to your vehicle, get in, start the engine, choose where to drive (work, home, the gym, the mall, the grocery store, the mechanic, church or the park), and drive yourself or take an easy drive. When you arrive, turn off the engine, get out and walk inside. Walk into work before your shift for a 10 percent in-person bonus.</p>
+    <p>No more truck deliveries or CDL trucking. On the Drive screen, walk out to your vehicle, get in, start the engine, choose where to drive (work, home, the gym, the mall, the grocery store, the mechanic, church or the park), and tap Drive there to hear the whole drive, or Quick drive to get there in a few seconds. Your car always drives itself. When you arrive, turn off the engine, get out and walk inside. Walk into work before your shift for a 10 percent in-person bonus.</p>
     <p>Mechanic: oil, tires, brakes, battery, air filter, washing and body work, done by the shop or by you, step by step, with a Mechanic Tool Set. Gym: treadmill, exercise bike, rowing machine, weights, punching bag and stretching. Kitchen: cook breakfast, lunch, dinner and snacks one step at a time, and plan today's menu. Home Office: set up a desk and computer, work from home if your job allows it, and apply for jobs online. New IT jobs and an Information Technology degree.</p>
     <p>On a keyboard, each step has a key, shown on its button: J to jack up the car, C to chop, Space to keep going at the gym. On a phone, tap the button for the right step. F2 says the time. Ctrl+O opens the Home Office. Ctrl+F searches for players.</p>
     <p>Settings: Screen reader mode on or off, captions for sighted players, alerts when a player comes online, and the game clock: real time or your own time. Shops: the YEAH! Store, Kitchen Corner, PC Planet, Auto Parts, Fresh Market Grocery and more products in every shop.</p>
@@ -616,27 +649,18 @@
        In jail, wait out your time, pay bail, or go to the Courthouse. Paying your tickets there clears your wanted level.
        To steal a car, step outside at home, or stop and get out on the road. Break in, then hotwire it.</p>
     <h3>Driving</h3>
-    <p>Pick a delivery on the Jobs screen. Your vehicle drives by itself at the speed you choose:
-       tap <b>Faster</b> or <b>Slower</b> to change it by 5 km/h, and <b>Brake</b> to stop.
-       Tap <b>Left lane</b> or <b>Right lane</b> to overtake.</p>
-    <p>The driving buttons are always in the same places, like a phone keypad:
-       top row Left lane, Faster, Right lane. Middle row Horn, Brake, Fuel stop.
-       Bottom row Ahead, Slower, Traffic. Below them are Plus 20, Minus 20, Pass vehicle and Get out,
+    <p>Your vehicle drives itself from where you are to where you are going. There is no manual driving.
+       It keeps to the right lane and the speed limit, stops at red lights, slows down for traffic ahead,
+       pulls in at a fuel station when the tank is low, and stops when you arrive.</p>
+    <p>The driving buttons are Ahead, Traffic and Horn, then Get out (when stopped),
        then the trip information buttons.</p>
-    <p>Stop for red traffic lights, or you are fined. Stop within about 80 metres of the light and it turns green after a few seconds.</p>
-    <p>Stay at or below the speed limit or speed cameras will fine you. Beeps mean a vehicle is
-       ahead in your lane: faster, higher beeps mean it is closer, and the phone buzzes when it
-       is very close. A knock in the left or right ear means a car is beside you there.</p>
-    <p>Fuel stations are on the right. Move to the right lane, slow to 40 or less, and tap
-       Fuel stop when you are told the station is here. At the end, stop in the depot bay to deliver.
-       Deliver on time for a 20 percent bonus.</p>
+    <p>Beeps mean a vehicle is ahead in your lane: faster, higher beeps mean it is closer.
+       A knock in the left or right ear means a car is beside you there.</p>
     <p>Sounds: the engine gets higher as you go faster and clunks when it changes gear. Clicking
        is your indicator. A hiss is the air brake. A ding means a sign is coming up. A flash and a
        high beep is a speeding fine. Three beeps mean low fuel. A rumble means a closed lane.
        Glugging is fuel going in. A tune plays when you deliver.</p>
-    <p>Sighted players can also swipe on the road: swipe up or down to change speed, left or right
-       to change lanes. With a keyboard, use the arrow keys, Space to brake, H horn, R fuel,
-       X to pass, O to get in or out, C for police, 1 to 7 for information and P to pause.</p>
+    <p>With a keyboard: H horn, O to get in or out when stopped, C for police, 1 to 7 for information and P to pause.</p>
     <h3>New in 2.10.0: College Degree Careers</h3>
     <p>Graduate from Open World College on the Classes screen to unlock two specialized career jobs on the Jobs screen for each major: Education unlocks Elementary School Teacher and Special Education Teacher; Business unlocks Staff Accountant and Marketing Manager; Nursing unlocks Registered Nurse and Emergency Room Nurse; Computer Science unlocks Software Developer and Accessibility Engineer; Criminal Justice unlocks Police Detective and Courtroom Legal Specialist. Every degree also makes every job shift pay 20 percent more.</p>
     <h3>New in 2.15.0: clear sound</h3>
@@ -645,7 +669,7 @@
     <p>Library: listen to free audiobooks read by people, from LibriVox. Choose from a bookshelf of 33 classics, or type any title or author and tap Search. Open a book, then tap a chapter. Play, pause, skip 30 seconds, change chapters, and resume your bookmark. The book keeps playing while you play, and every player keeps their own bookmarks. Needs the internet.</p>
     <p>Marina and Yacht Club: buy anything from a kayak to a superyacht and take it out for a work trip or for fun. Motorboats need a Boating License, and yachts and ships need a Ship Captain's License; both are written tests at the marina. Large boats dock at the yacht club.</p>
     <p>Arcade: buy tokens and play Sound Whack, Tone Memory, Stop the Climb and Skee-Ball, all by sound, with the screen showing what you hear. Use the four game buttons, or the keys 1, 2, 3 and Space on a keyboard. Trade tickets for prizes.</p>
-    <p>Driving School: the Driver's License and the CDL are written tests: 6 multiple-choice questions, get 4 right. No driving needed. Mall: a liquor store and a day spa, and every store has many more products.</p>
+    <p>Since 2.24.0 everyone has a Driver's License and a CDL. Mall: a liquor store and a day spa, and every store has many more products.</p>
     <h3>New in 2.13.0: Livestock Market</h3>
     <p>On the Store screen, the Willow Farm Livestock Market sells ten kinds of farm animals. Tap Hear to hear each one. If you have no farm yet, your first animal can come with a ready Starter Farm at Willow Farm for $2,500. Every farm animal has its own clear, full-quality recording.</p>
     <h3>New in 2.12.0: City Life</h3>
@@ -694,6 +718,10 @@
 <script src="more.js"></script>
 <script src="xmas_data.js"></script>
 <script src="xmas.js"></script>
+<script src="rides_data.js"></script>
+<script src="rides.js"></script>
+<script src="market.js"></script>
+<script src="gas.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

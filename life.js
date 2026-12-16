@@ -428,11 +428,13 @@ function combatState() {
   return data.combat;
 }
 
+// 2.25.1: real punch recordings; with Brass Knuckles on, the punch rings with metal.
+function fightPunch(delay) { sfx((combatState().gear || []).includes("brass_knuckles") ? "brass_punch" : "punch", delay); }
 function combatBonuses() {
   const c = combatState(), gear = c.gear || [];
   const belt = gear.includes("mma_belt") ? 8 : 0;
   return {
-    punch: belt + (gear.includes("boxing_gloves") ? 4 : 0),
+    punch: belt + (gear.includes("boxing_gloves") ? 4 : 0) + (gear.includes("brass_knuckles") ? 6 : 0),
     kick: belt + (gear.includes("shin_guards") ? 5 : 0),
     all: belt,
     blockMult: gear.includes("shin_guards") ? 0.15 : 0.25,
@@ -541,7 +543,7 @@ function combatMove(move) {
     }
     act.hp -= dmg;
     c.combo = (c.combo || 0) + 1;
-    sfx("whoosh"); sfx("punch", 80);
+    sfx("whoosh"); fightPunch(80);
     if (snd()) Sfx.buzz(40);
   } else if (move === "kick") {
     if (c.stamina < 22) return no("Not enough stamina for Heavy Kick! Tap Block & Recover.");
@@ -565,7 +567,7 @@ function combatMove(move) {
     const dmg = 38 + 6 * (lvl - 1) + b.all;
     act.hp -= dmg;
     notes.push(`Devastating Combo Finisher crashes in for ${dmg} damage!`);
-    sfx("whoosh"); sfx("heavy_hit", 90);
+    sfx("whoosh"); sfx("heavy_hit", 90); sfx("arena_cheer", 700);   // 2.25.1: the crowd reacts
     if (snd()) Sfx.buzz([120, 40, 120]);
   } else if (move === "block") {
     c.stamina = Math.min(100, c.stamina + 25);
@@ -580,7 +582,7 @@ function combatMove(move) {
       act.hp -= counter;
       c.combo = (c.combo || 0) + 1;
       notes.push(`Slick dodge! You evade completely and counter for ${counter} damage!`);
-      sfx("whoosh"); sfx("punch", 120);
+      sfx("whoosh"); fightPunch(120);
       if (snd()) Sfx.buzz(50);
     } else {
       c.stamina = Math.min(100, c.stamina + 10);
@@ -661,7 +663,7 @@ function trainGym() {
   if (c.stamina < 15) return no("Too tired to spar! Brew coffee or Rest & Heal first.");
   c.stamina -= 15;
   const leveled = applyCombatXp(20);
-  sfx("whoosh"); sfx("punch", 100);
+  sfx("whoosh"); fightPunch(100);
   if (leveled) sfx("fanfare", 350);
   return done(leveled
     ? `Workout paid off! LEVEL UP to Fighter Level ${c.level} (${c.max_hp} max HP)!`
@@ -694,7 +696,8 @@ function buyCombatGear(item) {
     c.max_hp += 25;
     c.hp = Math.min(c.max_hp, c.hp + 25);
   }
-  sfx("cash"); sfx("chime", 250);
+  sfx("cash");
+  if (item.id === "brass_knuckles") { sfx("brass_on", 500); sfx("brass_punch", 1300); } else sfx("chime", 250);
   return done(`Equipped ${item.name} for ${money(item.price)}! ${money(data.money)} cash left.`);
 }
 
@@ -1182,7 +1185,7 @@ function startLesson(it) {
   const stats = { top: t.top, accel: t.accel, lpk: t.lpk, tank: 160 };
   beginTrip(new Trip(job, stats, data.settings, it.id === "l3" ? 95 : 160));
   if (snd()) Sfx.startEngine("truck");
-  say(`Starting ${it.title}, ${it.km} km. You are in the right lane of the school yard. Speed limit 50. Tap Faster to start moving.`);
+  say(`Starting ${it.title}, ${it.km} km. The school truck drives itself. Listen to the road, and tap Ahead or Traffic to hear how it is going.`);
   return true;
 }
 
@@ -1247,16 +1250,16 @@ function answer(i) {
 function toggleCab() {
   if (!driving()) return;
   const t = trip;
-  if (!t.outside && t.speed >= 1) return no("Stop before getting out. Tap Brake.");
+  if (!t.outside && t.speed >= 1) return no("Wait until the car stops, at a red light or when you arrive, before you get out.");
   if (t.refuelling > 0) return no("Wait for the fuel to finish.");
   t.outside = !t.outside;
   sfx("cab_open"); if (t.outside) sfx("footstep", 500); sfx("cab_close", 850);
   if (!t.outside) sfx("seat_belt", 1500);
   if (t.outside) { t.walkX = -1; t.walkY = 0; Sfx.engineOff(); }
   refreshAll();
-  $(t.outside ? "w-in" : "c-faster").focus();
+  $(t.outside ? "w-in" : "c-ahead").focus();
   say(t.outside ? "You step outside beside the driver door. Use the walk buttons, or Get back in." 
-                : "You climb back in and close the door. Tap Faster to drive.");
+                : "You climb back in and close the door. The car drives on by itself.");
 }
 function walkAround(dx, dy) {
   if (!driving()) return;
@@ -1266,11 +1269,5 @@ function walkAround(dx, dy) {
     if (trip.walkX > 0) { sfx("grass_step", 0, pan); sfx("grass_step", 420, pan); }
     else { sfx("footstep", 0, pan); sfx("footstep", 380, pan); }
   }
-  say(msg);
-}
-function tryPass() {
-  if (!driving()) return;
-  const [d, ok, msg] = trip.passAhead();
-  if (snd()) { if (ok) Sfx.indicator(d); else Sfx.rumble(-0.5); }
   say(msg);
 }
