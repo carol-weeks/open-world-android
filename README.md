@@ -9,6 +9,7 @@ It is the Android version of [Open World](https://github.com/sona-groop/open-wor
 ## New in 2.22.0: a different mall, and Christmas at the mall
 
 - Every one of the 160 mall stores sells its own 40 products (6,400 different products), each store with its own specialty.
+- New Touch and Tone Blind Living Store: 200 products only for blind and low vision people (10 kinds, 20 each), none the same as Bright Path's 160.
 - Walk around the mall: real recordings of shoppers, the escalator, the fountain, the coffee shop, registers, heels and children.
 - Christmas at the mall from November 20 to January 6 (or always, or never, in Settings): decorations, Santa, the bell ringer, gift wrapping, and 11 Christmas carols by Kevin MacLeod (CC BY 4.0) in the background on the Mall screen.
 - The carols and all new sounds are uncompressed 44.1 kHz WAV.

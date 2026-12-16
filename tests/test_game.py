@@ -687,6 +687,7 @@ with sync_playwright() as p:
     check("old save: Carol becomes Amy", js("(() => { const d = { driver: 'x', friends: ['Carol', 'Sam'], spouse: 'Carol', friend_requests: { sent: ['Carol'], received: [] } }; renameBuiltInPlayers(d); return d.friends.join() === 'Amy,Sam' && d.spouse === 'Amy' && d.friend_requests.sent[0] === 'Amy'; })()"))
     # 2.22.0: 160 different stores, mall sounds and Christmas at the mall.
     check("160 stores, 40 different products each", js("(() => { const st = MW_NEW_MALL.filter(s => s.specialty); const n = new Set(st.flatMap(s => s.items.map(i => i.name.toLowerCase()))); return st.length === 160 && st.every(s => s.items.length === 40) && n.size === 6400; })()"))
+    check("Touch and Tone blind store has 200 products", js("(() => { const t = MALL_STORES.find(s => s.id === 'touchtone'); return !!t && t.items.length === 200 && new Set(t.items.map(i => i.name)).size === 200; })()"))
     js("data.settings.christmas = 'on'; data.money = 1000; refreshAll()")
     go("mall")
     xm = js("[...document.querySelectorAll('#mall-xmas button')].map(b => b.textContent).join('|')")

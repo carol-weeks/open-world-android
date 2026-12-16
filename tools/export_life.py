@@ -118,7 +118,7 @@ out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "mor
 with open(out, "w", encoding="utf-8") as f:
     f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
     f.write("// Open World 2.20.0 data, made from mall_world.py and world_more.py by tools/export_life.py. Do not edit by hand.\n")
-    stores = {"NEW_MALL": mwd.build_mall_stores() + [mwd.build_blind_store(), mwd.build_adult_store()],
+    stores = {"NEW_MALL": mwd.build_mall_stores() + [mwd.build_blind_store(), mwd.build_touch_tone_store(), mwd.build_adult_store()],
               "NEW_MAIN": mwd.build_main_street(), "COLORS": mwd.COLORS, "TOP_UP": mwd.TOP_UP,
               "DEPTS": {d[0]: [d[1], d[2], d[4], mwd._split(d[7])] for d in mwd.DEPARTMENTS},
               "STORE_PLACES": mwd.store_places()}
