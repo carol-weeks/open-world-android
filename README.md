@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.22.0: a different mall, and Christmas at the mall
+
+- Every one of the 160 mall stores sells its own 40 products (6,400 different products), each store with its own specialty.
+- Walk around the mall: real recordings of shoppers, the escalator, the fountain, the coffee shop, registers, heels and children.
+- Christmas at the mall from November 20 to January 6 (or always, or never, in Settings): decorations, Santa, the bell ringer, gift wrapping, and 11 Christmas carols by Kevin MacLeod (CC BY 4.0) in the background on the Mall screen.
+- The carols and all new sounds are uncompressed 44.1 kHz WAV.
+
 ## New in 2.21.2: Carol is now Amy
 
 - The built-in player Carol is now called Amy, at Josh's request. Saved friends, spouse and friend requests move over.

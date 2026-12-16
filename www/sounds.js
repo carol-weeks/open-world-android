@@ -97,6 +97,10 @@ window.Sfx = (() => {
     "dealer_horn", "dealer_lock", "music_box_wind", "newborn_cry", "paint_brush", "pg_bars", "pg_bounce", "pg_boy",
     "pg_broom", "pg_climb", "pg_girl", "pg_kick", "pg_kids", "pg_merry", "pg_park", "pg_seesaw", "pg_slide",
     "pg_trampoline", "register_beep", "school_bus", "shop_door", "vacuum",
+    // 2.22.0 mall sounds and Christmas at the mall (real recordings, uncompressed WAV)
+    "mall_baby_laugh", "mall_cafe", "mall_checkout", "mall_crowd", "mall_escalator", "mall_fountain", "mall_heels",
+    "mall_kids_laugh", "mall_registers", "mall_steps", "page_mall_xmas", "xmas_bell_ringer", "xmas_gift_open",
+    "xmas_santa", "xmas_santa_2", "xmas_sleigh_bells",
     // 2.17.0 daily life: gym, kitchen, home office, mechanic, car and stores
     "air_compressor", "car_door_in", "car_door_out", "cook_boil", "cook_bread", "cook_chop", "cook_chop_2", "cook_egg", "cook_fry", "cook_fry_2", "cook_kettle", "cook_mixer", "cook_oven", "cook_plate", "cook_saute", "cook_stove", "cook_timer", "engine_off", "gym_ambience", "gym_bike", "gym_breath", "gym_rower", "gym_treadmill", "gym_weights", "hood_close", "impact_wrench", "impact_wrench_2", "mall_arcade", "mouse_click", "mouse_double", "office_printer", "ratchet", "ratchet_big", "shop_chime", "store_scan", "store_supermarket", "typing_fast", "typing_slow"];
   const bufs = {};

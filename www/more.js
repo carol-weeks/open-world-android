@@ -56,7 +56,7 @@ refreshShops = function (key, stores, boxId) {
     }
     const dept = depts[di];
     syncButtons(box, [["alldepts", "Back to all departments", () => { shopDept[key] = -1; sfx("door_close"); refreshAll(); say("All departments."); }],
-      payWithItem(), ...stores.filter(s => s.kind === dept).map(s => [`s-${s.id}`, `${s.name} (${s.kind})`, () => {
+      payWithItem(), ...stores.filter(s => s.kind === dept).map(s => [`s-${s.id}`, `${s.name} (${s.kind}${s.specialty ? ", " + s.specialty : ""})`, () => {
         if (s.id === "velvetrose" && !data.adult_ok) { adultAsk = key; refreshAll(); return say("The Velvet Rose Adult Boutique is for adults 18 and older. Are you 18 or older?"); }
         shopOpen[key] = s.id; shopColor[s.id] = -1; sfx("shop_door"); refreshAll();
         const n = colorsFor(s).length;

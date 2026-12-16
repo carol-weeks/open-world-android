@@ -131,3 +131,15 @@ with open(out, "w", encoding="utf-8") as f:
         f.write(f"const WM_{n} = {json.dumps(plain(getattr(wmr, n)), ensure_ascii=False)};\n")
     f.write("const WM_VEHICLE_RGB = " + json.dumps([wmr.vehicle_rgb(i) for i in range(len(wmr.VEHICLES))]) + ";\n")
 print("wrote", out)
+
+# 2.22.0: Christmas at the mall and the mall walk
+import christmas as xm  # noqa: E402
+
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "xmas_data.js")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
+    f.write("// Open World 2.22.0 data, made from christmas.py by tools/export_life.py. Do not edit by hand.\n")
+    for n in ("CAROLS", "CAROL_ORDER", "SETTING_CHOICES", "DECORATIONS", "SANTA_PHOTO", "GIFT_WRAP", "SANTA_LINES",
+              "MALL_WALK", "MALL_WALK_XMAS"):
+        f.write(f"const XM_{n} = {json.dumps(plain(getattr(xm, n)), ensure_ascii=False)};\n")
+print("wrote", out)
