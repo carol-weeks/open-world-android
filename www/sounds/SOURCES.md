@@ -345,3 +345,13 @@ BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo
 - `page_combat` (a 30 second seamless loop): #3515 Crowd of 50-60 people and #2445 Boxing training.
 - Brass Knuckles: `brass_punch` and `brass_punch_2` are #2460 and #2467 with the metal clink of #0339 (Coin in cup);
   `brass_on` (slipping them on) is #0445 Keys in a hand.
+
+## 2.26.0: the Gas Station and the cab
+
+Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV:
+- `page_gas` (a 30 second seamless loop): #0524 Service station, with the game's `shop_door.wav` and `register_beep.wav`.
+- `gas_beer`: #1390 Bottle of beer opening. `gas_beer_2`: #0116 Can of soda opening (the tall can of beer).
+- `gas_chips`: #1433 Pack of chips manipulation. `gas_crunch`: #1430 Eating potato chips. `gas_candy`: #1220 Ball of paper (the wrapper).
+- `gas_cigs`: #2131 Cigarette ignition. `gas_lighter`: #0049 Lighter.
+- `gas_scratch`, `gas_scratch_2`: #0785 Paper (scratching the lotto ticket). `lotto_win`: #0479 Counter bell.
+- `taxi_horn`: #0260 Car horn 4. `taxi_door`: #0971 Car door 1.

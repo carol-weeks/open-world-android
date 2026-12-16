@@ -6,6 +6,11 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.26.0: the Gas Station and a cab to work
+
+- New Gas Station tab (Ctrl+G on the computer): fill up or charge, buy beer, potato chips, a candy bar, cigarettes and a lighter, and play scratch-off lotto tickets ($2, $5 and $10, top prize $1,000,000). Real, uncompressed sounds: the station, a beer bottle opening, the chip bag and the crunch, the candy wrapper, the lighter and the scratch.
+- Take a cab to work from the Home Office tab: a Yellow Cab honks at your door and drives you to work, and the in-person bonus counts. The Yellow Cab is also one of the rides on the Food Delivery, Uber and Lyft tab.
+
 ## New in 2.25.1: real fight sounds and Brass Knuckles
 
 - The Fighting and Combat sounds were made again from real recordings (punches, kicks, blocks, a knockout with a body fall, the boxing bell, the crowd and the arena background), uncompressed, so nothing sounds muffled. The crowd reacts to a Combo Finisher.

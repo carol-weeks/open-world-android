@@ -30,3 +30,11 @@ with open(out, "a", encoding="utf-8") as f:
     for n in ["EVS", "CHARGE_PRICE", "SELL_BIG", "SELL_SMALL", "STARTER_VALUE"]:
         f.write(f"const MK_{n} = {json.dumps(getattr(mk, n), ensure_ascii=False)};\n")
 print("added the market lists")
+
+# 2.26.0: the Gas Station, from gas_station.py.
+import gas_station as gs  # noqa: E402
+
+with open(out, "a", encoding="utf-8") as f:
+    for n in ["ITEMS", "TICKETS"]:
+        f.write(f"const GS_{n} = {json.dumps(getattr(gs, n), ensure_ascii=False)};\n")
+print("added the gas station lists")

@@ -171,10 +171,16 @@ function rfOrderFood(itemIdx) {
 
 // ---------------------------------------------------------------- Uber and Lyft rides
 const ridePrice = (r, km) => Math.round(Math.max(RF_MIN_FARE, r.base + r.per_km * km) * 100) / 100;
-function bookRide() {
+function bookRide() { return rideTo(RF_RIDE_OPTIONS[rfRide], DAILY_DESTINATIONS[rfDest][0]); }
+// 2.26.0: Take a cab to work, from the Home Office screen.
+function officeCab() {
+  if (!data.employment.hired) return no("You do not have a job yet. Apply for one below.");
+  return rideTo(RF_RIDE_OPTIONS.find(r => r.id === "cab"), "work");
+}
+function rideTo(r, dest) {
   if (trip) return no("You are driving. End the drive first.");
   if (!notHandcuffed()) return false;
-  const r = RF_RIDE_OPTIONS[rfRide], dest = DAILY_DESTINATIONS[rfDest][0], name = placeName(dest);
+  const name = placeName(dest);
   const c = daily().commute, km = DAILY_COMMUTE_KM[dest] || 3;
   if (dest === c.place) return no(`You are already at ${name}.`);
   if (dest === "work" && !data.employment.hired) return no("You do not have a job yet. Get hired on the Jobs screen first.");
@@ -183,11 +189,13 @@ function bookRide() {
   if (data.money < price) return no(`A ${r.name} ride to ${name} costs ${rfCents(price)}. You do not have enough money.`);
   data.money -= price;
   ensureRides(data).rides += 1;
-  sfx("car_door_out"); sfx("seat_belt", 1800);
+  if (r.id === "cab") { sfx("taxi_horn"); sfx("taxi_door", 1200); sfx("seat_belt", 2600); }
+  else { sfx("car_door_out"); sfx("seat_belt", 1800); }
   done(`You book a ${r.name} ride to ${name}, ${km.toFixed(1)} km, for ${rfCents(price)}. Your driver pulls up. ` +
        "You get in the back and buckle up. The car drives you there.");
   setTimeout(() => {
     c.place = dest; c.stage = "inside";
+    if (dest === "work") c.at_work_day = todayStr();     // the in-person bonus counts, like after driving
     sfx("car_door_in"); sfx("footstep", 900); sfx("footstep_2", 1350); sfx("door_open", 1900);
     done(`You arrive at ${name}, thank your driver, get out and walk inside. Rate them 5 stars!`);
   }, window.RF_WAIT_MS === undefined ? 7000 : window.RF_WAIT_MS);
@@ -287,4 +295,10 @@ function refreshDelivery() {
     ["quick", "Quick trip, there in a few seconds", () => startGig(true)],
   ]);
 }
-refreshAll = (orig => function () { orig(); if (data) refreshDelivery(); })(refreshAll);
+refreshAll = (orig => function () {
+  orig();
+  if (!data) return;
+  refreshDelivery();
+  if ($("office-cab")) syncButtons($("office-cab"), [["cab", "Take a cab to work", officeCab,
+    "A taxi picks you up at home and drives you to work, so you can work your shift on site"]]);
+})(refreshAll);

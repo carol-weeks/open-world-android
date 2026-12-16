@@ -259,6 +259,23 @@ with sync_playwright() as p:
     check("brass knuckles add 6 to punches", js("combatBonuses().punch") == p0 + 6 and "Brass Knuckles" in status(), status())
     check("brass knuckle sounds are there", js("""async () => (await Promise.all(['brass_on', 'brass_punch', 'brass_punch_2', 'punch_6', 'kick_3', 'heavy_hit_2']
         .map(async f => (await fetch(`sounds/${f}.wav`)).ok))).every(Boolean)"""))
+    # 2.26.0: the Gas Station and a cab to work.
+    js("window.RF_WAIT_MS = 50; data.money = 1000; refreshAll()")
+    go("gas")
+    check("gas station screen", pg.is_visible("#page-gas") and "Lotto" in pg.inner_text("#page-gas") and js("DAILY_TAB_SCENES.gas[0]") == "page_gas")
+    d0 = js("data.inventory.drinks"); key("gas-store", "g-beer6")
+    check("buy a six-pack", js("data.inventory.drinks") == d0 + 6, status())
+    for g in ("g-chips", "g-candy", "g-cigs", "g-lighter"):
+        m = js("data.money"); key("gas-store", g)
+        check("buy " + g, js("data.money") < m, status())
+    n0 = js("data.gas_station.tickets"); key("gas-lotto", "t-millionaire"); pg.wait_for_timeout(200)
+    check("scratch a lotto ticket", js("data.gas_station.tickets") == n0 + 1 and "scratch the Millionaire Maker" in status(), status())
+    check("tickets pay back about half", js("GS_TICKETS.every(t => { const b = t.prizes.reduce((a, [p, c]) => a + p * c, 0) / t.price; return b > 0.45 && b < 0.8; })"))
+    js("data.home.inside = false; data.home.locked = true; daily().commute.place = 'home'; daily().commute.stage = 'inside'; data.employment.hired = true; refreshAll()")
+    go("office"); m = js("data.money"); key("office-cab", "cab"); pg.wait_for_timeout(300)
+    check("cab to work", js("daily().commute.place") == "work" and js("daily().commute.at_work_day") and js("data.money") < m, status())
+    check("tab backgrounds are on the sound list", js("['page_delivery', 'page_market', 'page_gas'].every(n => Sfx.NAMES ? Sfx.NAMES.includes(n) : true)"))
+    js("window.RF_WAIT_MS = undefined")
     check("cannot sell the home you live in", pg.locator(f'#mk-sell [data-key="s-home:{js("data.home.active")}"]').count() == 0)
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
@@ -304,12 +321,12 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()")
-    for _ in range(20):    # 2.25.1: 414 sounds, some of them long mall scenes
+    for _ in range(20):    # 2.26.0: 429 sounds, some of them long mall scenes
         pg.wait_for_timeout(500)
         got, _of, total = js("Sfx.loaded()").split(" ")
         if got == total:
             break
-    check("all sounds load", js("Sfx.loaded()") == "414 of 414", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "429 of 429", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")
