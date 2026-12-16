@@ -21,6 +21,24 @@ rm -f $D/resources/default_app.asar
 cp ../LICENSE $D/LICENSE-OPEN-WORLD.txt
 cp -r app $D/resources/app
 cp -r ../www $D/resources/app/www
+# 2.22.0: Windows gets every background song as an uncompressed WAV, taken from the desktop game
+# (sona-groop/open-world cloned next to this repo). Phones keep the Ogg copies (GitHub size limits).
+DESKTOP=${OPEN_WORLD_DESKTOP:-../../open-world}
+if [ -d "$DESKTOP/sounds/music" ]; then
+  wavs=""
+  for f in $D/resources/app/www/sounds/music/*.ogg; do
+    slug=$(basename "$f" .ogg)
+    if [ -f "$DESKTOP/sounds/music/$slug.wav" ]; then
+      cp "$DESKTOP/sounds/music/$slug.wav" $D/resources/app/www/sounds/music/
+      rm "$f"
+      wavs="$wavs\"$slug\","
+    fi
+  done
+  echo "for (const s of [$wavs]) MUSIC_EXT[s] = \"wav\";   // added by windows/build.sh" >> $D/resources/app/www/family.js
+  echo "Uncompressed songs from $DESKTOP: $(ls $D/resources/app/www/sounds/music/*.wav | wc -l) WAV, $(ls $D/resources/app/www/sounds/music/*.ogg 2>/dev/null | wc -l) Ogg left"
+else
+  echo "No desktop game at $DESKTOP: the background songs stay Ogg."
+fi
 magick ../www/icon-512.png -define icon:auto-resize=256,64,48,32,16 $D/resources/app/icon.ico
 (cd build && zip -qr9 OpenWorld-Windows.zip OpenWorld)
 makensis -V2 -DSRC=build/OpenWorld -DOUT=build/OpenWorld-Setup.exe -DVERSION=$VERSION -NOCD installer.nsi
