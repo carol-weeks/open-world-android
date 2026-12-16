@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.23.0: every drive drives itself
+
+- There is no manual driving any more. Trips to work, home and other places and the driving school lessons all drive themselves from start to destination.
+- Your vehicle keeps to the right lane and the speed limit, stops at red lights, slows down for traffic ahead, pulls in for fuel when the tank is low, and stops when you arrive.
+- On the Drive screen tap Drive there to hear the whole drive, or Quick drive (it was Easy drive) to get there in a few seconds.
+- The Faster, Slower, Plus 20, Minus 20, Brake, Left lane, Right lane, Pass vehicle and Fuel stop buttons are gone. Ahead, Traffic, Horn and Get out stay.
+
 ## New in 2.22.0: a different mall, and Christmas at the mall
 
 - Every one of the 160 mall stores sells its own 40 products (6,400 different products), each store with its own specialty.

@@ -158,9 +158,12 @@ with sync_playwright() as p:
     go("jobs"); take_job()
     check("job starts", js("!!trip") and pg.is_visible("#controls"), status())
     pg.wait_for_timeout(500)
-    for c in ["c-faster", "c-fast20", "c-ahead", "c-traffic", "c-horn", "i-speed", "i-law", "i-dest", "c-pass", "c-slow20", "c-slower", "c-brake"]:
+    # 2.23.0: no manual driving buttons; the car drives itself.
+    check("no manual driving buttons", all(pg.locator("#" + c).count() == 0 for c in
+          ["c-faster", "c-fast20", "c-slow20", "c-slower", "c-brake", "c-left", "c-right", "c-pass", "c-fuel"]))
+    for c in ["c-ahead", "c-traffic", "c-horn", "i-speed", "i-law", "i-dest"]:
         pg.click("#" + c)
-    pg.wait_for_function("trip.speed < 0.5")
+    js("trip.target = 0; trip.speed = 0")
     pg.click("#c-out")
     check("get out", js("trip.outside") and pg.is_visible("#walk-controls") and not pg.is_visible("#controls"))
     pg.click("#w-forward"); check("walk", "Front left" in status(), status())
@@ -179,6 +182,13 @@ with sync_playwright() as p:
             if js(f"data.school.lessons.includes('{lesson}')"):
                 break
         check("school " + lesson, js(f"data.school.lessons.includes('{lesson}')"), status())
+    # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
+    js("data.home.inside = false; data.home.locked = true; daily().commute.place = 'home'; daily().commute.stage = 'running'; destPick = 2; data.fuel = 60; trip = null")
+    js("startCommute(false)")
+    alone = js("""(() => { const t = trip; let n = 0, fines = 0, crashes = 0;
+        while (trip === t && t && n++ < 60000) { const ev = []; t.update(0.05, ev); fines = t.fines; crashes = t.crashes; handleEvents(ev); }
+        return [trip === null, fines, crashes, daily().commute.place]; })()""")
+    check("the car drives itself to the gym", alone == [True, 0, 0, "gym"], str(alone))
     check("no CDL lessons or delivery jobs left", not js("SCHOOL_LESSONS.some(l => l.id === 'cdl' || l.id === 'written')")
           and not js("EMPLOYMENT_ROLES.some(r => r.id === 'freight' || r.id === 'courier')"))
 

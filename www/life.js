@@ -1182,7 +1182,7 @@ function startLesson(it) {
   const stats = { top: t.top, accel: t.accel, lpk: t.lpk, tank: 160 };
   beginTrip(new Trip(job, stats, data.settings, it.id === "l3" ? 95 : 160));
   if (snd()) Sfx.startEngine("truck");
-  say(`Starting ${it.title}, ${it.km} km. You are in the right lane of the school yard. Speed limit 50. Tap Faster to start moving.`);
+  say(`Starting ${it.title}, ${it.km} km. The school truck drives itself. Listen to the road, and tap Ahead or Traffic to hear how it is going.`);
   return true;
 }
 
@@ -1247,16 +1247,16 @@ function answer(i) {
 function toggleCab() {
   if (!driving()) return;
   const t = trip;
-  if (!t.outside && t.speed >= 1) return no("Stop before getting out. Tap Brake.");
+  if (!t.outside && t.speed >= 1) return no("Wait until the car stops, at a red light or when you arrive, before you get out.");
   if (t.refuelling > 0) return no("Wait for the fuel to finish.");
   t.outside = !t.outside;
   sfx("cab_open"); if (t.outside) sfx("footstep", 500); sfx("cab_close", 850);
   if (!t.outside) sfx("seat_belt", 1500);
   if (t.outside) { t.walkX = -1; t.walkY = 0; Sfx.engineOff(); }
   refreshAll();
-  $(t.outside ? "w-in" : "c-faster").focus();
+  $(t.outside ? "w-in" : "c-ahead").focus();
   say(t.outside ? "You step outside beside the driver door. Use the walk buttons, or Get back in." 
-                : "You climb back in and close the door. Tap Faster to drive.");
+                : "You climb back in and close the door. The car drives on by itself.");
 }
 function walkAround(dx, dy) {
   if (!driving()) return;
@@ -1266,11 +1266,5 @@ function walkAround(dx, dy) {
     if (trip.walkX > 0) { sfx("grass_step", 0, pan); sfx("grass_step", 420, pan); }
     else { sfx("footstep", 0, pan); sfx("footstep", 380, pan); }
   }
-  say(msg);
-}
-function tryPass() {
-  if (!driving()) return;
-  const [d, ok, msg] = trip.passAhead();
-  if (snd()) { if (ok) Sfx.indicator(d); else Sfx.rumble(-0.5); }
   say(msg);
 }

@@ -198,7 +198,7 @@ function beginTrip(t) {
   keepAwake(true);
   show("drive", false);
   refreshAll();
-  $("c-faster").focus();
+  $("c-ahead").focus();
 }
 function endTrip() {
   trip = null; paused = false;
@@ -408,7 +408,6 @@ const CHECKS = [
   ["sounds", "Sound effects: on or off", "Every sound effect, background sound and traffic beep"],
   ["engine", "Engine sound", ""],
   ["vibrate", "Vibration", "Buzz for crashes, close traffic and warnings"],
-  ["autobrake", "Auto brake assist", "The truck slows down for traffic ahead by itself"],
   ["chatty", "Speak road signs and stops", ""],
   ["large", "Large text", ""],
   ["contrast", "High contrast", "Yellow on black"],
@@ -452,34 +451,8 @@ function applyLook() {
 }
 
 // ---------------------------------------------------------------- driving controls
-function changeSpeed(step) {
-  if (!atWheel()) return;
-  const top = trip.topSpeed();
-  const nv = Math.max(0, Math.min(top, Math.round((trip.target + step) / 5) * 5));
-  if (nv === trip.target && step > 0) return say(`Top speed ${top}.`);
-  trip.target = nv;
-  const lim = trip.limitAt(trip.pos);
-  const warn = nv > lim + 2 ? ` Over the limit of ${lim}!` : "";
-  say(nv ? `${nv}.${warn}` : "Stopping.");
-  if (snd()) Sfx.speedClick(nv);
-}
-
-function brake() {
-  if (!atWheel()) return;
-  trip.target = 0;
-  if (snd()) { Sfx.airBrake(); if (trip.speed > 60) Sfx.play("skid", 0, 0.55); }
-  if (trip.speed > 60 && trip.job.fragile) {
-    trip.damageCargo = Math.min(100, trip.damageCargo + 4);
-    say("Hard braking! The fragile cargo shifted.");
-  } else say("Braking to a stop.");
-}
-
-function laneChange(d) {
-  if (!atWheel()) return;
-  const [ok, msg] = trip.changeLane(d);
-  if (snd()) { if (ok) Sfx.indicator(d); else Sfx.rumble(d); }
-  say(msg);
-}
+// 2.23.0: there is no manual driving. The car drives itself (see Trip.autopilot in logic.js).
+function selfDriving() { say("Your car drives itself to where you are going. Press 1 for speed, 3 for distance, 6 for what is ahead, or P to pause."); }
 
 function horn() {
   if (!atWheel()) return;
@@ -499,8 +472,9 @@ function horn() {
   }
 }
 
+// Called when the self-driving car pulls in at a fuel station.
 function refuel() {
-  if (!atWheel()) return;
+  if (!trip) return;
   const [ok, msg] = trip.canRefuel();
   if (!ok) { if (snd()) Sfx.error(); return say(msg); }
   const need = trip.stats.tank - trip.fuel;
@@ -665,7 +639,8 @@ function handleEvents(events) {
       if (s.chatty || kind !== "ahead") { if (s.sounds) Sfx.ding(); say(text, kind !== "ahead"); }
     }
     else if (kind === "missed") say(text);
-    else if (kind === "refuelled") { if (s.sounds) Sfx.chime(); say(`Tank full: ${Math.round(trip.fuel)} litres. Back on the road. Tap Faster to set your speed.`); }
+    else if (kind === "auto_refuel") refuel();
+    else if (kind === "refuelled") { if (s.sounds) Sfx.chime(); say(`Tank full: ${Math.round(trip.fuel)} litres. Back on the road.`); }
     else if (kind === "empty") outOfFuel();
     else if (kind === "arrived") { finishTrip(); return; }
   }
@@ -901,13 +876,7 @@ function setupInput() {
   document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.page)));
   document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => show(b.dataset.goto)));
   const on = (id, fn) => $(id).addEventListener("click", () => { Sfx.unlock(); fn(); });
-  on("c-left", () => laneChange(-1));
-  on("c-right", () => laneChange(1));
-  on("c-faster", () => changeSpeed(5));
-  on("c-slower", () => changeSpeed(-5));
-  on("c-brake", brake);
   on("c-horn", horn);
-  on("c-fuel", refuel);
   on("c-ahead", () => info(infoNext));
   on("c-traffic", () => info(infoTraffic));
   on("i-speed", () => info(infoSpeed));
@@ -917,9 +886,6 @@ function setupInput() {
   on("i-money", () => info(infoMoney));
   on("i-pause", togglePause);
   on("i-abandon", abandon);
-  on("c-fast20", () => changeSpeed(20));
-  on("c-slow20", () => changeSpeed(-20));
-  on("c-pass", tryPass);
   on("c-out", toggleCab);
   on("i-law", () => say(infoLaw()));
   on("i-dest", () => info(() => `${trip.job.school ? "Lesson: " : ""}${trip.job.cargo} to ${trip.job.to}, ${trip.job.km} km. Pays ${money(trip.job.pay)}.`));
@@ -962,8 +928,7 @@ function setupInput() {
     const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
     if (Date.now() - st > 800) return;
     Sfx.unlock();
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) laneChange(dx < 0 ? -1 : 1);
-    else if (Math.abs(dy) > 40) changeSpeed(dy < 0 ? 10 : -10);
+    if (Math.abs(dx) > 40 || Math.abs(dy) > 40) selfDriving();
   });
 
   // Hardware keyboard (for example a Bluetooth keyboard).
@@ -980,11 +945,10 @@ function setupInput() {
     // Enter and Space press the focused button, as TalkBack users expect.
     if (key === " " && e.target && e.target.tagName === "BUTTON") return;
     const map = {
-      o: toggleCab, x: tryPass, c: () => say(infoLaw()), n: readTexts, k: doSmoke, b: doDrink,
-      ArrowUp: () => changeSpeed(5), ArrowDown: () => changeSpeed(-5),
-      PageUp: () => changeSpeed(20), PageDown: () => changeSpeed(-20),
-      ArrowLeft: () => laneChange(-1), ArrowRight: () => laneChange(1),
-      " ": brake, h: horn, r: refuel, p: togglePause, Escape: togglePause,
+      o: toggleCab, c: () => say(infoLaw()), n: readTexts, k: doSmoke, b: doDrink,
+      ArrowUp: selfDriving, ArrowDown: selfDriving, PageUp: selfDriving, PageDown: selfDriving,
+      ArrowLeft: selfDriving, ArrowRight: selfDriving, x: selfDriving, r: selfDriving,
+      " ": selfDriving, h: horn, p: togglePause, Escape: togglePause,
       "1": () => info(infoSpeed), "2": () => info(infoFuel), "3": () => info(infoLeft),
       "4": () => info(infoTraffic), "5": () => info(infoTime), "6": () => info(infoNext),
       "7": () => info(infoMoney),
