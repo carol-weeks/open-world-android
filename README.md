@@ -6,6 +6,10 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.29.4: work at the Vape Shop
+
+- The Vape Shop screen has its own work section: get hired as a Sales Associate or Manager, then work a shift step by step (unlock, check IDs, help customers, ring up sales, restock, count the register).
+
 ## New in 2.29.3: Aqua Sona, water filtration
 
 - Aqua Sona is now a water filtration company: Remote Water System Technician, Water Filtration Installer and Water Filtration Service Technician.

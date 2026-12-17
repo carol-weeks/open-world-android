@@ -334,6 +334,20 @@ with sync_playwright() as p:
     for i in range(7):
         key("task-cleaning", f"st-{i}")
     check("Sona Cleaning shift paid", js("data.employment.shifts") == sh + 2, status())
+    # 2.29.4: work at the Vape Shop right on its own screen.
+    js("window._empBefore = JSON.parse(JSON.stringify(data.employment))")
+    go("vape")
+    check("Vape Shop has a work section", "Work at the Vape Shop" in pg.inner_text("#page-vape")
+          and js("SJ_VAPE_ROLES.length") == 2)
+    key("vape-work", "hire-vape_associate"); answer_quiz([True, True, True, True])
+    check("hired at The Vape Shop", js("data.employment.employer") == "The Vape Shop" and "Your job" in pg.inner_text("#vape-work"), status())
+    vs = js("data.employment.shifts")
+    key("vape-work", "shift")
+    check("Vape Shop shift starts", js("task && task.page") == "vape", status())
+    for i in range(7):
+        key("task-vape", f"st-{i}")
+    check("Vape Shop shift paid", js("data.employment.shifts") == vs + 1 and js("task") is None and "earned" in status(), status())
+    js("data.employment = window._empBefore; save(); refreshAll()")
     go("home"); pg.keyboard.press("Control+u")
     check("Ctrl+U opens the cleaning screen", pg.is_visible("#page-cleaning"))
     js("data.life.energy = 100; daily().home_office = false; daily().computer_on = false; daily().wfh_shifts = 0; refreshAll()")   # leave things as later tests expect
