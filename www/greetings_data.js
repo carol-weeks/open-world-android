@@ -40,6 +40,16 @@ const OW_GREETINGS = {
   "Pods, juice and big fluffy clouds. Please do not set off the smoke alarm, it has feelings too.",
   "Cool Mint, Blue Razz, Cotton Candy. Smells like a candy store in here, but nobody is allowed to eat the merchandise."
  ],
+ "coffee": [
+  "Welcome to coffee row! Six shops, one of you, and a punch card for every one.",
+  "Latte, cold brew or tea? Pick one. Your heart rate will pick the next one.",
+  "Smells like fresh beans in here. Find a comfy chair before the students take them all."
+ ],
+ "fleamarket": [
+  "Welcome to the flea market! One person's old toaster is another person's treasure.",
+  "Make an offer! The worst they can say is no, and then you buy it anyway.",
+  "Antiques are one of a kind. So are you, but you are not for sale."
+ ],
  "mechanic": [
   "Welcome to the mechanic. That noise your car makes? We've heard worse.",
   "Pop the hood and say ahh.",
@@ -231,4 +241,4 @@ const OW_GREETINGS = {
   "Welcome to help. Even the best drivers read the manual sometimes."
  ]
 };
-const OW_GREETINGS_RECORDED = {"drive": [false, false, false], "jobs": [false, false, false], "workday": [false, false, false], "garage": [false, false, false], "dealership": [false, false, false], "market": [false, false, false], "gas": [false, false, false], "vape": [false, false, false], "mechanic": [false, false, false], "delivery": [false, false, false], "home": [false, false, false], "office": [false, false, false], "kitchen": [false, false, false], "gym": [false, false, false], "store": [false, false, false], "mall": [false, false, false], "combat": [false, false, false], "friends": [false, false, false], "notifications": [false, false, false], "streak": [false, false, false], "pregnancy": [false, false, false], "build": [false, false, false], "pets": [false, false, false], "classes": [false, false, false], "journal": [false, false, false], "lifepulse": [false, false, false], "family": [false, false, false], "children": [false, false, false], "daycare": [false, false, false], "playground": [false, false, false], "church": [false, false, false], "town": [false, false, false], "blindschool": [false, false, false], "restaurants": [false, false, false], "travel": [false, false, false], "fun": [false, false, false], "library": [false, false, false], "marina": [false, false, false], "arcade": [false, false, false], "jail": [false, false, false], "court": [false, false, false], "bank": [false, false, false], "map": [false, false, false], "stats": [false, false, false], "settings": [false, false, false], "help": [false, false, false]};
+const OW_GREETINGS_RECORDED = {"drive": [false, false, false], "jobs": [false, false, false], "workday": [false, false, false], "garage": [false, false, false], "dealership": [false, false, false], "market": [false, false, false], "gas": [false, false, false], "vape": [false, false, false], "coffee": [false, false, false], "fleamarket": [false, false, false], "mechanic": [false, false, false], "delivery": [false, false, false], "home": [false, false, false], "office": [false, false, false], "kitchen": [false, false, false], "gym": [false, false, false], "store": [false, false, false], "mall": [false, false, false], "combat": [false, false, false], "friends": [false, false, false], "notifications": [false, false, false], "streak": [false, false, false], "pregnancy": [false, false, false], "build": [false, false, false], "pets": [false, false, false], "classes": [false, false, false], "journal": [false, false, false], "lifepulse": [false, false, false], "family": [false, false, false], "children": [false, false, false], "daycare": [false, false, false], "playground": [false, false, false], "church": [false, false, false], "town": [false, false, false], "blindschool": [false, false, false], "restaurants": [false, false, false], "travel": [false, false, false], "fun": [false, false, false], "library": [false, false, false], "marina": [false, false, false], "arcade": [false, false, false], "jail": [false, false, false], "court": [false, false, false], "bank": [false, false, false], "map": [false, false, false], "stats": [false, false, false], "settings": [false, false, false], "help": [false, false, false]};

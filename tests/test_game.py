@@ -297,6 +297,43 @@ with sync_playwright() as p:
     check("home button says vape", "Have a vape" in pg.inner_text("#home-actions"), pg.inner_text("#home-actions")[:300])
     go("vape"); key("vape-shelf", "toggle"); js("doSmoke()")
     check("back to cigarettes", js("data.inventory.smokes") == s0 - 1 and not js("vaping()"), status())
+    # 2.28.0: Little Kettle Cafe on the Kitchen screen, the Coffee Shops and the Flea Markets and Antique Stores.
+    cash0 = js("data.money = 5000; data.city_life.pay_with = 'cash'; data.money")
+    go("kitchen")
+    key("cafe-list", "next")
+    check("cafe customer", js("!!data.cafe.order") and "would like" in status(), status())
+    key("cafe-list", "make")
+    check("cafe order starts", js("task && task.page") == "kitchen" and pg.locator("#task-kitchen button").count() >= 2, status())
+    pg.keyboard.press("Tab")
+    js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
+    check("cafe order served", js("data.cafe.served") == 1 and js("data.cafe.stars") == 3 and js("data.money") > cash0
+          and "stars" in status(), status())
+    key("cafe-list", "next"); key("cafe-list", "make")
+    js("taskPress('__wrong__')")
+    js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
+    check("a mistake costs a star", js("data.cafe.stars") == 5, status())
+    key("cafe-upgrades", "u-espresso")
+    check("cafe espresso machine", js("data.cafe.upgrades.includes('espresso')") and "latte" in pg.inner_text("#cafe-info"), status())
+    go("coffee")
+    check("coffee shops screen", pg.is_visible("#page-coffee") and pg.locator("#coffee-shops button").count() == 6)
+    key("coffee-shops", "s-night_owl")
+    c0 = js("data.money")
+    key("coffee-menu", "i-night_owl-0")
+    check("order coffee", "Night Owl Midnight Blend" in status() and js("data.money") < c0
+          and js("data.coffee_shops.punch.night_owl") == 1, status())
+    go("fleamarket")
+    check("markets screen", pg.is_visible("#page-fleamarket") and pg.locator("#flea-markets button").count() == 5
+          and pg.locator("#flea-vendors button").count() == 6)
+    key("flea-markets", "m-grandfather_oak"); key("flea-vendors", "v-grandfather_oakparlor")
+    key("flea-items", "offer-grandfather_oak-parlor-0")
+    check("make an offer", "agrees" in status() and "your deal" in pg.inner_text("#flea-items"), status())
+    key("flea-items", "buy-grandfather_oak-parlor-0")
+    check("buy an antique", "delivered to your home" in status() and
+          pg.locator('#flea-items [data-key="sold-grandfather_oak-parlor-0"]').count() == 1, status())
+    key("flea-markets", "m-riverside"); key("flea-vendors", "v-riversidebargain_barrel")
+    key("flea-items", "offer-riverside-bargain_barrel-0")
+    check("firm prices", "firm" in status(), status())
+    check("market items match the Linux game", js("CM_MARKETS.reduce((a, m) => a + m.vendors.reduce((b, v) => b + v.items.length, 0), 0)") == 192)
     check("cannot sell the home you live in", pg.locator(f'#mk-sell [data-key="s-home:{js("data.home.active")}"]').count() == 0)
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.

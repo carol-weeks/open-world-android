@@ -124,12 +124,12 @@ function startTask(page, title, steps, onDone, intro = "") {
 function taskPress(key) {
   if (!task) return false;
   const t = task, s = t.steps[t.pos];
-  if (key !== s.key) { sfx("menu_click"); say(`Not that one. ${s.prompt}`); return true; }
+  if (key !== s.key) { t.misses = (t.misses || 0) + 1; sfx("menu_click"); say(`Not that one. ${s.prompt}`); return true; }
   sfx(s.sound);
   t.pos += 1;
   if (t.pos < t.steps.length) { refreshTaskBox(); say(`${s.done} ${taskPrompt(t)}`); return true; }
   task = null;
-  const msg = t.onDone();
+  const msg = t.onDone(t);
   refreshTaskBox(t.page);
   done(`${s.done} ${msg}`);
   return true;
