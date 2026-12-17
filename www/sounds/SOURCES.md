@@ -359,7 +359,8 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 ## 2.27.0: the Vape Shop
 
 There is no free recording of a vape, so the vape sounds are mixed from real recordings from
-BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV:
+BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 48000 Hz 24-bit stereo WAV, the full quality
+of the original recordings (since 2.27.1; the computer game plays 24-bit sounds since 2.27.1):
 - `vape_hit`: the coil sizzle while you pull is #1486 Air leak (filtered high), with the soft crackle of
   #2132 Cigarette 1, then the long exhale of #1405 Sigh by the mouth.
-- `page_vape` (30 seconds): the game's `page_store.wav` with three people taking vape hits around the shop.
+- `page_vape` (a 30 second seamless loop): #2561 Coffee shop at the Capucins, with three people taking vape hits.
