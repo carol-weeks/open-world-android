@@ -6,6 +6,14 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.28.0: a cafe game, coffee shops, flea markets and antique stores
+
+- Little Kettle Cafe on the Kitchen screen: run your own cafe counter. Take the next customer, make the order one step at a time (tap each step, or press its key), and hand it over (H). Careful work earns 3 stars and the biggest tips. Your cafe levels up every 10 customers.
+- Buy cafe machines that add lattes, hot cocoa, breakfast sandwiches, berry smoothies, cinnamon rolls and vegetable soup, and decorations that raise your tips.
+- New Coffee Shops screen: six coffee shops, each with its own menu of eight drinks and snacks, and a punch card at each (the tenth is free).
+- New Flea Markets and Antique Stores screen: two flea markets with six vendors each and three antique stores with four dealers each, 26 sellers and 192 things found nowhere else in the game. Make an offer once on each thing. Antiques are one of a kind.
+- The cafe game is our own. It is not a copy of any other game.
+
 ## New in 2.27.1: studio-quality sounds
 
 - Open World now plays sounds at studio quality: 24-bit, 48,000 Hz, uncompressed. The vape hit and the Vape Shop background were made again at that quality, straight from the original recordings, and the Vape Shop now has a real coffee shop recording behind it.
