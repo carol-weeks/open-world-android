@@ -6,6 +6,18 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.28.2: cook for yourself and your family
+
+- The Kitchen screen now has Cook for Yourself and Your Family, like working in your own kitchen at home. Inside at home, press Who is hungry: you, your spouse or one of your children (one year and older) asks for something.
+- Press Make it to buy the groceries, cook it one step at a time (tap each step or press its key), and bring it to the table (H). Careful cooking earns stars; your food fills you up, and food for your family makes them and you happier.
+- Buy appliances (espresso machine, cocoa maker, griddle, blender, baking set, soup pot) and comforts (spice rack, kitchen radio, window herb garden, family dining table). Children under 13 never get coffee.
+- This replaces the cafe counter from 2.28.0. Saves keep their appliances and stars, and money spent on cafe decorations is given back.
+
+## New in 2.28.0: coffee shops, flea markets and antique stores
+
+- New Coffee Shops screen: six coffee shops, each with its own menu of eight drinks and snacks, and a punch card at each (the tenth is free).
+- New Flea Markets and Antique Stores screen: two flea markets with six vendors each and three antique stores with four dealers each, 26 sellers and 192 things found nowhere else in the game. Make an offer once on each thing. Antiques are one of a kind.
+
 ## New in 2.27.1: studio-quality sounds
 
 - Open World now plays sounds at studio quality: 24-bit, 48,000 Hz, uncompressed. The vape hit and the Vape Shop background were made again at that quality, straight from the original recordings, and the Vape Shop now has a real coffee shop recording behind it.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Primary owners: Carol Weeks and Joshua Hildebrand
 # Tests for Open World for Android. Run with tests/run.sh.
+import json
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -297,6 +298,54 @@ with sync_playwright() as p:
     check("home button says vape", "Have a vape" in pg.inner_text("#home-actions"), pg.inner_text("#home-actions")[:300])
     go("vape"); key("vape-shelf", "toggle"); js("doSmoke()")
     check("back to cigarettes", js("data.inventory.smokes") == s0 - 1 and not js("vaping()"), status())
+    # 2.28.2: Cook for Yourself and Your Family on the Kitchen screen; 2.28.0: Coffee Shops, Flea Markets and Antique Stores.
+    cash0 = js("data.money = 5000; data.city_life.pay_with = 'cash'; data.money")
+    fam0 = js("JSON.stringify([data.spouse || null, data.children || []])")
+    js("data.spouse = 'Josh'; data.children = [{name: 'Lily', days: 150, care: 70}]")
+    go("kitchen")
+    js("daily().commute.place = 'work'; daily().commute.stage = 'inside'")
+    key("cafe-list", "next")
+    check("home cooking needs home", "inside at home" in status() and not js("data.home_cook.request"), status())
+    js("daily().commute.place = 'home'; daily().commute.stage = 'inside'")
+    key("cafe-list", "next")
+    check("someone at home is hungry", js("!!data.home_cook.request") and ("making yourself" in status() or "comes into the kitchen" in status()), status())
+    key("cafe-list", "make")
+    check("cooking starts, groceries paid", js("task && task.page") == "kitchen" and js("data.money") < cash0
+          and pg.locator("#task-kitchen button").count() >= 2, status())
+    js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
+    check("food on the table", js("data.home_cook.dishes") >= 1 and js("data.home_cook.stars") == 3 and "stars" in status(), status())
+    js("data.children[0].care = 70; data.home_cook.family_meals = 0; data.home_cook.request = {who: 'child', name: 'Lily', items: ['cocoa']}")
+    key("cafe-list", "make")
+    js("taskPress('__wrong__')")
+    js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
+    check("cooking for a child", "Lily likes it" in status() and js("data.children[0].care") == 73 and js("data.home_cook.family_meals") == 1, status())
+    check("no coffee for children", js("homeDishes(false).every(m => !m.grown_up)") and js("household().map(p => p.name).join()") == "You,Josh,Lily")
+    key("cafe-upgrades", "u-espresso")
+    check("espresso machine at home", js("data.home_cook.items.includes('espresso')") and "latte" in pg.inner_text("#cafe-info"), status())
+    check("no cafe words on the kitchen screen", "cafe" not in pg.inner_text("#cafe-info").lower() and "customer" not in pg.inner_text("#page-kitchen").lower())
+    old = js("(() => { const d = {money: 10, cafe: {served: 12, stars: 30, upgrades: ['espresso', 'lights', 'tip_jar']}}; homeCookState(d); return [d.money, d.home_cook.dishes, d.home_cook.items.join(), 'cafe' in d]; })()")
+    check("old cafe saves move over", old == [105, 12, "espresso", False], str(old))
+    js(f"(() => {{ const f = JSON.parse({json.dumps(fam0)}); data.spouse = f[0]; data.children = f[1]; save(); }})()")
+    go("coffee")
+    check("coffee shops screen", pg.is_visible("#page-coffee") and pg.locator("#coffee-shops button").count() == 6)
+    key("coffee-shops", "s-night_owl")
+    c0 = js("data.money")
+    key("coffee-menu", "i-night_owl-0")
+    check("order coffee", "Night Owl Midnight Blend" in status() and js("data.money") < c0
+          and js("data.coffee_shops.punch.night_owl") == 1, status())
+    go("fleamarket")
+    check("markets screen", pg.is_visible("#page-fleamarket") and pg.locator("#flea-markets button").count() == 5
+          and pg.locator("#flea-vendors button").count() == 6)
+    key("flea-markets", "m-grandfather_oak"); key("flea-vendors", "v-grandfather_oakparlor")
+    key("flea-items", "offer-grandfather_oak-parlor-0")
+    check("make an offer", "agrees" in status() and "your deal" in pg.inner_text("#flea-items"), status())
+    key("flea-items", "buy-grandfather_oak-parlor-0")
+    check("buy an antique", "delivered to your home" in status() and
+          pg.locator('#flea-items [data-key="sold-grandfather_oak-parlor-0"]').count() == 1, status())
+    key("flea-markets", "m-riverside"); key("flea-vendors", "v-riversidebargain_barrel")
+    key("flea-items", "offer-riverside-bargain_barrel-0")
+    check("firm prices", "firm" in status(), status())
+    check("market items match the Linux game", js("CM_MARKETS.reduce((a, m) => a + m.vendors.reduce((b, v) => b + v.items.length, 0), 0)") == 192)
     check("cannot sell the home you live in", pg.locator(f'#mk-sell [data-key="s-home:{js("data.home.active")}"]').count() == 0)
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
