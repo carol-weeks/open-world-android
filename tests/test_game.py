@@ -303,12 +303,25 @@ with sync_playwright() as p:
     go("cleaning")
     check("cleaning screen", pg.is_visible("#page-cleaning") and "Aqua Sona and Sona Cleaning Services" in pg.inner_text("#page-cleaning")
           and js("DAILY_TAB_SCENES.cleaning[0]") == "page_office")
-    check("five cleaning jobs", js("EMPLOYMENT_ROLES.filter(r => r.category === 'cleaning').length") == 5
+    check("six jobs", js("EMPLOYMENT_ROLES.filter(r => r.category === 'cleaning').length") == 6
           and js("JOB_CATEGORIES.some(c => c[0] === 'cleaning')") and "cottage" not in pg.inner_text("#page-cleaning").lower())
     key("cleaning-list", "shift")
     check("no cleaning shift before hired", js("task") is None and "first" in status(), status())
-    key("cleaning-list", "hire-aqua_pool_tech"); answer_quiz([True, True, True, True])
+    key("cleaning-list", "hire-aqua_installer"); answer_quiz([True, True, True, True])
     check("hired by Aqua Sona", js("data.employment.employer") == "Aqua Sona", status())
+    # 2.29.3: Aqua Sona works from home too, with its own steps.
+    js("daily().home_office = true; daily().computer_on = true; daily().commute.place = 'home'; daily().commute.stage = 'inside'; refreshAll()")
+    sh0 = js("data.employment.shifts")
+    key("cleaning-list", "wfh")
+    check("Aqua Sona work from home", pg.is_visible("#page-office") and js("task && task.title") == "Work from home shift"
+          and "Aqua Sona service portal" in js("task.steps[0].prompt"), status())
+    for i in range(6):
+        key("task-office", f"st-{i}")
+    check("Aqua Sona work from home paid", js("data.employment.shifts") == sh0 + 1, status())
+    go("cleaning")
+    check("old pool job becomes water filtration", js("""(() => {
+        const e = { hired: true, role_id: 'aqua_pool_tech' }; const r = CJ_ROLES.find(x => x.id === CJ_OLD_AQUA_IDS[e.role_id]);
+        return r.title; })()""") == "Water Filtration Service Technician")
     sh = js("data.employment.shifts")
     key("cleaning-list", "shift")
     check("cleaning shift starts", js("task && task.page") == "cleaning", status())
@@ -323,6 +336,7 @@ with sync_playwright() as p:
     check("Sona Cleaning shift paid", js("data.employment.shifts") == sh + 2, status())
     go("home"); pg.keyboard.press("Control+u")
     check("Ctrl+U opens the cleaning screen", pg.is_visible("#page-cleaning"))
+    js("data.life.energy = 100; daily().home_office = false; daily().computer_on = false; daily().wfh_shifts = 0; refreshAll()")   # leave things as later tests expect
     # 2.29.1: jobs at the Vape Shop and the coffee shops, in their own group on the Jobs screen.
     grp = js("EMPLOYMENT_ROLES.filter(r => roleCategory(r) === 'coffee_vape').map(r => r.employer)")
     check("vape and coffee jobs group", js("JOB_CATEGORIES.some(c => c[0] === 'coffee_vape')") and "The Vape Shop" in grp

@@ -36,8 +36,8 @@ const OW_GREETINGS = {
   "Feeling lucky? Scratch a ticket. Feeling hungry? Scratch that, grab some chips."
  ],
  "cleaning": [
-  "Welcome to Aqua Sona and Sona Cleaning Services! Grab a mop. Or a pool net. Or both, we will not judge.",
-  "Spotless homes and sparkling pools. The work van is gassed up and the vacuum is hungry.",
+  "Welcome to Aqua Sona and Sona Cleaning Services! Grab a mop, or a water filter. Or both, we will not judge.",
+  "Spotless homes and clean, clear water. The work van is gassed up and the vacuum is hungry.",
   "Clean jobs, honest pay. Rule one: never mix bleach and ammonia. Rule two: the customer's snacks are not yours."
  ],
  "vape": [
