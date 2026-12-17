@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.29.0: Aqua Sona and Sona Cleaning Services
+
+- A new screen next to the Home Office: Aqua Sona and Sona Cleaning Services (Ctrl+U on a keyboard). Aqua Sona cleans pools and hot tubs. Sona Cleaning Services cleans homes and offices.
+- Five cleaning jobs, no degree needed. Getting hired starts a short interview about cleaning safely.
+- Work a cleaning shift: the work van picks you up, and you skim, scrub, sweep and vacuum one step at a time, with real sounds.
+- The cleaning jobs are also on the Jobs screen in their own category, and in the Home Office job search.
+
 ## New in 2.28.2: cook for yourself and your family
 
 - The Kitchen screen now has Cook for Yourself and Your Family, like working in your own kitchen at home. Inside at home, press Who is hungry: you, your spouse or one of your children (one year and older) asks for something.

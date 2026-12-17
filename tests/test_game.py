@@ -298,6 +298,31 @@ with sync_playwright() as p:
     check("home button says vape", "Have a vape" in pg.inner_text("#home-actions"), pg.inner_text("#home-actions")[:300])
     go("vape"); key("vape-shelf", "toggle"); js("doSmoke()")
     check("back to cigarettes", js("data.inventory.smokes") == s0 - 1 and not js("vaping()"), status())
+    # 2.29.0: Aqua Sona and Sona Cleaning Services, next to the Home Office (Ctrl+U).
+    js("trip = null; task = null; data.employment.hired = false; refreshAll()")
+    go("cleaning")
+    check("cleaning screen", pg.is_visible("#page-cleaning") and "Aqua Sona and Sona Cleaning Services" in pg.inner_text("#page-cleaning")
+          and js("DAILY_TAB_SCENES.cleaning[0]") == "page_office")
+    check("five cleaning jobs", js("EMPLOYMENT_ROLES.filter(r => r.category === 'cleaning').length") == 5
+          and js("JOB_CATEGORIES.some(c => c[0] === 'cleaning')") and "cottage" not in pg.inner_text("#page-cleaning").lower())
+    key("cleaning-list", "shift")
+    check("no cleaning shift before hired", js("task") is None and "first" in status(), status())
+    key("cleaning-list", "hire-aqua_pool_tech"); answer_quiz([True, True, True, True])
+    check("hired by Aqua Sona", js("data.employment.employer") == "Aqua Sona", status())
+    sh = js("data.employment.shifts")
+    key("cleaning-list", "shift")
+    check("cleaning shift starts", js("task && task.page") == "cleaning", status())
+    for i in range(6):
+        key("task-cleaning", f"st-{i}")
+    check("Aqua Sona shift paid", js("data.employment.shifts") == sh + 1 and js("task") is None and "earned" in status(), status())
+    key("cleaning-list", "hire-sona_house_cleaner"); answer_quiz([True, True, True, True])
+    check("hired by Sona Cleaning Services", js("data.employment.employer") == "Sona Cleaning Services", status())
+    key("cleaning-list", "shift")
+    for i in range(7):
+        key("task-cleaning", f"st-{i}")
+    check("Sona Cleaning shift paid", js("data.employment.shifts") == sh + 2, status())
+    go("home"); pg.keyboard.press("Control+u")
+    check("Ctrl+U opens the cleaning screen", pg.is_visible("#page-cleaning"))
     # 2.28.2: Cook for Yourself and Your Family on the Kitchen screen; 2.28.0: Coffee Shops, Flea Markets and Antique Stores.
     cash0 = js("data.money = 5000; data.city_life.pay_with = 'cash'; data.money")
     fam0 = js("JSON.stringify([data.spouse || null, data.children || []])")
