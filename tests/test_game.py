@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Primary owners: Carol Weeks and Joshua Hildebrand
 # Tests for Open World for Android. Run with tests/run.sh.
+import json
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -297,23 +298,34 @@ with sync_playwright() as p:
     check("home button says vape", "Have a vape" in pg.inner_text("#home-actions"), pg.inner_text("#home-actions")[:300])
     go("vape"); key("vape-shelf", "toggle"); js("doSmoke()")
     check("back to cigarettes", js("data.inventory.smokes") == s0 - 1 and not js("vaping()"), status())
-    # 2.28.0: Little Kettle Cafe on the Kitchen screen, the Coffee Shops and the Flea Markets and Antique Stores.
+    # 2.28.2: Cook for Yourself and Your Family on the Kitchen screen; 2.28.0: Coffee Shops, Flea Markets and Antique Stores.
     cash0 = js("data.money = 5000; data.city_life.pay_with = 'cash'; data.money")
+    fam0 = js("JSON.stringify([data.spouse || null, data.children || []])")
+    js("data.spouse = 'Josh'; data.children = [{name: 'Lily', days: 150, care: 70}]")
     go("kitchen")
+    js("daily().commute.place = 'work'; daily().commute.stage = 'inside'")
     key("cafe-list", "next")
-    check("cafe customer", js("!!data.cafe.order") and "would like" in status(), status())
+    check("home cooking needs home", "inside at home" in status() and not js("data.home_cook.request"), status())
+    js("daily().commute.place = 'home'; daily().commute.stage = 'inside'")
+    key("cafe-list", "next")
+    check("someone at home is hungry", js("!!data.home_cook.request") and ("making yourself" in status() or "comes into the kitchen" in status()), status())
     key("cafe-list", "make")
-    check("cafe order starts", js("task && task.page") == "kitchen" and pg.locator("#task-kitchen button").count() >= 2, status())
-    pg.keyboard.press("Tab")
+    check("cooking starts, groceries paid", js("task && task.page") == "kitchen" and js("data.money") < cash0
+          and pg.locator("#task-kitchen button").count() >= 2, status())
     js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
-    check("cafe order served", js("data.cafe.served") == 1 and js("data.cafe.stars") == 3 and js("data.money") > cash0
-          and "stars" in status(), status())
-    key("cafe-list", "next"); key("cafe-list", "make")
+    check("food on the table", js("data.home_cook.dishes") >= 1 and js("data.home_cook.stars") == 3 and "stars" in status(), status())
+    js("data.children[0].care = 70; data.home_cook.family_meals = 0; data.home_cook.request = {who: 'child', name: 'Lily', items: ['cocoa']}")
+    key("cafe-list", "make")
     js("taskPress('__wrong__')")
     js("(() => { let n = 0; while (task && n++ < 40) taskPress(task.steps[task.pos].key); })()")
-    check("a mistake costs a star", js("data.cafe.stars") == 5, status())
+    check("cooking for a child", "Lily likes it" in status() and js("data.children[0].care") == 73 and js("data.home_cook.family_meals") == 1, status())
+    check("no coffee for children", js("homeDishes(false).every(m => !m.grown_up)") and js("household().map(p => p.name).join()") == "You,Josh,Lily")
     key("cafe-upgrades", "u-espresso")
-    check("cafe espresso machine", js("data.cafe.upgrades.includes('espresso')") and "latte" in pg.inner_text("#cafe-info"), status())
+    check("espresso machine at home", js("data.home_cook.items.includes('espresso')") and "latte" in pg.inner_text("#cafe-info"), status())
+    check("no cafe words on the kitchen screen", "cafe" not in pg.inner_text("#cafe-info").lower() and "customer" not in pg.inner_text("#page-kitchen").lower())
+    old = js("(() => { const d = {money: 10, cafe: {served: 12, stars: 30, upgrades: ['espresso', 'lights', 'tip_jar']}}; homeCookState(d); return [d.money, d.home_cook.dishes, d.home_cook.items.join(), 'cafe' in d]; })()")
+    check("old cafe saves move over", old == [105, 12, "espresso", False], str(old))
+    js(f"(() => {{ const f = JSON.parse({json.dumps(fam0)}); data.spouse = f[0]; data.children = f[1]; save(); }})()")
     go("coffee")
     check("coffee shops screen", pg.is_visible("#page-coffee") and pg.locator("#coffee-shops button").count() == 6)
     key("coffee-shops", "s-night_owl")
