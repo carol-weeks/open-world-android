@@ -47,11 +47,11 @@ with open(out, "a", encoding="utf-8") as f:
         f.write(f"const VS_{n} = {json.dumps(getattr(vs, n), ensure_ascii=False)};\n")
 print("added the vape shop lists")
 
-# 2.28.0: Little Kettle Cafe, the Coffee Shops, and the Flea Markets and Antique Stores, from cafe_market.py.
+# 2.28.0/2.28.2: home cooking (Cook for Yourself and Your Family), the Coffee Shops, and the Flea Markets and Antique Stores, from cafe_market.py.
 import cafe_market as cm  # noqa: E402
 
 with open(out, "a", encoding="utf-8") as f:
-    for n in ["CAFE_NAME", "SUPPLY_SHARE", "LEVEL_EVERY", "CAFE_MENU", "CAFE_UPGRADES", "CAFE_CUSTOMERS",
+    for n in ["HOME_COOK_NAME", "LEVEL_EVERY", "HOME_DISHES", "HOME_KITCHEN_ITEMS", "OLD_CAFE_REFUNDS",
               "PUNCH_FREE", "COFFEE_SHOPS", "MARKETS", "TAB_SCENES"]:
         f.write(f"const CM_{n} = {json.dumps(getattr(cm, n), ensure_ascii=False)};\n")
 print("added the cafe, coffee shop and market lists")
