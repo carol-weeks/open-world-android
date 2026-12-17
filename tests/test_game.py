@@ -276,6 +276,27 @@ with sync_playwright() as p:
     check("cab to work", js("daily().commute.place") == "work" and js("daily().commute.at_work_day") and js("data.money") < m, status())
     check("tab backgrounds are on the sound list", js("['page_delivery', 'page_market', 'page_gas'].every(n => Sfx.NAMES ? Sfx.NAMES.includes(n) : true)"))
     js("window.RF_WAIT_MS = undefined")
+    # 2.27.0: the Vape Shop. Buying a vape replaces smoking.
+    js("data.money = 1000; data.home.inside = true; refreshAll()")
+    go("vape")
+    check("vape shop screen", pg.is_visible("#page-vape") and "Vape Shop" in pg.inner_text("#page-vape") and js("DAILY_TAB_SCENES.vape[0]") == "page_vape")
+    s0 = js("data.inventory.smokes")
+    js("doSmoke()")
+    check("smoking before a vape", js("data.inventory.smokes") == s0 - 1, status())
+    key("vape-flavors", "f1")
+    check("pick mango", js("data.vape_shop.flavor") == "Mango", status())
+    key("vape-shelf", "r-pods")
+    check("pods need a pod vape", js("data.vape_shop.puffs") == 0 and "pod vape first" in status(), status())
+    key("vape-shelf", "d-pod")
+    check("buy a pod vape", js("vaping()") and "replaces smoking" in status(), status())
+    key("vape-shelf", "r-pods")
+    check("buy pods", js("data.vape_shop.puffs") == 100, status())
+    s0 = js("data.inventory.smokes"); js("doSmoke()")
+    check("K vapes now", js("data.vape_shop.puffs") == 99 and js("data.inventory.smokes") == s0 and "Mango" in status(), status())
+    go("home")
+    check("home button says vape", "Have a vape" in pg.inner_text("#home-actions"), pg.inner_text("#home-actions")[:300])
+    go("vape"); key("vape-shelf", "toggle"); js("doSmoke()")
+    check("back to cigarettes", js("data.inventory.smokes") == s0 - 1 and not js("vaping()"), status())
     check("cannot sell the home you live in", pg.locator(f'#mk-sell [data-key="s-home:{js("data.home.active")}"]').count() == 0)
     js(f"window.RF_WAIT_MS = undefined; data.money = {money_before} + 1050")   # what the old driving lessons paid
     # 2.23.0: nobody at the wheel. The car drives itself to the gym, with no fines or crashes.
@@ -321,12 +342,12 @@ with sync_playwright() as p:
         blank = js("[...document.querySelectorAll('button')].filter(b => b.offsetParent && !(b.textContent.trim() || b.ariaLabel)).length")
         check("screen " + n, pg.is_visible("#page-" + n) and blank == 0)
     js("Sfx.unlock()")
-    for _ in range(20):    # 2.26.0: 429 sounds, some of them long mall scenes
+    for _ in range(20):    # 2.27.0: 431 sounds, some of them long mall scenes
         pg.wait_for_timeout(500)
         got, _of, total = js("Sfx.loaded()").split(" ")
         if got == total:
             break
-    check("all sounds load", js("Sfx.loaded()") == "429 of 429", js("Sfx.loaded()"))
+    check("all sounds load", js("Sfx.loaded()") == "431 of 431", js("Sfx.loaded()"))
     js("data.home.inside = true; data.home.room = 0; trip = null")
     js("for (let i = 0; i < 4; i++) walkRoom()"); js("useFurniture('computer')"); pg.wait_for_timeout(1000)
     js("trip = {rain: true, outside: false}; weatherSounds(20); trip = null; Sfx.engineOff(); Sfx.hush('room')")

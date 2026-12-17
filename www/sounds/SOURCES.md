@@ -355,3 +355,11 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 - `gas_cigs`: #2131 Cigarette ignition. `gas_lighter`: #0049 Lighter.
 - `gas_scratch`, `gas_scratch_2`: #0785 Paper (scratching the lotto ticket). `lotto_win`: #0479 Counter bell.
 - `taxi_horn`: #0260 Car horn 4. `taxi_door`: #0971 Car door 1.
+
+## 2.27.0: the Vape Shop
+
+There is no free recording of a vape, so the vape sounds are mixed from real recordings from
+BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 44100 Hz 16-bit stereo WAV:
+- `vape_hit`: the coil sizzle while you pull is #1486 Air leak (filtered high), with the soft crackle of
+  #2132 Cigarette 1, then the long exhale of #1405 Sigh by the mouth.
+- `page_vape` (30 seconds): the game's `page_store.wav` with three people taking vape hits around the shop.

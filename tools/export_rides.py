@@ -38,3 +38,11 @@ with open(out, "a", encoding="utf-8") as f:
     for n in ["ITEMS", "TICKETS"]:
         f.write(f"const GS_{n} = {json.dumps(getattr(gs, n), ensure_ascii=False)};\n")
 print("added the gas station lists")
+
+# 2.27.0: the Vape Shop, from vape_shop.py.
+import vape_shop as vs  # noqa: E402
+
+with open(out, "a", encoding="utf-8") as f:
+    for n in ["DEVICES", "REFILLS", "FLAVORS"]:
+        f.write(f"const VS_{n} = {json.dumps(getattr(vs, n), ensure_ascii=False)};\n")
+print("added the vape shop lists")

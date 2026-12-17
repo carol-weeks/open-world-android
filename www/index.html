@@ -60,6 +60,7 @@
   <button data-page="garage">Garage</button>
   <button data-page="market">Electric Vehicles and Marketplace</button>
   <button data-page="gas">Gas Station</button>
+  <button data-page="vape">Vape Shop</button>
   <button data-page="mechanic">Mechanic</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -355,6 +356,15 @@
     <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
   </section>
 
+  <section id="page-vape" hidden>
+    <h2>Vape Shop</h2>
+    <p id="vape-info"></p>
+    <h3>Vapes and refills</h3>
+    <div id="vape-shelf" class="stack" role="group" aria-label="Vape shop shelf"></div>
+    <h3>Flavor</h3>
+    <div id="vape-flavors" class="stack" role="group" aria-label="Flavors"></div>
+  </section>
+
   <section id="page-gas" hidden>
     <h2>Gas Station</h2>
     <p id="gas-info"></p>
@@ -597,6 +607,8 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.27.0: the Vape Shop</h3>
+    <p>New Vape Shop screen: buy a disposable vape, a pod vape or a box mod, and flavor pods or bottles of e-juice in 8 flavors. Once you buy a vape it replaces smoking: K, and Have a vape on the Home screen, take a vape hit with its own sound instead of lighting a cigarette. Switch back to cigarettes on the Vape Shop screen whenever you like.</p>
     <h3>New in 2.26.0: the Gas Station and a cab to work</h3>
     <p>New Gas Station screen: fill up or charge, buy beer, potato chips, a candy bar, cigarettes and a lighter, and play scratch-off lotto tickets: Lucky 7s for $2, Cash Blast for $5 and Millionaire Maker for $10, with a top prize of $1,000,000. All with real, uncompressed sounds. On the Home Office screen, Take a cab to work: a Yellow Cab honks at your door and drives you to work, and you walk in for the in-person bonus. The Yellow Cab is also one of the rides on the Food Delivery, Uber and Lyft screen.</p>
     <h3>New in 2.25.1: real fight sounds and Brass Knuckles</h3>
@@ -722,6 +734,7 @@
 <script src="rides.js"></script>
 <script src="market.js"></script>
 <script src="gas.js"></script>
+<script src="vape.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>
