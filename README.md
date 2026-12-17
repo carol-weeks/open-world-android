@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.29.1: jobs at the Vape Shop and the coffee shops
+
+- The Jobs screen has a new group: Vape Shop and coffee shops.
+- The Vape Shop: Sales Associate and Manager, with an interview about checking IDs and helping customers.
+- A job at every coffee shop: Shift Leader and Barista (Maple Ridge Coffee House), Coffee Roaster (Copper Kettle Roastery), Espresso Barista (Lighthouse Espresso Bar), Tea and Coffee Server (Blue Heron Tea and Coffee), Night Shift Barista (Night Owl Coffee) and Bakery Cafe Baker (Sugar Pine Bakery Cafe).
+- No degree needed. Work your shifts on the Work Day screen.
+
 ## New in 2.29.0: Aqua Sona and Sona Cleaning Services
 
 - A new screen next to the Home Office: Aqua Sona and Sona Cleaning Services (Ctrl+U on a keyboard). Aqua Sona cleans pools and hot tubs. Sona Cleaning Services cleans homes and offices.

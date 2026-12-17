@@ -323,6 +323,17 @@ with sync_playwright() as p:
     check("Sona Cleaning shift paid", js("data.employment.shifts") == sh + 2, status())
     go("home"); pg.keyboard.press("Control+u")
     check("Ctrl+U opens the cleaning screen", pg.is_visible("#page-cleaning"))
+    # 2.29.1: jobs at the Vape Shop and the coffee shops, in their own group on the Jobs screen.
+    grp = js("EMPLOYMENT_ROLES.filter(r => roleCategory(r) === 'coffee_vape').map(r => r.employer)")
+    check("vape and coffee jobs group", js("JOB_CATEGORIES.some(c => c[0] === 'coffee_vape')") and "The Vape Shop" in grp
+          and all(n in grp for n in ["Maple Ridge Coffee House", "Copper Kettle Roastery", "Lighthouse Espresso Bar",
+                                     "Blue Heron Tea and Coffee", "Night Owl Coffee", "Sugar Pine Bakery Cafe"]), str(grp))
+    js("trip = null; task = null; jobCat = 'coffee_vape'; refreshAll()")
+    go("jobs")
+    check("group shows on the Jobs screen", "Vape Shop Sales Associate" in pg.inner_text("#page-jobs"), pg.inner_text("#page-jobs")[:400])
+    key("work-list", "vape_associate"); answer_quiz([True, True, True, True])
+    check("hired at The Vape Shop", js("data.employment.employer") == "The Vape Shop", status())
+    js("jobCat = 'all'; refreshAll()")
     # 2.28.2: Cook for Yourself and Your Family on the Kitchen screen; 2.28.0: Coffee Shops, Flea Markets and Antique Stores.
     cash0 = js("data.money = 5000; data.city_life.pay_with = 'cash'; data.money")
     fam0 = js("JSON.stringify([data.spouse || null, data.children || []])")
