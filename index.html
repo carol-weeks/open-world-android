@@ -60,6 +60,9 @@
   <button data-page="garage">Garage</button>
   <button data-page="market">Electric Vehicles and Marketplace</button>
   <button data-page="gas">Gas Station</button>
+  <button data-page="vape">Vape Shop</button>
+  <button data-page="coffee">Coffee Shops</button>
+  <button data-page="fleamarket">Flea Markets and Antique Stores</button>
   <button data-page="mechanic">Mechanic</button>
   <button data-page="jail">Jail</button>
   <button data-page="court">Courthouse</button>
@@ -355,6 +358,35 @@
     <div id="exam-answers" class="stack" role="group" aria-labelledby="exam-question"></div>
   </section>
 
+  <section id="page-coffee" hidden>
+    <h2>Coffee Shops</h2>
+    <p id="coffee-info"></p>
+    <h3>Coffee shops in town</h3>
+    <div id="coffee-shops" class="stack" role="group" aria-label="Coffee shops"></div>
+    <h3>Menu</h3>
+    <div id="coffee-menu" class="stack" role="group" aria-label="Menu"></div>
+  </section>
+
+  <section id="page-fleamarket" hidden>
+    <h2>Flea Markets and Antique Stores</h2>
+    <p id="flea-info"></p>
+    <h3>Markets and stores</h3>
+    <div id="flea-markets" class="stack" role="group" aria-label="Markets and stores"></div>
+    <h3>Sellers</h3>
+    <div id="flea-vendors" class="stack" role="group" aria-label="Sellers"></div>
+    <h3>Things for sale</h3>
+    <div id="flea-items" class="stack" role="group" aria-label="Things for sale"></div>
+  </section>
+
+  <section id="page-vape" hidden>
+    <h2>Vape Shop</h2>
+    <p id="vape-info"></p>
+    <h3>Vapes and refills</h3>
+    <div id="vape-shelf" class="stack" role="group" aria-label="Vape shop shelf"></div>
+    <h3>Flavor</h3>
+    <div id="vape-flavors" class="stack" role="group" aria-label="Flavors"></div>
+  </section>
+
   <section id="page-gas" hidden>
     <h2>Gas Station</h2>
     <p id="gas-info"></p>
@@ -529,6 +561,11 @@
     <p id="task-kitchen-info" aria-live="polite">No task started.</p>
     <div id="task-kitchen" class="stack"></div>
     <div id="kitchen-list" class="stack"></div>
+    <h3>Little Kettle Cafe: your own cafe counter</h3>
+    <p id="cafe-info"></p>
+    <div id="cafe-list" class="stack" role="group" aria-label="Cafe counter"></div>
+    <h3>Cafe machines and decorations</h3>
+    <div id="cafe-upgrades" class="stack" role="group" aria-label="Cafe machines and decorations"></div>
   </section>
 
   <section id="page-office" hidden>
@@ -597,6 +634,13 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.28.0: a cafe game, coffee shops, flea markets and antique stores</h3>
+    <p>Little Kettle Cafe on the Kitchen screen: run your own cafe counter. Take the next customer, make the order one step at a time (tap each step, or press its key), and hand it over (H). Careful work earns more stars and bigger tips. Buy machines that add lattes, cocoa, sandwiches, smoothies, cinnamon rolls and soup to your menu, and decorations that raise your tips.</p>
+    <p>New Coffee Shops screen: six coffee shops, each with its own menu and a punch card (the tenth is free). New Flea Markets and Antique Stores screen: two flea markets and three antique stores with 26 sellers and 192 things found nowhere else in the game. Make an offer once on each thing. Antiques are one of a kind.</p>
+    <h3>New in 2.27.1: studio-quality sounds</h3>
+    <p>Open World now plays sounds at studio quality: 24-bit, 48,000 Hz, uncompressed. The vape hit and the Vape Shop background were made again at that quality, straight from the original recordings, and the Vape Shop now has a real coffee shop recording behind it.</p>
+    <h3>New in 2.27.0: the Vape Shop</h3>
+    <p>New Vape Shop screen: buy a disposable vape, a pod vape or a box mod, and flavor pods or bottles of e-juice in 8 flavors. Once you buy a vape it replaces smoking: K, and Have a vape on the Home screen, take a vape hit with its own sound instead of lighting a cigarette. Switch back to cigarettes on the Vape Shop screen whenever you like.</p>
     <h3>New in 2.26.0: the Gas Station and a cab to work</h3>
     <p>New Gas Station screen: fill up or charge, buy beer, potato chips, a candy bar, cigarettes and a lighter, and play scratch-off lotto tickets: Lucky 7s for $2, Cash Blast for $5 and Millionaire Maker for $10, with a top prize of $1,000,000. All with real, uncompressed sounds. On the Home Office screen, Take a cab to work: a Yellow Cab honks at your door and drives you to work, and you walk in for the in-person bonus. The Yellow Cab is also one of the rides on the Food Delivery, Uber and Lyft screen.</p>
     <h3>New in 2.25.1: real fight sounds and Brass Knuckles</h3>
@@ -722,6 +766,8 @@
 <script src="rides.js"></script>
 <script src="market.js"></script>
 <script src="gas.js"></script>
+<script src="vape.js"></script>
+<script src="cafe.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

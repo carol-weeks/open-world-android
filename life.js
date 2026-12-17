@@ -72,7 +72,8 @@ function refreshHome() {
     `Front door: ${h.locked ? "Locked (Biometric Fingerprint)" : "Unlocked (Fingerprint Verified)"}, ` +
     `Fingerprint ID: ${h.fingerprint_enrolled ? "Enrolled" : "Not enrolled yet"}. ` +
     `Full-Size Kitchen: Coffee Pot (${inv.coffee || 0} coffee left) and Full-Size Fridge (${inv.groceries || 0} groceries, ${inv.drinks} cold drinks). ` +
-    `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. Smokes: ${inv.smokes}.` +
+    `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. ` +
+    (usingVape() ? `Vape: ${vapeName()}, ${data.vape_shop.puffs} puffs left.` : `Smokes: ${inv.smokes}.`) +
     (mallOwned.length ? ` Mall gear: ${mallOwned.join(", ")}.` : "") +
     (data.spouse ? ` Married to ${data.spouse}.` : ""));
   const items = [];
@@ -88,7 +89,7 @@ function refreshHome() {
     ["couch", "Sit on couch", () => useFurniture("couch")],
     ["tv", "Watch TV", () => useFurniture("tv")],
     ["computer", "Use computer", () => useFurniture("computer")],
-    ["smoke", `Have a smoke (${inv.smokes} left)`, doSmoke],
+    ["smoke", usingVape() ? `Have a vape (${data.vape_shop.puffs} puffs left)` : `Have a smoke (${inv.smokes} left)`, doSmoke],
     ["drink", `Have a drink (${inv.drinks} left)`, doDrink]);
   syncButtons($("home-actions"), items);
   const street = [];
@@ -267,7 +268,11 @@ function parkedOrHome(what) {
   return true;
 }
 
+// 2.27.0: once you buy a vape at the Vape Shop (vape.js), it replaces smoking.
+function usingVape() { return typeof vaping === "function" && vaping(); }
+
 function doSmoke() {
+  if (usingVape()) return doVape();
   if (!parkedOrHome("smoke")) return false;
   const inv = data.inventory;
   if (inv.smokes <= 0) return no("Out of cigarettes. Buy another pack at the Store.");
