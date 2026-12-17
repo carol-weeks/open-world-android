@@ -1,23 +1,15 @@
 /*
- * Open World 2.28.0: Little Kettle Cafe (on the Kitchen screen), the Coffee Shops screen, and the
+ * Open World 2.28.0: home cooking (on the Kitchen screen, 2.28.2), the Coffee Shops screen, and the
  * Flea Markets and Antique Stores screen.
  * The rules match cafe_market.py in the Linux game; the lists come from rides_data.js (CM_*).
  * Copyright (C) 2026 Carol Weeks and Joshua Hildebrand. GNU AGPL v3 or later.
  */
 "use strict";
 
-const CM_MENU_BY_ID = Object.fromEntries(CM_CAFE_MENU.map(m => [m.id, m]));
-const CM_UPGRADE_BY_ID = Object.fromEntries(CM_CAFE_UPGRADES.map(u => [u.id, u]));
 const cm2 = v => Math.round(v * 100) / 100;
 const cmPrice = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const cafePick = a => a[Math.floor(Math.random() * a.length)];
 
-function cafeState(d) {
-  const c = d.cafe = d.cafe || {};
-  c.served = c.served || 0; c.earned = c.earned || 0; c.tips = c.tips || 0; c.stars = c.stars || 0;
-  c.upgrades = c.upgrades || [];
-  if (c.order === undefined) c.order = null;
-  return c;
-}
 function shopsState(d) {
   const s = d.coffee_shops = d.coffee_shops || {};
   s.punch = s.punch || {}; s.visits = s.visits || 0; s.favorite = s.favorite || "";
@@ -28,88 +20,135 @@ function marketsState(d) {
   m.sold = m.sold || []; m.deals = m.deals || {}; m.bought = m.bought || 0; m.saved = m.saved || 0;
   return m;
 }
-load = (orig => function () { const d = orig(); cafeState(d); shopsState(d); marketsState(d); return d; })(load);
+load = (orig => function () { const d = orig(); homeCookState(d); shopsState(d); marketsState(d); return d; })(load);
 
-// ---------------------------------------------------------------- Little Kettle Cafe
-const cafeLevel = () => Math.floor(cafeState(data).served / CM_LEVEL_EVERY) + 1;
-const cafeMenu = () => { const up = cafeState(data).upgrades; return CM_CAFE_MENU.filter(m => !m.needs || up.includes(m.needs)); };
-const tipBonus = () => cafeState(data).upgrades.reduce((a, u) => a + (CM_UPGRADE_BY_ID[u] ? CM_UPGRADE_BY_ID[u].tip : 0), 0);
-const orderTotal = o => cm2(o.items.reduce((a, i) => a + CM_MENU_BY_ID[i].price, 0));
-function orderWords(o) {
-  const n = o.items.map(i => CM_MENU_BY_ID[i].name.toLowerCase());
+// ---------------------------------------------------------------- Cook for Yourself and Your Family
+// 2.28.2: home cooking on the Kitchen screen, not a cafe. Same rules as cafe_market.py.
+const HC_DISH_BY_ID = Object.fromEntries(CM_HOME_DISHES.map(m => [m.id, m]));
+const HC_ITEM_BY_ID = Object.fromEntries(CM_HOME_KITCHEN_ITEMS.map(u => [u.id, u]));
+function homeCookState(d) {
+  const h = d.home_cook = d.home_cook || {};
+  const old = d.cafe;
+  if (old) {
+    delete d.cafe;
+    if (h.dishes === undefined) h.dishes = old.served || 0;
+    if (h.stars === undefined) h.stars = old.stars || 0;
+    if (!h.items) h.items = (old.upgrades || []).filter(u => HC_ITEM_BY_ID[u]);
+    const refund = (old.upgrades || []).reduce((a, u) => a + (CM_OLD_CAFE_REFUNDS[u] || 0), 0);
+    if (refund) d.money = cm2((d.money || 0) + refund);
+  }
+  h.dishes = h.dishes || 0; h.stars = h.stars || 0; h.items = h.items || []; h.family_meals = h.family_meals || 0;
+  if (h.request === undefined) h.request = null;
+  return h;
+}
+const cookLevel = () => Math.floor(homeCookState(data).dishes / CM_LEVEL_EVERY) + 1;
+const homeJoy = () => homeCookState(data).items.reduce((a, u) => a + (HC_ITEM_BY_ID[u] ? HC_ITEM_BY_ID[u].joy : 0), 0);
+function household() {
+  const people = [{ who: "you", name: "You", grown_up: true }];
+  if (data.spouse) people.push({ who: "spouse", name: data.spouse, grown_up: true });
+  (data.children || []).forEach(k => {
+    const years = Math.floor((k.days || 0) / 30);
+    if (years >= 1 && k.name) people.push({ who: "child", name: k.name, grown_up: years >= 13 });
+  });
+  return people;
+}
+const homeDishes = (grownUp = true) => { const have = homeCookState(data).items;
+  return CM_HOME_DISHES.filter(m => (!m.needs || have.includes(m.needs)) && (grownUp || !m.grown_up)); };
+const requestCost = r => cm2(r.items.reduce((a, i) => a + HC_DISH_BY_ID[i].cost, 0));
+function requestWords(r) {
+  const n = r.items.map(i => HC_DISH_BY_ID[i].name.toLowerCase());
   const what = n.length === 1 ? n[0] : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
-  return `${o.customer} would like ${what}. That is ${cmPrice(orderTotal(o))}.`;
+  const g = `Groceries: ${cmPrice(requestCost(r))}.`;
+  return r.who === "you" ? `You are hungry and feel like making yourself ${what}. ${g}`
+    : `${r.name} comes into the kitchen and asks if you could make ${what}. ${g}`;
 }
-const cafePick = a => a[Math.floor(Math.random() * a.length)];
+const atHomeInside = () => { const c = daily().commute; return c.place === "home" && c.stage === "inside"; };
 
-function cafeNext() {
+function homeCookNext() {
   if (trip) return no("Stop driving first.");
-  const c = cafeState(data);
-  if (c.order) return no("A customer is still waiting. " + orderWords(c.order));
-  const menu = cafeMenu(), count = cafeLevel() === 1 ? 1 : cafePick([1, 2, 2, 3]);
-  c.order = { customer: cafePick(CM_CAFE_CUSTOMERS), items: Array.from({ length: count }, () => cafePick(menu).id) };
-  if (snd()) Sfx.scene("room", "mall_cafe", 0.2, true);
-  sfx("shop_bell");
-  return done("The bell on the door rings. " + orderWords(c.order) + " Press Make the order.");
+  if (!atHomeInside()) return no("You need to be inside at home to cook. Drive home and walk inside on the Drive screen.");
+  const h = homeCookState(data);
+  if (h.request) return no("You are already making something. " + requestWords(h.request));
+  const person = cafePick(household());
+  const menu = homeDishes(person.grown_up), count = cookLevel() === 1 ? 1 : cafePick([1, 1, 2, 2, 3]);
+  h.request = { who: person.who, name: person.name, items: Array.from({ length: count }, () => cafePick(menu).id) };
+  if (snd()) Sfx.scene("room", "room_kitchen", 0.2, true);
+  sfx("fridge_open");
+  return done(requestWords(h.request) + " Press Make it.");
 }
 
-function cafeFinish(misses) {
-  const c = cafeState(data), o = c.order;
-  if (!o) return "There is no order to serve.";
-  const total = orderTotal(o);
-  const [stars, base, mood] = misses === 0 ? [3, 20, "is delighted"] : misses <= 2 ? [2, 10, "is happy"]
-    : [1, 0, "waited a while, but says thanks"];
-  const tip = cm2(total * (base + (base ? tipBonus() : 0)) / 100);
-  const supplies = cm2(total * CM_SUPPLY_SHARE), profit = cm2(total - supplies + tip);
-  const before = cafeLevel();
-  data.money = cm2(data.money + profit);
-  c.served += 1; c.earned = cm2(c.earned + profit); c.tips = cm2(c.tips + tip); c.stars += stars; c.order = null;
-  let msg = `${o.customer.split(",")[0]} ${mood}. ${stars} ${stars === 1 ? "star" : "stars"}. Sale ${cmPrice(total)}, ` +
-            `tip ${cmPrice(tip)}, supplies ${cmPrice(supplies)}. You made ${cmPrice(profit)}.`;
-  if (cafeLevel() > before) msg += ` Your cafe reached level ${cafeLevel()}! Customers now order more at a time.`;
+function homeCookFinish(misses) {
+  const h = homeCookState(data), r = h.request;
+  if (!r) return "Nobody is waiting for food.";
+  const dishes = r.items.map(i => HC_DISH_BY_ID[i]);
+  const stars = misses === 0 ? 3 : misses <= 2 ? 2 : 1, extra = homeJoy() + (stars === 3 ? 2 : 0);
+  const life = data.life, dl = daily(), before = cookLevel();
+  let msg;
+  if (r.who === "you") {
+    dl.hunger = Math.min(100, dl.hunger + dishes.reduce((a, m) => a + m.hunger, 0));
+    life.energy = clamp(life.energy + dishes.reduce((a, m) => a + m.energy, 0));
+    life.mental = clamp(life.mental + dishes.reduce((a, m) => a + m.mental, 0) + extra);
+    const taste = { 3: "It is delicious.", 2: "It is pretty good.", 1: "It is a little messy, but it fills you up." }[stars];
+    msg = `You sit down and eat. ${taste} You feel ${hungerWords(dl.hunger)}.`;
+  } else {
+    h.family_meals += 1;
+    life.mental = clamp(life.mental + 3 + extra);
+    msg = `${r.name} ${{ 3: "loves it and gives you a big thank you", 2: "likes it and says thank you", 1: "eats it anyway and smiles at you" }[stars]}.`;
+    if (r.who === "child") {
+      const kid = (data.children || []).find(k => k.name === r.name);
+      if (kid) { kid.care = clamp((kid.care || 85) + 3 + extra, 20, 100); msg += ` Care ${kid.care} of 100.`; }
+    }
+    msg += " Cooking for your family makes you happy too.";
+  }
+  h.dishes += dishes.length; h.stars += stars; h.request = null;
+  msg = `${stars} ${stars === 1 ? "star" : "stars"}. ` + msg;
+  if (cookLevel() > before) msg += ` You are now a level ${cookLevel()} home cook! People ask for more at once.`;
   return msg;
 }
 
-function cafeMake() {
+function homeCookMake() {
   if (trip) return no("Stop driving first.");
-  const c = cafeState(data);
-  if (!c.order) return no("Nobody is waiting. Take the next customer first.");
-  const steps = [];
-  c.order.items.forEach(id => {
-    const m = CM_MENU_BY_ID[id];
-    m.steps.forEach(s => steps.push({ key: s.key, prompt: `${m.name}: ${s.prompt}`, sound: s.sound, done: s.done }));
+  if (!atHomeInside()) return no("You need to be inside at home to cook. Drive home and walk inside on the Drive screen.");
+  const r = homeCookState(data).request;
+  if (!r) return no("Nobody is hungry yet. Press Who is hungry first.");
+  return checkout(requestCost(r), "Groceries", () => {
+    const steps = [];
+    r.items.forEach(id => { const m = HC_DISH_BY_ID[id];
+      m.steps.forEach(s => steps.push({ key: s.key, prompt: `${m.name}: ${s.prompt}`, sound: s.sound, done: s.done })); });
+    steps.push({ key: "h", prompt: r.who === "you" ? "Sit down at the table and enjoy it." : `Bring it to the table for ${r.name}.`,
+                 sound: "cook_plate", done: "It is on the table." });
+    if (snd()) Sfx.scene("room", "room_kitchen", 0.2, true);
+    const who = r.who === "you" ? "yourself" : r.name;
+    startTask("kitchen", `cooking for ${who}`, steps, t => homeCookFinish(t.misses || 0) + paidNote(), `Let's cook for ${who}.`);
+    return true;
   });
-  steps.push({ key: "h", prompt: "Hand the order over the counter.", sound: "register_beep", done: "The order is served." });
-  if (snd()) Sfx.scene("room", "mall_cafe", 0.2, true);
-  startTask("kitchen", `the order for ${c.order.customer}`, steps, t => cafeFinish(t.misses || 0), "Let's make it.");
-  return true;
 }
 
-function cafeBuy(u) {
-  const c = cafeState(data);
-  if (c.upgrades.includes(u.id)) return no(`Your cafe already has the ${u.name.toLowerCase()}.`);
+function homeCookBuy(u) {
+  const h = homeCookState(data);
+  if (h.items.includes(u.id)) return no(`Your kitchen already has the ${u.name.toLowerCase()}.`);
   if (data.money < u.price) return no(`The ${u.name.toLowerCase()} costs ${cmPrice(u.price)}. You have ${cmPrice(data.money)} cash.`);
   data.money = cm2(data.money - u.price);
-  c.upgrades.push(u.id);
+  h.items.push(u.id);
   sfx("register_beep");
   return done(`You bought the ${u.name.toLowerCase()} for ${cmPrice(u.price)}. ${u.about}`);
 }
 
 function refreshCafe() {
   if (!$("cafe-list")) return;
-  const c = cafeState(data);
-  setText("cafe-info", `${CM_CAFE_NAME}, level ${cafeLevel()}. Served ${c.served} customers, ${c.stars} stars, made ` +
-    `${cmPrice(c.earned)} with ${cmPrice(c.tips)} in tips. Tips are ${tipBonus()} percent higher from your upgrades. ` +
-    `On the menu: ${cafeMenu().map(m => m.name.toLowerCase()).join(", ")}.` +
-    (c.order ? " Waiting: " + orderWords(c.order) : " Nobody is waiting. Take the next customer."));
+  const h = homeCookState(data), people = household();
+  const fam = people.length === 1 ? "It is just you at home right now." : "At home: you, " + people.slice(1).map(p => p.name).join(", ") + ".";
+  setText("cafe-info", `${fam} Home cook level ${cookLevel()}. You have made ${h.dishes} dishes and earned ${h.stars} stars` +
+    (h.family_meals ? `, with ${h.family_meals} meals for your family` : "") + `. You can make: ` +
+    homeDishes().map(m => m.name.toLowerCase()).join(", ") + "." +
+    (h.request ? " Waiting: " + requestWords(h.request) : " Nobody is hungry yet. Check who is hungry."));
   syncButtons($("cafe-list"), [
-    ["next", "Take the next customer", cafeNext],
-    ["make", "Make the order", cafeMake],
-    ["hear", "Hear the order", () => say(c.order ? orderWords(c.order) : "Nobody is waiting. Take the next customer.")],
+    ["next", "Who is hungry?", homeCookNext],
+    ["make", "Make it", homeCookMake],
+    ["hear", "Hear what they asked for", () => say(h.request ? requestWords(h.request) : "Nobody is hungry yet. Press Who is hungry.")],
   ]);
-  syncButtons($("cafe-upgrades"), CM_CAFE_UPGRADES.map(u => [
-    "u-" + u.id, c.upgrades.includes(u.id) ? `${u.name}: you have it` : `Buy ${u.name}, ${cmPrice(u.price)}`,
-    () => cafeBuy(u), u.about]));
+  syncButtons($("cafe-upgrades"), CM_HOME_KITCHEN_ITEMS.map(u => [
+    "u-" + u.id, h.items.includes(u.id) ? `${u.name}: you have it` : `Buy ${u.name}, ${cmPrice(u.price)}`, () => homeCookBuy(u), u.about]));
 }
 
 // ---------------------------------------------------------------- Coffee Shops
