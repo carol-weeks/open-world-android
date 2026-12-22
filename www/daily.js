@@ -135,7 +135,7 @@ function taskPress(key) {
   return true;
 }
 function refreshTaskBox(page) {
-  for (const p of ["mechanic", "gym", "kitchen", "office", "cleaning", "vape"]) {
+  for (const p of ["mechanic", "gym", "kitchen", "office", "cleaning", "vape", "crafts"]) {
     const box = $(`task-${p}`);
     if (!box) continue;
     if (!task || task.page !== p) { syncButtons(box, []); setText(`task-${p}-info`, p === page ? "Done." : "No task started."); continue; }

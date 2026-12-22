@@ -45,6 +45,7 @@
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="classes">Classes: Archery and College</button>
+  <button data-page="crafts">Craft Center: Learn Crafts</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
   <button data-page="family">Family and Joint Banking</button>
   <button data-page="children" hidden>Children</button>
@@ -379,6 +380,21 @@
     <div id="flea-vendors" class="stack" role="group" aria-label="Sellers"></div>
     <h3>Things for sale</h3>
     <div id="flea-items" class="stack" role="group" aria-label="Things for sale"></div>
+  </section>
+
+  <section id="page-crafts" hidden>
+    <h2>Craft Center</h2>
+    <p id="cr-info"></p>
+    <h3>Crafts you can learn</h3>
+    <div id="cr-list" class="stack" role="group" aria-label="Crafts"></div>
+    <h3>The chosen craft</h3>
+    <p id="cr-chosen" aria-live="polite"></p>
+    <div id="cr-actions" class="stack" role="group" aria-label="Classes and projects"></div>
+    <p id="task-crafts-info" aria-live="polite">No task started.</p>
+    <div id="task-crafts" class="stack"></div>
+    <h3>Your craft shelf</h3>
+    <p id="cr-shelf"></p>
+    <div id="cr-sell" class="stack" role="group" aria-label="Craft fair"></div>
   </section>
 
   <section id="page-rooms" hidden>
@@ -851,6 +867,7 @@
 <script src="goals_data.js"></script>
 <script src="visits.js"></script>
 <script src="goals.js"></script>
+<script src="crafts.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

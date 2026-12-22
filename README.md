@@ -6,6 +6,14 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.34.0: the Craft Center
+
+- New Craft Center (Ctrl+I on the computer): learn ten crafts, knitting and crochet, woodworking, pottery, painting, jewelry making, sewing, candle making, leatherworking, soap making and quilting, each with its own teacher.
+- Every craft has three classes, Beginner, Intermediate and Advanced, done one step at a time with real sounds.
+- Every class you pass lets you make a new project, such as a birdhouse, a glazed mug or a silver ring. Buy the materials, make it step by step, and it goes on your craft shelf. Sell everything on your shelf at the craft fair.
+- Crafts count for daily goals, a new mission (The Maker) and two new achievements (Crafty and Artisan).
+- New sounds, real recordings from BigSoundBank (CC0), uncompressed 24-bit 48 kHz: a sewing machine, scissors, a match, sanding and an anvil.
+
 ## New in 2.33.1: a black Pontiac Trans Am
 
 - Everyone now owns a black 1977 Pontiac Firebird Trans Am with gold pinstripes, a gold firebird on the hood, T-tops and a 6.6 litre V8. It is in your Garage; choose it to drive it. It has its own real engine sound.

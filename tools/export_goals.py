@@ -31,3 +31,10 @@ with open(out, "a", encoding="utf-8") as f:
     for n in ["BASE_ROOMS", "HOME_LAYOUT", "DEFAULT_LAYOUT", "SPECIAL_ROOMS", "BEDROOM_SOUND", "BATHROOM_SOUND",
               "ROOM_ACTIONS", "DRIVERS", "GUEST_ACTIVITIES", "SURPRISE_CHANCE"]:
         f.write(f"const HV_{n} = {json.dumps(getattr(hv, n), ensure_ascii=False)};\n")
+
+# 2.34.0: the Craft Center, from crafts.py.
+import crafts as cr  # noqa: E402
+
+with open(out, "a", encoding="utf-8") as f:
+    for n in ["LEVELS", "CLASS_PRICES", "MATERIALS", "SELL_VALUES", "CRAFTS"]:
+        f.write(f"const CR_{n} = {json.dumps(getattr(cr, n), ensure_ascii=False)};\n")

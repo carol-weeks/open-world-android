@@ -374,3 +374,9 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 ## 2.33.1: the black 1977 Pontiac Trans Am
 
 - `veh_transam` (start and drive, 7 seconds) and `veh_transam_loop` (a 2 second seamless engine loop): "Pontiac Trans Am - engine and exhaust sound (YouTube 2tXFxsuuEW4)" by Clifton Slay (YouTube), from Wikimedia Commons, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The Commons copy is Opus; these are uncompressed 44100 Hz 16-bit mono WAV, the format the engine player uses.
+
+## 2.34.0: the Craft Center
+
+Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 48000 Hz 24-bit stereo WAV:
+- `craft_sew`: #1115 Sewing machine, slow speed. `craft_scissors`: #0008 Scissors.
+- `craft_match`: #1271 Match 2. `craft_sand`: #1119 Grinder, sanding. `craft_anvil`: #3589 Anvil 1.

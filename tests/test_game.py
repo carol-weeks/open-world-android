@@ -976,7 +976,7 @@ with sync_playwright() as p:
     check("Goals screen opens", pg.is_visible("#page-goals"))
     check("three daily goals", js("document.querySelectorAll('#goals-daily li').length") == 3)
     check("achievement board", js("document.querySelectorAll('#goals-ach li').length") == js("GS_ACHIEVEMENTS.length"))
-    check("phone picks the same daily goals as the computer", js("JSON.stringify(gsDailyPicks('2026-12-22'))") == "[0,1,4]",
+    check("phone picks the same daily goals as the computer", js("JSON.stringify(gsDailyPicks('2026-12-22'))") == "[6,2,7]",
           js("JSON.stringify(gsDailyPicks('2026-12-22'))"))
     key("goals-missions", "m-hungry_city")
     check("mission started", "Hungry City" in pg.inner_text("#goals-mission-info"), status())
@@ -1031,6 +1031,22 @@ with sync_playwright() as p:
     key("rooms-guest", "bye")
     check("friend says goodbye", js("hvVisits().guest") is None, status())
     js("data.home.active = 'apt'; refreshAll()")
+    # 2.34.0: the Craft Center.
+    go("crafts")
+    check("Craft Center lists ten crafts", js("document.querySelectorAll('#cr-list button').length") == 10)
+    key("cr-list", "c-woodworking")
+    key("cr-actions", "class")
+    check("craft class starts", js("task && task.page") == "crafts", status())
+    for i in range(5):
+        key("task-crafts", f"st-{i}")
+    check("craft class passed", js("data.crafts.levels.woodworking") == 1 and js("task") is None, status())
+    key("cr-actions", "make0")
+    for i in range(5):
+        key("task-crafts", f"st-{i}")
+    check("craft made and on the shelf", "birdhouse" in pg.inner_text("#cr-shelf").lower(), pg.inner_text("#cr-shelf"))
+    key("cr-sell", "sell")
+    check("sold at the craft fair", "craft fair" in status() and js("data.crafts.shelf.length") == 0, status())
+    check("crafts count for goals", js("data.goals.counts.craft") == 2)
     go("goals")
     pg.fill("#story-name", "Test Tale")
     key("goals-write", "new")
