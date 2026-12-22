@@ -36,5 +36,5 @@ with open(out, "a", encoding="utf-8") as f:
 import crafts as cr  # noqa: E402
 
 with open(out, "a", encoding="utf-8") as f:
-    for n in ["LEVELS", "CLASS_PRICES", "MATERIALS", "SELL_VALUES", "CRAFTS"]:
+    for n in ["LEVELS", "CLASS_PRICES", "MATERIALS", "SELL_VALUES", "CRAFTS", "COOKING"]:
         f.write(f"const CR_{n} = {json.dumps(getattr(cr, n), ensure_ascii=False)};\n")

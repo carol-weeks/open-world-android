@@ -94,7 +94,65 @@ function refreshCrafts() {
     : "Your craft shelf is empty. Make a project to fill it.");
   syncButtons($("cr-sell"), [["sell", "Sell everything at the craft fair", crSell]]);
 }
-refreshAll = (orig => function () { orig(); if (data) refreshCrafts(); })(refreshAll);
+// ---- 2.35.0: cooking classes on the Kitchen screen. A dish you cook is eaten, and the leftovers go in the fridge.
+let ckPick = 0;
+function ckCook(c, lv) {
+  if (task) return no("Finish what you are doing first, or tap Stop.");
+  if (lv >= crLevel(c.id)) return no(`Take the ${CR_LEVELS[lv]} ${c.name} class first.`);
+  const cost = CR_MATERIALS[lv], name = c.projects[lv];
+  if (data.money < cost) return no(`Ingredients for ${name.toLowerCase()} cost ${crMoney(cost)}. You do not have enough cash.`);
+  data.money -= cost;
+  if (snd()) Sfx.scene("room", "room_kitchen", 0.2, true);
+  save();
+  startTask("kitchen", `Cooking ${name.toLowerCase()}`, c.classes[lv], () => {
+    const st = crState(data), dl = daily();
+    st.cooked = (st.cooked || 0) + 1;
+    dl.hunger = Math.min(100, dl.hunger + c.hunger[lv]);
+    data.inventory.groceries = (data.inventory.groceries || 0) + 1;
+    data.life.mental = clamp(data.life.mental + 4);
+    sfx("eat_meal", 400);
+    if (typeof goalsTrack === "function") goalsTrack("cook");
+    return `You made ${name.toLowerCase()}! You eat a plate while it is hot, and put the leftovers in your fridge for later.`;
+  }, `You buy ingredients for ${crMoney(cost)} and tie on your apron. Let's cook ${name.toLowerCase()}.`);
+  return true;
+}
+function ckClass(c) {
+  if (task) return no("Finish what you are doing first, or tap Stop.");
+  const lv = crLevel(c.id);
+  if (lv >= CR_LEVELS.length) return no(`You passed every ${c.name} class. Cook a dish instead.`);
+  const price = CR_CLASS_PRICES[lv];
+  if (data.money < price) return no(`The ${CR_LEVELS[lv]} ${c.name} class costs ${crMoney(price)}. You do not have enough cash.`);
+  data.money -= price;
+  const title = `${CR_LEVELS[lv]} ${c.name} class with ${c.teacher}`;
+  if (snd()) Sfx.scene("room", "room_kitchen", 0.2, true);
+  save();
+  startTask("kitchen", title, c.classes[lv], () => {
+    const st = crState(data);
+    st.levels[c.id] = Math.min(CR_LEVELS.length, (st.levels[c.id] || 0) + 1);
+    data.life.mental = clamp(data.life.mental + 5);
+    const n = st.levels[c.id];
+    sfx("fanfare", 400);
+    if (typeof goalsTrack === "function") goalsTrack("cook");
+    return `You passed the ${CR_LEVELS[n - 1]} ${c.name} class! ${c.teacher} says: Well done. Now you can cook ${c.projects[n - 1].toLowerCase()} in your kitchen.`;
+  }, `You pay ${crMoney(price)} and sit down for the ${title}. ${c.teacher} says: Let's begin!`);
+  return true;
+}
+function refreshCooking() {
+  if (!$("ck-list")) return;
+  const c = CR_COOKING[ckPick], lv = crLevel(c.id);
+  syncButtons($("ck-list"), CR_COOKING.map((x, i) => {
+    const l = crLevel(x.id);
+    return ["k-" + x.id, `${x.name} with ${x.teacher}${i === ckPick ? ", chosen" : ""}. ${l >= 3 ? "Master chef" : `Passed ${l} of 3`}`,
+      () => { ckPick = i; sfx("cook_timer"); refreshAll(); say(`${x.name}. ${x.about}`); }, x.about];
+  }));
+  setText("ck-info", `${c.name} with ${c.teacher}. ${c.about} ` +
+    (lv >= 3 ? "You passed all three classes." : `Next class: ${CR_LEVELS[lv]}, ${crMoney(CR_CLASS_PRICES[lv])}.`));
+  syncButtons($("ck-actions"), [
+    ...(lv < 3 ? [["class", `Take the ${CR_LEVELS[lv]} ${c.name} class, ${crMoney(CR_CLASS_PRICES[lv])}`, () => ckClass(c)]] : []),
+    ...c.projects.slice(0, lv).map((p, i) => ["cook" + i, `Cook ${p.toLowerCase()}: ingredients ${crMoney(CR_MATERIALS[i])}`, () => ckCook(c, i)]),
+  ]);
+}
+refreshAll = (orig => function () { orig(); if (data) { refreshCrafts(); refreshCooking(); } })(refreshAll);
 if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.crafts = ["page_college", 0.2];
 if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.crafts = "carefree";
 if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.crafts = "class_book";

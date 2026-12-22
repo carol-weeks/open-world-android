@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.35.0: cooking classes in the Kitchen
+
+- The Kitchen tab (Alt+X on the computer) has cooking classes: Baking with Chef Marie, Italian Cooking with Chef Marco, Grilling and Barbecue with Pitmaster Earl, Mexican Cooking with Chef Lupe and Asian Cooking with Chef Lin.
+- Each cuisine has three classes, Beginner, Intermediate and Advanced, cooked along one step at a time with real kitchen sounds.
+- Every class you pass adds a dish you can cook any time, such as chocolate chip cookies, homemade pizza or smoked ribs. Buy the ingredients, cook it step by step, eat a plate, and the leftovers go in your fridge.
+
 ## New in 2.34.1: crocheting and four more crafts
 
 - Crocheting is now its own craft at the Craft Center, taught by Aunt Lucy: crocheted coasters, a crocheted teddy bear and a granny-square blanket.

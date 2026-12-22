@@ -1047,6 +1047,20 @@ with sync_playwright() as p:
     key("cr-sell", "sell")
     check("sold at the craft fair", "craft fair" in status() and js("data.crafts.shelf.length") == 0, status())
     check("crafts count for goals", js("data.goals.counts.craft") == 2)
+    # 2.35.0: cooking classes on the Kitchen screen.
+    go("kitchen")
+    check("five cooking classes", js("document.querySelectorAll('#ck-list button').length") == 5 and "Chef Marie" in pg.inner_text("#ck-list"))
+    key("ck-list", "k-cook_italian")
+    key("ck-actions", "class")
+    check("cooking class starts", js("task && task.page") == "kitchen", status())
+    for i in range(5):
+        key("task-kitchen", f"st-{i}")
+    check("cooking class passed", js("data.crafts.levels.cook_italian") == 1 and "Chef Marco" in status(), status())
+    js("daily().hunger = 10; data.inventory.groceries = 0")
+    key("ck-actions", "cook0")
+    for i in range(5):
+        key("task-kitchen", f"st-{i}")
+    check("cooked dish eaten, leftovers in the fridge", js("daily().hunger") > 10 and js("data.inventory.groceries") == 1 and "leftovers" in status(), status())
     go("goals")
     pg.fill("#story-name", "Test Tale")
     key("goals-write", "new")
