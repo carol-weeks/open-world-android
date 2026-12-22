@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.34.1: crocheting and four more crafts
+
+- Crocheting is now its own craft at the Craft Center, taught by Aunt Lucy: crocheted coasters, a crocheted teddy bear and a granny-square blanket.
+- Knitting with Grandma Rose now ends with a cozy knitted sweater.
+- Four more crafts: embroidery and cross-stitch, macrame, scrapbooking and card making, and origami. Fifteen crafts in all.
+
 ## New in 2.34.0: the Craft Center
 
 - New Craft Center (Ctrl+I on the computer): learn ten crafts, knitting and crochet, woodworking, pottery, painting, jewelry making, sewing, candle making, leatherworking, soap making and quilting, each with its own teacher.

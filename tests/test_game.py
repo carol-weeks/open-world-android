@@ -1033,7 +1033,7 @@ with sync_playwright() as p:
     js("data.home.active = 'apt'; refreshAll()")
     # 2.34.0: the Craft Center.
     go("crafts")
-    check("Craft Center lists ten crafts", js("document.querySelectorAll('#cr-list button').length") == 10)
+    check("Craft Center lists fifteen crafts, crocheting too", js("document.querySelectorAll('#cr-list button').length") == 15 and "Crocheting" in pg.inner_text("#cr-list"))
     key("cr-list", "c-woodworking")
     key("cr-actions", "class")
     check("craft class starts", js("task && task.page") == "crafts", status())
