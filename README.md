@@ -6,6 +6,10 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.33.1: a black Pontiac Trans Am
+
+- Everyone now owns a black 1977 Pontiac Firebird Trans Am with gold pinstripes, a gold firebird on the hood, T-tops and a 6.6 litre V8. It is in your Garage; choose it to drive it. It has its own real engine sound.
+
 ## New in 2.33.0: goals, missions, stories, Sona AI food delivery, rooms and visitors
 
 - New tab Goals, Missions and Story (Ctrl+D on the computer): three daily goals every day with rewards, missions with several parts, an achievement board with 26 achievements, and story lines. Follow a built-in story (New in Town, Food Empire, Fresh Start), where some chapters let you choose what happens next, or write your own story chapter by chapter and play it.

@@ -184,10 +184,11 @@ with sync_playwright() as p:
     check("everyone has a license and a CDL", js("data.licenses.drivers === true && data.school.cdl === true"))
     check("free cars in the garage", js("""['Chevy Camaro', 'Cadillac DeVille', 'Dodge Viper', '1967 Chevy Impala', 'Chevy Nova']
         .every(n => data.owned.includes(TRUCKS.findIndex(t => t.name === n)))"""))
-    check("free cars are last, same as the computer", js("TRUCKS.slice(-13, -8).map(t => t.name).join()") == "Cadillac DeVille,Dodge Viper,1967 Chevy Impala,Chevy Nova,1968 Chevy Corvette Stingray")
-    check("electric vehicles are last, same as the computer", js("TRUCKS.slice(-8).map(t => t.name).join()") == "Tesla Model 3,Tesla Model Y,Chevy Bolt EV,Nissan Leaf,Ford Mustang Mach-E,Ford F-150 Lightning,Hyundai Ioniq 5,Rivian R1T")
+    check("free cars are last, same as the computer", js("TRUCKS.slice(-14, -9).map(t => t.name).join()") == "Cadillac DeVille,Dodge Viper,1967 Chevy Impala,Chevy Nova,1968 Chevy Corvette Stingray")
+    check("electric vehicles are last, same as the computer", js("TRUCKS.slice(-9, -1).map(t => t.name).join()") == "Tesla Model 3,Tesla Model Y,Chevy Bolt EV,Nissan Leaf,Ford Mustang Mach-E,Ford F-150 Lightning,Hyundai Ioniq 5,Rivian R1T")
+    check("the black Trans Am is at the very end, same as the computer", js("TRUCKS[TRUCKS.length - 1].name") == "1977 Pontiac Trans Am" and js("data.owned.includes(TRUCKS.length - 1)"))
     check("an old save gets them too", js("""(() => { const d = { owned: [0], licenses: {}, school: {} }; giveEveryone(d);
-        return d.owned.length === 6 && giveEveryone(d).length === 0 && d.licenses.drivers; })()"""))
+        return d.owned.length === 7 && d.owned.includes(TRUCKS.length - 1) && TRUCKS[TRUCKS.length - 1].name === '1977 Pontiac Trans Am' && TRUCKS[TRUCKS.length - 1].sound === 'veh_transam' && giveEveryone(d).length === 0 && d.licenses.drivers; })()"""))
     # Food delivery, Uber and Lyft (the waits are shortened for the test).
     money_before = js("data.money")
     js("window.RF_WAIT_MS = 50; window.HV_STEP_MS = 10; data.money = 500; daily().hunger = 10; rfPlace = 3; trip = null; daily().commute.place = 'home'")

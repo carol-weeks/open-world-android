@@ -370,3 +370,7 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 - `ai_drone`: the first 9 seconds of #3545 Drone 1, faded in and out.
 - `door_bell`: #2365 Doorbell 6, silence trimmed.
 - `door_knock`: #0374 Knock on a light door, the first 3.2 seconds.
+
+## 2.33.1: the black 1977 Pontiac Trans Am
+
+- `veh_transam` (start and drive, 7 seconds) and `veh_transam_loop` (a 2 second seamless engine loop): "Pontiac Trans Am - engine and exhaust sound (YouTube 2tXFxsuuEW4)" by Clifton Slay (YouTube), from Wikimedia Commons, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The Commons copy is Opus; these are uncompressed 44100 Hz 16-bit mono WAV, the format the engine player uses.
