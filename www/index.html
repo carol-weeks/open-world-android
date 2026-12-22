@@ -28,6 +28,7 @@
   <button data-page="workday">Work Day</button>
   <button data-page="dealership">Car Dealership</button>
   <button data-page="home">Home</button>
+  <button data-page="rooms">Rooms, Front Door and Visitors</button>
   <button data-page="office">Home Office</button>
   <button data-page="cleaning">Aqua Sona and Sona Cleaning Services</button>
   <button data-page="kitchen">Kitchen</button>
@@ -39,6 +40,7 @@
   <button data-page="friends">Friends</button>
   <button data-page="notifications">Notifications</button>
   <button data-page="streak">Daily Streak</button>
+  <button data-page="goals">Goals, Missions and Story</button>
   <button data-page="pregnancy">Pregnancy</button>
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
@@ -379,6 +381,51 @@
     <div id="flea-items" class="stack" role="group" aria-label="Things for sale"></div>
   </section>
 
+  <section id="page-rooms" hidden>
+    <h2>Rooms, Front Door and Visitors</h2>
+    <p id="rooms-info"></p>
+    <h3>Front door</h3>
+    <p id="rooms-door-info" aria-live="polite"></p>
+    <div id="rooms-door" class="stack" role="group" aria-label="Front door"></div>
+    <h3>Rooms in your home</h3>
+    <div id="rooms-list" class="stack" role="group" aria-label="Rooms"></div>
+    <p id="rooms-here"></p>
+    <div id="rooms-actions" class="stack" role="group" aria-label="Things to do in this room"></div>
+    <h3>Invite a friend over</h3>
+    <div id="rooms-friends" class="stack" role="group" aria-label="Your friends"></div>
+    <h3>While a friend is over</h3>
+    <p id="rooms-guest-info"></p>
+    <div id="rooms-guest" class="stack" role="group" aria-label="Things to do together"></div>
+  </section>
+
+  <section id="page-goals" hidden>
+    <h2>Goals, Missions and Story</h2>
+    <p id="goals-info"></p>
+    <h3>Today's goals</h3>
+    <ul id="goals-daily" aria-label="Today's goals"></ul>
+    <h3>Missions</h3>
+    <p id="goals-mission-info" aria-live="polite"></p>
+    <div id="goals-missions" class="stack" role="group" aria-label="Missions"></div>
+    <h3>Story line: follow a story, or write your own</h3>
+    <p id="goals-story-info" aria-live="polite"></p>
+    <div id="goals-story" class="stack" role="group" aria-label="Stories"></div>
+    <h3>Write your own story</h3>
+    <p id="goals-write-info"></p>
+    <label for="story-name">Name of a new story</label>
+    <input id="story-name" type="text" autocomplete="off" maxlength="60">
+    <label for="chapter-title">Chapter title</label>
+    <input id="chapter-title" type="text" autocomplete="off" maxlength="80">
+    <label for="chapter-text">What happens in this chapter</label>
+    <textarea id="chapter-text" rows="4" maxlength="1000"></textarea>
+    <label for="chapter-goal">Goal to finish the chapter</label>
+    <select id="chapter-goal"></select>
+    <label for="chapter-count">How many times</label>
+    <input id="chapter-count" type="number" min="1" max="20" value="1">
+    <div id="goals-write" class="stack" role="group" aria-label="Write your own story"></div>
+    <h3>Achievement board</h3>
+    <ul id="goals-ach" aria-label="Achievement board"></ul>
+  </section>
+
   <section id="page-vape" hidden>
     <h2>Vape Shop</h2>
     <p id="vape-info"></p>
@@ -416,6 +463,11 @@
     <p id="rf-info"></p>
     <h3>Order food delivery to your door</h3>
     <div id="rf-food" class="stack" role="group" aria-label="Food delivery"></div>
+    <h3>Sona AI food delivery: say what you feel like, and the AI picks and sends it</h3>
+    <label for="ai-craving">What do you feel like eating?</label>
+    <input id="ai-craving" type="text" autocomplete="off" maxlength="80" placeholder="For example: something spicy and cheap">
+    <p id="ai-info" aria-live="polite">Sona AI is ready. Type what you feel like, then tap Ask Sona AI.</p>
+    <div id="ai-food" class="stack" role="group" aria-label="Sona AI food delivery"></div>
     <h3>Get a ride with Uber or Lyft</h3>
     <div id="rf-ride" class="stack" role="group" aria-label="Uber and Lyft rides"></div>
     <h3>Optional job: drive for Uber or Lyft, or deliver food for Uber Eats. Your car drives itself.</h3>
@@ -796,6 +848,9 @@
 <script src="cleaning.js"></script>
 <script src="shop_jobs.js"></script>
 <script src="cafe.js"></script>
+<script src="goals_data.js"></script>
+<script src="visits.js"></script>
+<script src="goals.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

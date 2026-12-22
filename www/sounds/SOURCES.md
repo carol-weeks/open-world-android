@@ -364,3 +364,9 @@ of the original recordings (since 2.27.1; the computer game plays 24-bit sounds 
 - `vape_hit`: the coil sizzle while you pull is #1486 Air leak (filtered high), with the soft crackle of
   #2132 Cigarette 1, then the long exhale of #1405 Sigh by the mouth.
 - `page_vape` (a 30 second seamless loop): #2561 Coffee shop at the Capucins, with three people taking vape hits.
+## 2.33.0: Sona AI delivery drone, doorbell and door knock
+
+Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 48000 Hz 24-bit stereo WAV:
+- `ai_drone`: the first 9 seconds of #3545 Drone 1, faded in and out.
+- `door_bell`: #2365 Doorbell 6, silence trimmed.
+- `door_knock`: #0374 Knock on a light door, the first 3.2 seconds.

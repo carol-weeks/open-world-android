@@ -6,6 +6,15 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.33.0: goals, missions, stories, Sona AI food delivery, rooms and visitors
+
+- New tab Goals, Missions and Story (Ctrl+D on the computer): three daily goals every day with rewards, missions with several parts, an achievement board with 26 achievements, and story lines. Follow a built-in story (New in Town, Food Empire, Fresh Start), where some chapters let you choose what happens next, or write your own story chapter by chapter and play it.
+- Sona AI food delivery on the Food Delivery tab: type what you feel like eating, pick a budget, and Sona AI picks the meal and says why. A self-driving robot car or a delivery drone brings it. It can also order by itself when you get very hungry.
+- Food comes to your front door. While it is on the way you hear each step (order accepted, cooking, picked up, almost there). Then the doorbell rings; answer the door (Ctrl+R on the computer) and you are told your order was successful, and you get your food. Away from home, the driver finds you.
+- Every home has bedrooms and bathrooms, more in bigger homes, and the grandest homes have a dining room, home theater or game room. New tab Rooms, Front Door and Visitors (Ctrl+R): walk into any room and nap, shower, brush your teeth and more.
+- Invite a friend over and hear each step until they knock. Answer the door, then chat, watch TV, share a snack, play a board game, listen to music or give a tour of your home. Now and then a friend drops by on their own.
+- New sounds, uncompressed 24-bit 48 kHz from BigSoundBank (CC0): a delivery drone, a doorbell and a door knock.
+
 ## New in 2.29.4: work at the Vape Shop
 
 - The Vape Shop screen has its own work section: get hired as a Sales Associate or Manager, then work a shift step by step (unlock, check IDs, help customers, ring up sales, restock, count the register).
