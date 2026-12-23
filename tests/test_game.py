@@ -73,8 +73,13 @@ with sync_playwright() as p:
     pg.click("#start-game")
     check("players get their money, on the Home screen", js("data.money") == 90467.49 and pg.is_visible("#page-home"))
     check("daily streak paid once on start", js("data.streak.count") == 1 and js("claimDailyStreak(data)") is None)
-    check("developers get more, once", js("""['Josh','carol Weeks',' CHASE','Kevin'].every(n => {
-        const d = newSave(); d.driver = n; grantMoney(d); grantMoney(d); return d.money >= 2365946; })"""))
+    check("developers get $800,000,000, once", js("""['Josh','carol Weeks',' CHASE','Kevin'].every(n => {
+        const d = newSave(); d.driver = n; const m = d.money; grantMoney(d); grantMoney(d); return d.money === m + 800000000; })"""))
+    check("developers with a game going get it once too", js("""(() => {
+        const d = newSave(); d.driver = 'Carol'; d.grant = true; d.money = 1000;
+        const said = grantMoney(d); grantMoney(d); return said.includes('800,000,000') && d.money === 800001000; })()"""))
+    check("other players already paid get nothing more", js("""(() => {
+        const d = newSave(); d.driver = 'Alex'; d.grant = true; const m = d.money; return grantMoney(d) === '' && d.money === m; })()"""))
     check("every city has a home with full-size kitchen, coffee pot, and fridge", js("Object.keys(CITIES).every(c => HOMES.some(h => h.city === c && h.desc.includes('Coffee Pot') && h.desc.includes('Fridge')) && PLACE_SOUNDS[c] && Sfx)"))
     js("data.money = 1000; refreshAll()")
     go("bank"); key("bank-actions", "open")
@@ -1097,6 +1102,21 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     check("every daily achievement earned", js("data.goals.dach.done.every(Boolean)") and js("data.goals.dach.bonus"), pg.inner_text("#dach-list"))
     check("earned shown", pg.inner_text("#dach-list").count("Earned:") == 4, pg.inner_text("#dach-list"))
+    # 2.38.0: Must Do Today
+    js("data.goals.musts = {}; gsRollDay(data); refreshAll()")
+    go("mustdo")
+    check("Must Do Today screen opens", pg.is_visible("#page-mustdo") and "Must Do streak" in pg.inner_text("#must-info"), pg.inner_text("#must-info"))
+    check("six things to do listed", js("document.querySelectorAll('#must-list li').length") == 6, pg.inner_text("#must-list"))
+    check("phone has the same Must Do list as the computer", js("GS_MUST_DO.map(m => m[0]).join(',')") ==
+          "must_reward,must_eat,must_work,must_exercise,must_out,must_friend", js("GS_MUST_DO.map(m => m[0]).join(',')"))
+    js("(() => { for (const e of ['streak', 'food_order', 'gig', 'gym', 'ride', 'visit']) gsRecord(data, e); refreshAll(); })()")
+    pg.wait_for_timeout(600)
+    check("everything on the Must Do list done", js("data.goals.musts.done.every(Boolean)") and js("data.goals.musts.bonus")
+          and js("data.goals.dstats.must_days") >= 1, pg.inner_text("#must-list"))
+    check("Must Do shown as done", pg.inner_text("#must-list").count(": done.") == 6, pg.inner_text("#must-list"))
+    check("Must Do streak grows day by day", js("""(() => { const d = {money: 0};
+        for (const day of ['2026-12-23', '2026-12-24']) for (const e of ['streak', 'cook', 'task', 'gym', 'trip', 'friend']) gsRecord(d, e, 1, day);
+        return gsMustStreak(d, '2026-12-24') === 2 && gsMustStreak(d, '2026-12-26') === 0; })()"""))
     js("(() => { const d = {money: 0}; gsRecord(d, 'task', 1, '2026-12-23'); gsRecord(d, 'task', 1, '2026-12-24'); window._dt = d.goals.counts.task - d.goals.dmissions.base.task; })()")
     check("the first thing after midnight counts for the new day", js("window._dt") == 1)
     # 2.37.0: the Bowling Alley.

@@ -6,6 +6,13 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.38.0: Must Do Today, and $800,000,000 for developers
+
+- New Must Do Today screen (Ctrl+Shift+D on the computer). It lists the everyday things you must do each day, the same six every day: collect your Daily Streak reward, eat a meal, go to work, get some exercise, get out of the house and spend time with someone.
+- Each one pays $3,000, and doing all six pays a $15,000 bonus. Your Must Do streak counts the days in a row you did everything.
+- Hear what is left says what you still have to do today.
+- Every developer of the game gets $800,000,000, once, also when they already had a game going.
+
 ## New in 2.37.0: the Bowling Alley
 
 - New Bowling Alley screen. Bowl ten frames with real ten-pin scoring, by yourself or against a friend or one of the regulars.
