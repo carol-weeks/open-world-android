@@ -1051,6 +1051,8 @@ with sync_playwright() as p:
     go("kitchen")
     check("five cooking classes", js("document.querySelectorAll('#ck-list button').length") == 5 and "Chef Marie" in pg.inner_text("#ck-list"))
     key("ck-list", "k-cook_italian")
+    js("(() => { const dl = gsDaily(data, data.goals); dl.done = dl.done.map(() => true); dl.bonus = true; })()")  # today's goals must not talk over the class
+    cook0 = js("data.goals.counts.cook")
     key("ck-actions", "class")
     check("cooking class starts", js("task && task.page") == "kitchen", status())
     for i in range(5):
@@ -1061,6 +1063,17 @@ with sync_playwright() as p:
     for i in range(5):
         key("task-kitchen", f"st-{i}")
     check("cooked dish eaten, leftovers in the fridge", js("daily().hunger") > 10 and js("data.inventory.groceries") == 1 and "leftovers" in status(), status())
+    # 2.35.1: missions count each thing once, and count every way to do it
+    check("a cooking class and a dish count once each", js("data.goals.counts.cook") == cook0 + 2, js("data.goals.counts.cook"))
+    f0 = js("data.goals.counts.friend")
+    js("data.friend_requests.sent.push('Kevin'); acceptSentRequest('Kevin', true)")
+    check("a friend who accepts your request counts", js("data.goals.counts.friend") == f0 + 1)
+    js("data.friends = data.friends.filter(n => n !== 'Chase'); addFriend(everyoneJoined().find(p => p.name === 'Chase') || {name: 'Chase'})")
+    check("a friend you add counts", js("data.goals.counts.friend") == f0 + 2)
+    t0 = js("data.goals.counts.trip")
+    js("data.fuel = 200; daily().commute.place = 'home'; daily().commute.stage = 'running'; destPick = DAILY_DESTINATIONS.findIndex(d => d[0] === 'gym'); startCommute(true)")
+    pg.wait_for_timeout(5600)
+    check("a quick drive counts as a drive", js("data.goals.counts.trip") == t0 + 1, status())
     go("goals")
     pg.fill("#story-name", "Test Tale")
     key("goals-write", "new")

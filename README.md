@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.35.1: missions fixed
+
+- Road Warrior: the Quick drive now counts as a drive. Before, only the full drive counted.
+- Social Butterfly: every new friend now counts, also friends who accept your request and friends you add yourself. Before, only requests you accepted counted, so the mission could get stuck.
+- Healthy Life on the phone: a cooking class or a dish now counts once, not twice.
+
 ## New in 2.35.0: cooking classes in the Kitchen
 
 - The Kitchen tab (Alt+X on the computer) has cooking classes: Baking with Chef Marie, Italian Cooking with Chef Marco, Grilling and Barbecue with Pitmaster Earl, Mexican Cooking with Chef Lupe and Asian Cooking with Chef Lin.

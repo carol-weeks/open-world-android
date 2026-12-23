@@ -376,6 +376,9 @@ finishTrip = (orig => function () { const job = trip && trip.job; orig(); if (jo
 buyItem = (orig => function (it) { const m = data.money, r = orig(it); if (data.money < m && it.kind !== "phone") goalsTrack("buy"); return r; })(buyItem);
 buyMallItem = (orig => function (it) { const m = data.money, r = orig(it); if (data.money < m) goalsTrack("buy"); return r; })(buyMallItem);
 acceptFriendRequest = (orig => function (p) { const had = data.friends.includes(p.name), r = orig(p); if (!had) goalsTrack("friend"); return r; })(acceptFriendRequest);
+// 2.35.1: friends who accept your request, and friends you add yourself, count for missions too.
+acceptSentRequest = (orig => function (name, quiet) { const had = data.friends.includes(name), r = orig(name, quiet); if (!had && data.friends.includes(name)) goalsTrack("friend"); return r; })(acceptSentRequest);
+addFriend = (orig => function (p) { const had = data.friends.includes(p.name), r = orig(p); if (!had && data.friends.includes(p.name)) goalsTrack("friend"); return r; })(addFriend);
 checkDailyStreak = (orig => function () { const r = orig(); if (r) goalsTrack("streak"); return r; })(checkDailyStreak);
 
 // ---- the Goals, Missions and Story screen

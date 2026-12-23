@@ -111,7 +111,6 @@ function ckCook(c, lv) {
     data.inventory.groceries = (data.inventory.groceries || 0) + 1;
     data.life.mental = clamp(data.life.mental + 4);
     sfx("eat_meal", 400);
-    if (typeof goalsTrack === "function") goalsTrack("cook");
     return `You made ${name.toLowerCase()}! You eat a plate while it is hot, and put the leftovers in your fridge for later.`;
   }, `You buy ingredients for ${crMoney(cost)} and tie on your apron. Let's cook ${name.toLowerCase()}.`);
   return true;
@@ -132,7 +131,6 @@ function ckClass(c) {
     data.life.mental = clamp(data.life.mental + 5);
     const n = st.levels[c.id];
     sfx("fanfare", 400);
-    if (typeof goalsTrack === "function") goalsTrack("cook");
     return `You passed the ${CR_LEVELS[n - 1]} ${c.name} class! ${c.teacher} says: Well done. Now you can cook ${c.projects[n - 1].toLowerCase()} in your kitchen.`;
   }, `You pay ${crMoney(price)} and sit down for the ${title}. ${c.teacher} says: Let's begin!`);
   return true;
