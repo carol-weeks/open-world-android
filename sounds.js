@@ -124,15 +124,30 @@ window.Sfx = (() => {
     }
     if (then) lazy[name].push(then);
   }
+  // 2.29.2: at most FX_MAX effects at once (the oldest stops), and the same sound is not started
+  // again within FX_REPEAT_MS, so running through the shops cannot pile up hundreds of sounds.
+  const FX_MAX = 12, FX_REPEAT_MS = 90, fxPlaying = [], fxStarted = {};
   function play(name, pan = 0, vol = 0.75) {
     if (!enabled || !ac()) return false;
     if (name.startsWith("veh_") && !bufs[name]) { need(name, () => play(name, pan, vol)); return true; }
+    const base = name, now = Date.now();
     name = pick(name);
-    if (!bufs[name]) return false;
+    // 2.37.0: any sound not in NAMES loads the first time it is needed (before, only vehicle sounds did, so the
+    // doorbell, the delivery drone, the craft sounds and other newer sounds stayed silent on the phone).
+    if (!bufs[name]) {
+      if (NAMES.includes(name)) return false;            // still loading with the others
+      need(name, () => play(base, pan, vol));
+      return true;
+    }
+    if (now - (fxStarted[base] || 0) < FX_REPEAT_MS) return true;
+    fxStarted[base] = now;
+    while (fxPlaying.length >= FX_MAX) { try { fxPlaying.shift().stop(); } catch (e) { /* already finished */ } }
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = bufs[name];
     g.gain.value = vol;
     s.connect(g).connect(out(pan));
+    s.onended = () => { const i = fxPlaying.indexOf(s); if (i >= 0) fxPlaying.splice(i, 1); };
+    fxPlaying.push(s);
     s.start();
     return true;
   }
@@ -158,7 +173,11 @@ window.Sfx = (() => {
     hush(chan);
     const picked = pick(name);
     if (!bufs[picked]) {
-      if (loop) pendingScenes[chan] = { name, vol, loop };
+      if (loop) {
+        pendingScenes[chan] = { name, vol, loop };
+        // 2.37.0: a scene not in NAMES loads now, then starts if it is still wanted.
+        if (!NAMES.includes(picked)) need(picked, () => { const pend = pendingScenes[chan]; if (pend && pend.name === name && !chans[chan]) scene(chan, name, vol, loop); });
+      }
       return;
     }
     const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime;

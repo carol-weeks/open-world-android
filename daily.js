@@ -135,7 +135,7 @@ function taskPress(key) {
   return true;
 }
 function refreshTaskBox(page) {
-  for (const p of ["mechanic", "gym", "kitchen", "office"]) {
+  for (const p of ["mechanic", "gym", "kitchen", "office", "cleaning", "vape", "crafts", "bowling"]) {
     const box = $(`task-${p}`);
     if (!box) continue;
     if (!task || task.page !== p) { syncButtons(box, []); setText(`task-${p}-info`, p === page ? "Done." : "No task started."); continue; }
@@ -255,7 +255,7 @@ function startCommute(easy) {
     data.fuel = Math.max(0, data.fuel - km * truckStats().lpk * 0.1);
     if (snd()) Sfx.play("pass_whoosh");
     say(`You pull out and drive ${km.toFixed(1)} km to ${job.to}.`);
-    setTimeout(() => { sfx("air_brake"); arrive(job, 0, 0); }, 5000);
+    setTimeout(() => { sfx("air_brake"); if (typeof goalsTrack === "function") goalsTrack("trip"); arrive(job, 0, 0); }, 5000);
     return true;
   }
   beginTrip(new Trip(job, truckStats(), data.settings, data.fuel));
@@ -483,7 +483,7 @@ function officeWfh() {
   if (!data.employment.hired) return no("You do not have a job yet. Apply for one below.");
   const role = findRole(data.employment.role_id);
   if (!remoteOk(role)) return no(`Your job as ${data.employment.role_title} has to be done on site. Drive to work on the Drive screen.`);
-  startTask("office", "Work from home shift", roleCategory(role) === "it" ? DAILY_IT_WFH_STEPS : DAILY_WFH_STEPS, () => {
+  startTask("office", "Work from home shift", role.wfh_steps || (roleCategory(role) === "it" ? DAILY_IT_WFH_STEPS : DAILY_WFH_STEPS), () => {
     workShift(); daily().wfh_shifts += 1;
     return "You worked from home.";
   }, "You put on your headset.");

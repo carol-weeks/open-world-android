@@ -28,7 +28,9 @@
   <button data-page="workday">Work Day</button>
   <button data-page="dealership">Car Dealership</button>
   <button data-page="home">Home</button>
+  <button data-page="rooms">Rooms, Front Door and Visitors</button>
   <button data-page="office">Home Office</button>
+  <button data-page="cleaning">Aqua Sona and Sona Cleaning Services</button>
   <button data-page="kitchen">Kitchen</button>
   <button data-page="gym">Gym</button>
   <button data-page="store">Store</button>
@@ -38,10 +40,17 @@
   <button data-page="friends">Friends</button>
   <button data-page="notifications">Notifications</button>
   <button data-page="streak">Daily Streak</button>
+  <button data-page="goals">Goals, Missions and Story</button>
+  <button data-page="dailygoals">Daily Goals</button>
+  <button data-page="mustdo">Must Do Today</button>
+  <button data-page="dailymissions">Daily Missions</button>
+  <button data-page="dailyach">Daily Achievements</button>
   <button data-page="pregnancy">Pregnancy</button>
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="classes">Classes: Archery and College</button>
+  <button data-page="crafts">Craft Center: Learn Crafts</button>
+  <button data-page="bowling">Bowling Alley</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
   <button data-page="family">Family and Joint Banking</button>
   <button data-page="children" hidden>Children</button>
@@ -378,6 +387,100 @@
     <div id="flea-items" class="stack" role="group" aria-label="Things for sale"></div>
   </section>
 
+  <section id="page-crafts" hidden>
+    <h2>Craft Center</h2>
+    <p id="cr-info"></p>
+    <h3>Crafts you can learn</h3>
+    <div id="cr-list" class="stack" role="group" aria-label="Crafts"></div>
+    <h3>The chosen craft</h3>
+    <p id="cr-chosen" aria-live="polite"></p>
+    <div id="cr-actions" class="stack" role="group" aria-label="Classes and projects"></div>
+    <p id="task-crafts-info" aria-live="polite">No task started.</p>
+    <div id="task-crafts" class="stack"></div>
+    <h3>Your craft shelf</h3>
+    <p id="cr-shelf"></p>
+    <div id="cr-sell" class="stack" role="group" aria-label="Craft fair"></div>
+  </section>
+
+  <section id="page-rooms" hidden>
+    <h2>Rooms, Front Door and Visitors</h2>
+    <p id="rooms-info"></p>
+    <h3>Front door</h3>
+    <p id="rooms-door-info" aria-live="polite"></p>
+    <div id="rooms-door" class="stack" role="group" aria-label="Front door"></div>
+    <h3>Rooms in your home</h3>
+    <div id="rooms-list" class="stack" role="group" aria-label="Rooms"></div>
+    <p id="rooms-here"></p>
+    <div id="rooms-actions" class="stack" role="group" aria-label="Things to do in this room"></div>
+    <h3>Invite a friend over</h3>
+    <div id="rooms-friends" class="stack" role="group" aria-label="Your friends"></div>
+    <h3>While a friend is over</h3>
+    <p id="rooms-guest-info"></p>
+    <div id="rooms-guest" class="stack" role="group" aria-label="Things to do together"></div>
+  </section>
+
+  <section id="page-goals" hidden>
+    <h2>Goals, Missions and Story</h2>
+    <p id="goals-info"></p>
+    <h3>Today's goals</h3>
+    <ul id="goals-daily" aria-label="Today's goals"></ul>
+    <h3>Missions</h3>
+    <p id="goals-mission-info" aria-live="polite"></p>
+    <div id="goals-missions" class="stack" role="group" aria-label="Missions"></div>
+    <h3>Story line: follow a story, or write your own</h3>
+    <p id="goals-story-info" aria-live="polite"></p>
+    <div id="goals-story" class="stack" role="group" aria-label="Stories"></div>
+    <h3>Write your own story</h3>
+    <p id="goals-write-info"></p>
+    <label for="story-name">Name of a new story</label>
+    <input id="story-name" type="text" autocomplete="off" maxlength="60">
+    <label for="chapter-title">Chapter title</label>
+    <input id="chapter-title" type="text" autocomplete="off" maxlength="80">
+    <label for="chapter-text">What happens in this chapter</label>
+    <textarea id="chapter-text" rows="4" maxlength="1000"></textarea>
+    <label for="chapter-goal">Goal to finish the chapter</label>
+    <select id="chapter-goal"></select>
+    <label for="chapter-count">How many times</label>
+    <input id="chapter-count" type="number" min="1" max="20" value="1">
+    <div id="goals-write" class="stack" role="group" aria-label="Write your own story"></div>
+    <h3>Achievement board</h3>
+    <ul id="goals-ach" aria-label="Achievement board"></ul>
+  </section>
+
+  <section id="page-dailygoals" hidden>
+    <h2>Daily Goals</h2>
+    <p id="dgoals-info"></p>
+    <h3>Today's goals</h3>
+    <ul id="dgoals-list" aria-label="Today's goals"></ul>
+    <div id="dgoals-actions" class="stack" role="group" aria-label="Daily goals"></div>
+    <h3>The last 7 days</h3>
+    <ul id="dgoals-hist" aria-label="The last 7 days"></ul>
+  </section>
+
+  <section id="page-dailymissions" hidden>
+    <h2>Daily Missions</h2>
+    <p id="dmissions-info"></p>
+    <h3>Today's missions (all three run at once)</h3>
+    <ul id="dmissions-list" aria-label="Today's missions"></ul>
+    <div id="dmissions-actions" class="stack" role="group" aria-label="Daily missions"></div>
+  </section>
+
+  <section id="page-mustdo" hidden>
+    <h2>Must Do Today</h2>
+    <p id="must-info"></p>
+    <h3>Things you must do today (the same list every day)</h3>
+    <ul id="must-list" aria-label="Must Do Today"></ul>
+    <div id="must-actions" class="stack" role="group" aria-label="Must Do Today"></div>
+  </section>
+
+  <section id="page-dailyach" hidden>
+    <h2>Daily Achievements</h2>
+    <p id="dach-info"></p>
+    <h3>Today's achievements</h3>
+    <ul id="dach-list" aria-label="Today's achievements"></ul>
+    <div id="dach-actions" class="stack" role="group" aria-label="Daily achievements"></div>
+  </section>
+
   <section id="page-vape" hidden>
     <h2>Vape Shop</h2>
     <p id="vape-info"></p>
@@ -385,6 +488,11 @@
     <div id="vape-shelf" class="stack" role="group" aria-label="Vape shop shelf"></div>
     <h3>Flavor</h3>
     <div id="vape-flavors" class="stack" role="group" aria-label="Flavors"></div>
+    <h3>Work at the Vape Shop</h3>
+    <p id="vape-work-info"></p>
+    <p id="task-vape-info" aria-live="polite">No task started.</p>
+    <div id="task-vape" class="stack"></div>
+    <div id="vape-work" class="stack" role="group" aria-label="Vape Shop jobs"></div>
   </section>
 
   <section id="page-gas" hidden>
@@ -410,11 +518,42 @@
     <p id="rf-info"></p>
     <h3>Order food delivery to your door</h3>
     <div id="rf-food" class="stack" role="group" aria-label="Food delivery"></div>
+    <h3>Sona AI food delivery: say what you feel like, and the AI picks and sends it</h3>
+    <label for="ai-craving">What do you feel like eating?</label>
+    <input id="ai-craving" type="text" autocomplete="off" maxlength="80" placeholder="For example: something spicy and cheap">
+    <p id="ai-info" aria-live="polite">Sona AI is ready. Type what you feel like, then tap Ask Sona AI.</p>
+    <div id="ai-food" class="stack" role="group" aria-label="Sona AI food delivery"></div>
     <h3>Get a ride with Uber or Lyft</h3>
     <div id="rf-ride" class="stack" role="group" aria-label="Uber and Lyft rides"></div>
     <h3>Optional job: drive for Uber or Lyft, or deliver food for Uber Eats. Your car drives itself.</h3>
     <p id="rf-gig-info"></p>
     <div id="rf-gig" class="stack" role="group" aria-label="Driving job"></div>
+  </section>
+
+  <section id="page-bowling" hidden>
+    <h2>Bowling Alley</h2>
+    <p id="bw-info"></p>
+    <h3>Bowling lanes</h3>
+    <div id="bw-lane" class="stack" role="group" aria-label="Lane"></div>
+    <p id="bw-status" aria-live="polite"></p>
+    <h3>Aim</h3>
+    <div id="bw-aim" class="stack" role="group" aria-label="Where to aim"></div>
+    <h3>Roll</h3>
+    <div id="bw-roll" class="stack" role="group" aria-label="Roll the ball"></div>
+    <h3>Score sheet</h3>
+    <ul id="bw-sheet"></ul>
+    <h3>Pro shop</h3>
+    <div id="bw-shop" class="stack" role="group" aria-label="Pro shop"></div>
+    <h3>Pinball</h3>
+    <div id="bw-pinball" class="stack" role="group" aria-label="Pinball"></div>
+    <h3>Laser tag</h3>
+    <div id="bw-laser" class="stack" role="group" aria-label="Laser tag"></div>
+    <h3>Karaoke</h3>
+    <div id="bw-karaoke" class="stack" role="group" aria-label="Karaoke"></div>
+    <p id="task-bowling-info" aria-live="polite">No task started.</p>
+    <div id="task-bowling" class="stack"></div>
+    <h3>Snack bar</h3>
+    <div id="bw-snacks" class="stack" role="group" aria-label="Snack bar"></div>
   </section>
 
   <section id="page-lifepulse" hidden>
@@ -566,6 +705,10 @@
     <div id="cafe-list" class="stack" role="group" aria-label="Cook for yourself and your family"></div>
     <h3>Kitchen appliances and comforts</h3>
     <div id="cafe-upgrades" class="stack" role="group" aria-label="Kitchen appliances and comforts"></div>
+    <h3>Cooking classes</h3>
+    <p id="ck-info" aria-live="polite"></p>
+    <div id="ck-list" class="stack" role="group" aria-label="Cooking classes"></div>
+    <div id="ck-actions" class="stack" role="group" aria-label="Cooking class and dishes"></div>
   </section>
 
   <section id="page-office" hidden>
@@ -577,6 +720,15 @@
     <label for="office-search">Search jobs</label>
     <input id="office-search" type="search" autocomplete="off" placeholder="Job title, employer, it, or remote">
     <div id="office-list" class="stack"></div>
+  </section>
+
+  <section id="page-cleaning" hidden>
+    <h2>Aqua Sona and Sona Cleaning Services</h2>
+    <p id="cleaning-info"></p>
+    <p id="task-cleaning-info" aria-live="polite">No task started.</p>
+    <div id="task-cleaning" class="stack"></div>
+    <h3>Cleaning jobs</h3>
+    <div id="cleaning-list" class="stack" role="group" aria-label="Cleaning jobs"></div>
   </section>
 
   <!-- Map -->
@@ -634,6 +786,16 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.29.4: work at the Vape Shop</h3>
+    <p>The Vape Shop screen now has its own work section, Work at the Vape Shop. Get hired as a Vape Shop Sales Associate or Vape Shop Manager after a short interview, then press Work a shift: unlock the door, check IDs, help customers pick a vape and a flavor, ring up the sale, restock and count the register, one step at a time with real sounds.</p>
+    <h3>New in 2.29.3: Aqua Sona, water filtration</h3>
+    <p>Aqua Sona is now a water filtration company, with three jobs: Remote Water System Technician, Water Filtration Installer and Water Filtration Service Technician. Work from home on the Home Office screen, or Work from home on the Aqua Sona screen: answer customers' video calls, repair their systems remotely and help them set up new ones. Or work in person: the van takes you to the customer to install a system, change the filters and test the water, or drive to work for the in-person bonus. If you had the pool or spa job, you are now a Water Filtration Service Technician.</p>
+    <h3>New in 2.29.2: smoother stores and shops</h3>
+    <p>Running through the stores and shops quickly no longer piles up sounds: at most 12 play at once, and the same sound is not started twice in a row.</p>
+    <h3>New in 2.29.1: jobs at the Vape Shop and the coffee shops</h3>
+    <p>The Jobs screen has a new group, Vape Shop and coffee shops. Work at The Vape Shop as a Sales Associate or Manager, or at any coffee shop: Shift Leader and Barista at Maple Ridge Coffee House, Coffee Roaster at Copper Kettle Roastery, Espresso Barista at Lighthouse Espresso Bar, Tea and Coffee Server at Blue Heron Tea and Coffee, Night Shift Barista at Night Owl Coffee and Bakery Cafe Baker at Sugar Pine Bakery Cafe. No degree needed. Pass the interview, then work your shifts on the Work Day screen.</p>
+    <h3>New in 2.29.0: Aqua Sona and Sona Cleaning Services</h3>
+    <p>A new screen next to the Home Office: Aqua Sona and Sona Cleaning Services (Ctrl+U on a keyboard). Aqua Sona cleans pools and hot tubs, and Sona Cleaning Services cleans homes and offices. Choose one of five cleaning jobs to get hired, after a short interview. Then press Work a cleaning shift: the work van picks you up, and you skim, scrub, sweep and vacuum one step at a time, with real sounds. The cleaning jobs are on the Jobs screen and in the Home Office job search too.</p>
     <h3>New in 2.28.2: cook for yourself and your family</h3>
     <p>The Kitchen screen now has Cook for Yourself and Your Family, like working in your own kitchen at home. Inside at home, press Who is hungry: you, your spouse or one of your children asks for something. Press Make it to buy the groceries, cook it one step at a time (tap each step, or press its key), and bring it to the table (H). Careful cooking earns stars, fills you up, and makes your family happier. Buy appliances for more dishes and comforts like a family dining table for happier meals. Children under 13 never get coffee. This replaces the cafe counter from 2.28.0; money spent on cafe decorations was given back.</p>
     <h3>New in 2.28.0: coffee shops, flea markets and antique stores</h3>
@@ -768,7 +930,14 @@
 <script src="market.js"></script>
 <script src="gas.js"></script>
 <script src="vape.js"></script>
+<script src="cleaning.js"></script>
+<script src="shop_jobs.js"></script>
 <script src="cafe.js"></script>
+<script src="goals_data.js"></script>
+<script src="visits.js"></script>
+<script src="goals.js"></script>
+<script src="crafts.js"></script>
+<script src="bowling.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>
