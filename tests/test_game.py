@@ -1051,7 +1051,7 @@ with sync_playwright() as p:
     go("kitchen")
     check("five cooking classes", js("document.querySelectorAll('#ck-list button').length") == 5 and "Chef Marie" in pg.inner_text("#ck-list"))
     key("ck-list", "k-cook_italian")
-    js("(() => { const dl = gsDaily(data, data.goals); dl.done = dl.done.map(() => true); dl.bonus = true; })()")  # today's goals must not talk over the class
+    js("(() => { const g = gsRollDay(data); for (const dl of [g.daily, g.dmissions, g.dach]) { dl.done = dl.done.map(() => true); dl.bonus = true; } })()")  # today's goals, missions and achievements must not talk over the class
     cook0 = js("data.goals.counts.cook")
     key("ck-actions", "class")
     check("cooking class starts", js("task && task.page") == "kitchen", status())
@@ -1074,6 +1074,31 @@ with sync_playwright() as p:
     js("data.fuel = 200; daily().commute.place = 'home'; daily().commute.stage = 'running'; destPick = DAILY_DESTINATIONS.findIndex(d => d[0] === 'gym'); startCommute(true)")
     pg.wait_for_timeout(5600)
     check("a quick drive counts as a drive", js("data.goals.counts.trip") == t0 + 1, status())
+    # 2.36.0: Daily Goals, Daily Missions and Daily Achievements screens
+    check("phone picks the same daily missions as the computer", js("JSON.stringify(gsMissionPicks('2026-12-23'))") == "[4,9,8]",
+          js("JSON.stringify(gsMissionPicks('2026-12-23'))"))
+    check("phone picks the same daily achievements as the computer", js("JSON.stringify(gsAchPicks('2026-12-23'))") == "[5,1,9,12]",
+          js("JSON.stringify(gsAchPicks('2026-12-23'))"))
+    js("data.goals.dmissions = {}; data.goals.dach = {}; gsRollDay(data); refreshAll()")   # start today's lists over for these checks
+    go("dailygoals")
+    check("Daily Goals screen opens", pg.is_visible("#page-dailygoals") and "Goal streak" in pg.inner_text("#dgoals-info"), pg.inner_text("#dgoals-info"))
+    check("today's goals listed", js("document.querySelectorAll('#dgoals-list li').length") == 3)
+    check("the last days listed", js("document.querySelectorAll('#dgoals-hist li').length") >= 1, pg.inner_text("#dgoals-hist"))
+    go("dailymissions")
+    check("Daily Missions screen opens", pg.is_visible("#page-dailymissions") and js("document.querySelectorAll('#dmissions-list li').length") == 3)
+    js("""(() => { const g = data.goals, dm = g.dmissions, m = GS_DAILY_MISSION_POOL[dm.picks[0]];
+         for (const [ev, n] of m.parts) { const have = g.counts[ev] - (dm.base[ev] || 0); if (have < n) gsRecord(data, ev, n - have); } refreshAll(); })()""")
+    pg.wait_for_timeout(600)
+    check("a daily mission finishes", js("data.goals.dmissions.done[0]") and js("data.goals.dstats.missions") >= 1, pg.inner_text("#dmissions-list"))
+    check("daily mission shown as done", "Done." in pg.inner_text("#dmissions-list"), pg.inner_text("#dmissions-list"))
+    go("dailyach")
+    check("Daily Achievements screen opens", pg.is_visible("#page-dailyach") and js("document.querySelectorAll('#dach-list li').length") == 4)
+    js("(() => { const g = data.goals; for (let i = 0; i < 8; i++) for (const e of GS_VARIETY_EVENTS.concat(['daily_goal', 'daily_mission'])) gsRecord(data, e); refreshAll(); })()")
+    pg.wait_for_timeout(600)
+    check("every daily achievement earned", js("data.goals.dach.done.every(Boolean)") and js("data.goals.dach.bonus"), pg.inner_text("#dach-list"))
+    check("earned shown", pg.inner_text("#dach-list").count("Earned:") == 4, pg.inner_text("#dach-list"))
+    js("(() => { const d = {money: 0}; gsRecord(d, 'task', 1, '2026-12-23'); gsRecord(d, 'task', 1, '2026-12-24'); window._dt = d.goals.counts.task - d.goals.dmissions.base.task; })()")
+    check("the first thing after midnight counts for the new day", js("window._dt") == 1)
     go("goals")
     pg.fill("#story-name", "Test Tale")
     key("goals-write", "new")
@@ -1087,7 +1112,7 @@ with sync_playwright() as p:
     key("goals-story", "s-own-own1")
     check("own story followed", js("data.goals.story.kind") == "own", status())
     pg.reload()
-    check("goals saved", js("data.goals.counts.food_order") == 2 and js("data.goals.my_stories.length") == 1)
+    check("goals saved", js("data.goals.counts.food_order") >= 2 and js("data.goals.my_stories.length") == 1)
     js("window.RF_WAIT_MS = undefined; window.GS_WAIT_MS = undefined; window.HV_STEP_MS = undefined")
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))
     check("no script errors", not errs, str(errs))

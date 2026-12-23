@@ -6,6 +6,14 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.36.0: Daily Goals, Daily Missions and Daily Achievements
+
+- Daily Goals tab (Ctrl+Shift+G on the computer): today's three goals, your goal streak (days in a row with every goal done) and the last 7 days.
+- Daily Missions tab (Ctrl+Shift+M): three new missions every day, such as Gig Hustle, Healthy Day or Dinner Guest. They all run at once, so there is nothing to start: just play. Finish all three in one day for a $25,000 bonus.
+- Daily Achievements tab (Ctrl+Shift+A): four new achievements to earn every day, such as Gym Hero, Master Chef or Jack of All Trades. Earn all four in one day for a $15,000 bonus.
+- Everything starts over at midnight. The phone gets the same goals, missions and achievements as the computer on the same day.
+- Fixed: the first thing you did after midnight did not count for that day's goals.
+
 ## New in 2.35.1: missions fixed
 
 - Road Warrior: the Quick drive now counts as a drive. Before, only the full drive counted.

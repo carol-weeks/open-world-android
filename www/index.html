@@ -41,6 +41,9 @@
   <button data-page="notifications">Notifications</button>
   <button data-page="streak">Daily Streak</button>
   <button data-page="goals">Goals, Missions and Story</button>
+  <button data-page="dailygoals">Daily Goals</button>
+  <button data-page="dailymissions">Daily Missions</button>
+  <button data-page="dailyach">Daily Achievements</button>
   <button data-page="pregnancy">Pregnancy</button>
   <button data-page="build">Build Home or Farm</button>
   <button data-page="pets">Pets, Shelter and Vet</button>
@@ -440,6 +443,32 @@
     <div id="goals-write" class="stack" role="group" aria-label="Write your own story"></div>
     <h3>Achievement board</h3>
     <ul id="goals-ach" aria-label="Achievement board"></ul>
+  </section>
+
+  <section id="page-dailygoals" hidden>
+    <h2>Daily Goals</h2>
+    <p id="dgoals-info"></p>
+    <h3>Today's goals</h3>
+    <ul id="dgoals-list" aria-label="Today's goals"></ul>
+    <div id="dgoals-actions" class="stack" role="group" aria-label="Daily goals"></div>
+    <h3>The last 7 days</h3>
+    <ul id="dgoals-hist" aria-label="The last 7 days"></ul>
+  </section>
+
+  <section id="page-dailymissions" hidden>
+    <h2>Daily Missions</h2>
+    <p id="dmissions-info"></p>
+    <h3>Today's missions (all three run at once)</h3>
+    <ul id="dmissions-list" aria-label="Today's missions"></ul>
+    <div id="dmissions-actions" class="stack" role="group" aria-label="Daily missions"></div>
+  </section>
+
+  <section id="page-dailyach" hidden>
+    <h2>Daily Achievements</h2>
+    <p id="dach-info"></p>
+    <h3>Today's achievements</h3>
+    <ul id="dach-list" aria-label="Today's achievements"></ul>
+    <div id="dach-actions" class="stack" role="group" aria-label="Daily achievements"></div>
   </section>
 
   <section id="page-vape" hidden>

@@ -15,7 +15,10 @@ import goals_story as gs  # noqa: E402
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "www", "goals_data.js")
 names = ["EVENTS", "STORY_GOAL_EVENTS", "DAILY_POOL", "DAILY_REWARD", "DAILY_BONUS", "DAILY_COUNT", "MISSIONS",
          "ACHIEVEMENTS", "STORY_CHAPTER_REWARD", "OWN_CHAPTER_REWARD", "STORY_END_REWARD", "STORIES",
-         "AI_FEE", "AI_COURIERS", "BUDGETS", "AI_WORDS", "AUTO_HUNGER"]
+         "AI_FEE", "AI_COURIERS", "BUDGETS", "AI_WORDS", "AUTO_HUNGER",
+         # 2.36.0: Daily Missions and Daily Achievements
+         "DAILY_MISSION_POOL", "DAILY_MISSION_COUNT", "DAILY_MISSION_BONUS", "DAILY_MISSION_SALT",
+         "DAILY_ACH_POOL", "DAILY_ACH_COUNT", "DAILY_ACH_BONUS", "DAILY_ACH_SALT", "VARIETY_EVENTS"]
 with open(out, "w", encoding="utf-8") as f:
     f.write("// Primary owners: Carol Weeks and Joshua Hildebrand\n")
     f.write("// Open World 2.33.0 goals, missions, achievements, stories and Sona AI data, made from goals_story.py "

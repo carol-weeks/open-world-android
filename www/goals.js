@@ -30,6 +30,21 @@ function gsDailyPicks(day) {
   return picks;
 }
 
+// 2.36.0: the same picking as gsDailyPicks, for daily missions and daily achievements (goals_story._pick_from).
+function gsPickFrom(day, salt, size, count, kindOf) {
+  let s = gsSeed(salt + day) || 1;
+  for (let i = 0; i < 7; i++) s = (s * 48271 + 11) % 2147483647;
+  const left = [...Array(size).keys()], picks = [], used = new Set();
+  while (picks.length < count && left.length) {
+    s = (s * 48271) % 2147483647;
+    const idx = left.splice(s % left.length, 1)[0];
+    if (!used.has(kindOf(idx))) { used.add(kindOf(idx)); picks.push(idx); }
+  }
+  return picks;
+}
+const gsMissionPicks = day => gsPickFrom(day, GS_DAILY_MISSION_SALT, GS_DAILY_MISSION_POOL.length, GS_DAILY_MISSION_COUNT, i => i);
+const gsAchPicks = day => gsPickFrom(day, GS_DAILY_ACH_SALT, GS_DAILY_ACH_POOL.length, GS_DAILY_ACH_COUNT, i => GS_DAILY_ACH_POOL[i][4] || GS_DAILY_ACH_POOL[i][3]);
+
 function gsEnsure(d) {
   const g = d.goals = d.goals || {};
   g.counts = g.counts || {};
@@ -43,6 +58,12 @@ function gsEnsure(d) {
   g.my_stories = g.my_stories || [];
   g.ai = Object.assign({ auto: false, orders: 0, last: "" }, g.ai || {});
   g.earned = g.earned || 0;
+  // 2.36.0: Daily Missions, Daily Achievements, and totals with the daily goal streak
+  g.dmissions = g.dmissions || {};
+  g.dach = g.dach || {};
+  g.dstats = Object.assign({ goal_days: 0, goal_streak: 0, best_goal_streak: 0, last_goal_day: "", missions: 0,
+                             mission_days: 0, badges: 0, badge_days: 0 }, g.dstats || {});
+  g.dstats.history = g.dstats.history || [];
   return g;
 }
 load = (orig => function () { const d = orig(); if (d) gsEnsure(d); return d; })(load);
@@ -69,6 +90,124 @@ function gsDailyRows(d) {
     return `${text}: ${dl.done[i] ? "done" : `${have} of ${n}`}. Reward $${gsNum(GS_DAILY_REWARD)}.`;
   });
 }
+// ---- 2.36.0: Daily Goals, Daily Missions and Daily Achievements
+function gsDayList(g, key, day, picks, count) {
+  const dl = g[key];
+  if (dl.day !== day) {
+    for (const k of Object.keys(dl)) delete dl[k];
+    Object.assign(dl, { day, picks: picks(day), base: { ...g.counts }, done: new Array(count).fill(false), bonus: false });
+  }
+  return dl;
+}
+function gsRollDay(d, day) {
+  const g = gsEnsure(d);
+  day = day || todayStr();
+  gsDaily(d, g, day);
+  gsDayList(g, "dmissions", day, gsMissionPicks, GS_DAILY_MISSION_COUNT);
+  gsDayList(g, "dach", day, gsAchPicks, GS_DAILY_ACH_COUNT);
+  return g;
+}
+const gsToday = (g, base, ev) => (g.counts[ev] || 0) - (base[ev] || 0);
+const gsYesterday = day => { const t = parseIso(day); t.setDate(t.getDate() - 1); return isoDate(t); };
+function gsNoteHistory(g, day) {
+  const dl = g.daily, dm = g.dmissions, da = g.dach, sum = a => (a || []).filter(Boolean).length;
+  const row = [day, dl.day === day ? sum(dl.done) : 0, dm.day === day ? sum(dm.done) : 0, da.day === day ? sum(da.done) : 0];
+  const h = g.dstats.history;
+  if (h.length && h[h.length - 1][0] === day) h[h.length - 1] = row; else h.push(row);
+  h.splice(0, Math.max(0, h.length - 7));
+}
+function gsGoalStreak(d, day) {
+  const st = gsEnsure(d).dstats;
+  day = day || todayStr();
+  return [day, gsYesterday(day)].includes(st.last_goal_day) ? st.goal_streak : 0;
+}
+function gsTimeLeft(now) {
+  now = now || new Date();
+  const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const mins = Math.max(1, Math.floor((mid - now) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+  return (h ? `${h} hour${h !== 1 ? "s" : ""} and ` : "") + `${m} minute${m !== 1 ? "s" : ""}`;
+}
+const gsPlural = (n, w) => `${n} ${w}${n !== 1 ? "s" : ""}`;
+function gsDailyGoalsInfo(d, day, now) {
+  const g = gsRollDay(d, day), dl = g.daily, st = g.dstats, n = gsGoalStreak(d, day);
+  return `Today's goals: ${dl.done.filter(Boolean).length} of ${GS_DAILY_COUNT} done. Each pays $${gsNum(GS_DAILY_REWARD)}, and all ${GS_DAILY_COUNT} ` +
+    `pay a $${gsNum(GS_DAILY_BONUS)} bonus. New goals in ${gsTimeLeft(now)}. ` +
+    `Goal streak: ${gsPlural(n, "day")} in a row with every goal done (best ${st.best_goal_streak}). Days with every goal done: ${st.goal_days}.`;
+}
+function gsHistoryRows(d, day) {
+  const g = gsRollDay(d, day);
+  gsNoteHistory(g, day || todayStr());
+  return [...g.dstats.history].reverse().map(([dday, goals, missions, badges]) => {
+    const name = parseIso(dday).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    return `${name}: ${goals} of ${GS_DAILY_COUNT} goals, ${missions} of ${GS_DAILY_MISSION_COUNT} daily missions, ${badges} of ${GS_DAILY_ACH_COUNT} daily achievements.`;
+  });
+}
+function gsDailyMissionRows(d, day) {
+  const g = gsRollDay(d, day), dm = g.dmissions;
+  return dm.picks.map((idx, i) => {
+    const m = GS_DAILY_MISSION_POOL[idx];
+    const state = dm.done[i] ? "done" : m.parts.map(([ev, n]) => `${gsCount(ev, n)} (${Math.min(n, gsToday(g, dm.base, ev))} done)`).join("; ");
+    return `${m.name}: ${m.about} ${state[0].toUpperCase() + state.slice(1)}. Reward $${gsNum(m.reward)}.`;
+  });
+}
+function gsDailyMissionsInfo(d, day, now) {
+  const g = gsRollDay(d, day), dm = g.dmissions;
+  return `Today's missions: ${dm.done.filter(Boolean).length} of ${GS_DAILY_MISSION_COUNT} done. They all run at once, nothing to start: ` +
+    `just play. Finish all ${GS_DAILY_MISSION_COUNT} today for a $${gsNum(GS_DAILY_MISSION_BONUS)} bonus. ` +
+    `New missions in ${gsTimeLeft(now)}. Daily missions finished so far: ${g.dstats.missions}.`;
+}
+const gsAchHave = (g, base, a) => a[3] === "variety" ? GS_VARIETY_EVENTS.filter(e => gsToday(g, base, e) > 0).length : gsToday(g, base, a[4]);
+function gsDailyAchRows(d, day) {
+  const g = gsRollDay(d, day), da = g.dach;
+  return da.picks.map((idx, i) => {
+    const a = GS_DAILY_ACH_POOL[idx];
+    return da.done[i] ? `Earned: ${a[1]}. ${a[2]}` : `Not yet: ${a[1]}. ${a[2]} ${Math.min(a[5], gsAchHave(g, da.base, a))} of ${a[5]}. Reward $${gsNum(a[6])}.`;
+  });
+}
+function gsDailyAchInfo(d, day, now) {
+  const g = gsRollDay(d, day), da = g.dach, st = g.dstats;
+  return `Today's achievements: ${da.done.filter(Boolean).length} of ${GS_DAILY_ACH_COUNT} earned. Earn all ${GS_DAILY_ACH_COUNT} today for a ` +
+    `$${gsNum(GS_DAILY_ACH_BONUS)} bonus. New achievements in ${gsTimeLeft(now)}. ` +
+    `Daily achievements earned so far: ${st.badges}, on ${st.badge_days} perfect days. The lifetime achievement board is on the Goals, Missions and Story screen.`;
+}
+function gsRecordDaily(d, g, day) {
+  let out = [];
+  const st = g.dstats, dm = g.dmissions, da = g.dach;
+  dm.picks.forEach((idx, i) => {
+    const m = GS_DAILY_MISSION_POOL[idx];
+    if (!dm.done[i] && m.parts.every(([ev, n]) => gsToday(g, dm.base, ev) >= n)) {
+      dm.done[i] = true;
+      st.missions += 1;
+      gsPay(d, g, m.reward);
+      out.push([`Daily mission complete: ${m.name}! You earn $${gsNum(m.reward)}.`, "fanfare"]);
+      out = out.concat(gsRecord(d, "daily_mission", 1, day));
+    }
+  });
+  if (dm.done.every(Boolean) && !dm.bonus) {
+    dm.bonus = true;
+    st.mission_days += 1;
+    gsPay(d, g, GS_DAILY_MISSION_BONUS);
+    out.push([`Every daily mission is done! Bonus $${gsNum(GS_DAILY_MISSION_BONUS)}. New missions at midnight.`, "fanfare"]);
+  }
+  da.picks.forEach((idx, i) => {
+    const a = GS_DAILY_ACH_POOL[idx];
+    if (!da.done[i] && gsAchHave(g, da.base, a) >= a[5]) {
+      da.done[i] = true;
+      st.badges += 1;
+      gsPay(d, g, a[6]);
+      out.push([`Daily achievement earned: ${a[1]}! ${a[2]} Reward $${gsNum(a[6])}.`, "arcade_win"]);
+    }
+  });
+  if (da.done.every(Boolean) && !da.bonus) {
+    da.bonus = true;
+    st.badge_days += 1;
+    gsPay(d, g, GS_DAILY_ACH_BONUS);
+    out.push([`You earned every daily achievement today! Bonus $${gsNum(GS_DAILY_ACH_BONUS)}.`, "fanfare"]);
+  }
+  gsNoteHistory(g, day);
+  return out;
+}
+
 const gsMissionProgress = (g, m, base) => m.parts.map(([ev, n]) => [ev, n, Math.min(n, g.counts[ev] - (base[ev] || 0))]);
 function gsMissionStatus(d) {
   const g = gsEnsure(d), cur = g.mission;
@@ -179,6 +318,8 @@ function gsOwnStoryText(d, id) {
 function gsRecord(d, ev, n = 1, day) {
   const g = gsEnsure(d);
   if (!(ev in g.counts)) return [];
+  day = day || todayStr();
+  gsRollDay(d, day);        // 2.36.0: a new day starts BEFORE this counts, so the first thing you do counts today
   g.counts[ev] += n;
   let out = [];
   const dl = gsDaily(d, g, day);
@@ -195,7 +336,13 @@ function gsRecord(d, ev, n = 1, day) {
     dl.bonus = true;
     gsPay(d, g, GS_DAILY_BONUS);
     out.push([`All of today's goals are done! Bonus $${gsNum(GS_DAILY_BONUS)}. Come back tomorrow for new ones.`, "fanfare"]);
+    const st = g.dstats;
+    st.goal_streak = st.last_goal_day === gsYesterday(day) ? st.goal_streak + 1 : 1;
+    st.last_goal_day = day;
+    st.goal_days += 1;
+    st.best_goal_streak = Math.max(st.best_goal_streak, st.goal_streak);
   }
+  out = out.concat(gsRecordDaily(d, g, day));
   const cur = g.mission;
   if (cur) {
     const m = GS_MISSION_BY_ID[cur.id];
@@ -457,6 +604,19 @@ function refreshGoals() {
   }
   gsFillList("goals-ach", gsAchievementRows(data).map(r => r[1]));
 }
+function refreshDailyTabs() {
+  if (!$("dgoals-list")) return;
+  setText("dgoals-info", gsDailyGoalsInfo(data) + ` Cash: ${money(data.money)}.`);
+  gsFillList("dgoals-list", gsDailyRows(data));
+  gsFillList("dgoals-hist", gsHistoryRows(data));
+  syncButtons($("dgoals-actions"), [["hear", "Hear today's goals", () => say(gsDailyRows(data).join(" "))]]);
+  setText("dmissions-info", gsDailyMissionsInfo(data) + ` Cash: ${money(data.money)}.`);
+  gsFillList("dmissions-list", gsDailyMissionRows(data));
+  syncButtons($("dmissions-actions"), [["hear", "Hear today's missions", () => say(gsDailyMissionRows(data).join(" "))]]);
+  setText("dach-info", gsDailyAchInfo(data) + ` Cash: ${money(data.money)}.`);
+  gsFillList("dach-list", gsDailyAchRows(data));
+  syncButtons($("dach-actions"), [["hear", "Hear today's achievements", () => say(gsDailyAchRows(data).join(" "))]]);
+}
 function refreshAi() {
   if (!$("ai-food")) return;
   const g = gsEnsure(data), c = GS_AI_COURIERS[gsCourier];
@@ -470,8 +630,12 @@ function refreshAi() {
     ["auto", `Sona AI orders when I am very hungry: ${g.ai.auto ? "on" : "off"}`, gsAiAutoToggle],
   ]);
 }
-refreshAll = (orig => function () { orig(); if (data) { refreshGoals(); refreshAi(); } })(refreshAll);
+refreshAll = (orig => function () { orig(); if (data) { refreshGoals(); refreshAi(); refreshDailyTabs(); } })(refreshAll);
 if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.goals = ["page_library", 0.2];
+// 2.36.0: the three daily screens
+if (typeof DAILY_TAB_SCENES !== "undefined") Object.assign(DAILY_TAB_SCENES, { dailygoals: ["page_streak", 0.2], dailymissions: ["page_map", 0.2], dailyach: ["page_stats", 0.2] });
+if (typeof FW_TAB_MUSIC !== "undefined") Object.assign(FW_TAB_MUSIC, { dailygoals: "happy_alley", dailymissions: "carefree", dailyach: "happy_alley" });
+if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") Object.assign(FW_TAB_ARRIVAL_SOUNDS, { dailygoals: "chime", dailymissions: "notification", dailyach: "arcade_win" });
 if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.goals = "happy_alley";
 if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.goals = "page_turn";
 document.addEventListener("DOMContentLoaded", () => {
