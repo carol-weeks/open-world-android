@@ -64,6 +64,9 @@ function gsEnsure(d) {
   g.dstats = Object.assign({ goal_days: 0, goal_streak: 0, best_goal_streak: 0, last_goal_day: "", missions: 0,
                              mission_days: 0, badges: 0, badge_days: 0 }, g.dstats || {});
   g.dstats.history = g.dstats.history || [];
+  // 2.38.0: Must Do Today
+  g.musts = g.musts || {};
+  g.dstats = Object.assign({ must_days: 0, must_streak: 0, best_must_streak: 0, last_must_day: "" }, g.dstats);
   return g;
 }
 load = (orig => function () { const d = orig(); if (d) gsEnsure(d); return d; })(load);
@@ -105,7 +108,64 @@ function gsRollDay(d, day) {
   gsDaily(d, g, day);
   gsDayList(g, "dmissions", day, gsMissionPicks, GS_DAILY_MISSION_COUNT);
   gsDayList(g, "dach", day, gsAchPicks, GS_DAILY_ACH_COUNT);
+  gsMusts(g, day);
   return g;
+}
+// ---- 2.38.0: Must Do Today, the same everyday things on the list every day
+function gsMusts(g, day) {
+  day = day || todayStr();
+  const ml = g.musts;
+  if (ml.day !== day || !Array.isArray(ml.done) || ml.done.length !== GS_MUST_COUNT) {
+    for (const k of Object.keys(ml)) delete ml[k];
+    Object.assign(ml, { day, base: { ...g.counts }, done: new Array(GS_MUST_COUNT).fill(false), bonus: false });
+  }
+  return ml;
+}
+const gsMustHave = (g, base, events) => events.reduce((t, e) => t + gsToday(g, base, e), 0);
+function gsMustRows(d, day) {
+  const g = gsRollDay(d, day), ml = g.musts;
+  return GS_MUST_DO.map(([_id, text], i) => `${text}: ${ml.done[i] ? "done" : "not done yet"}. Reward $${gsNum(GS_MUST_REWARD)}.`);
+}
+function gsMustStreak(d, day) {
+  const st = gsEnsure(d).dstats;
+  day = day || todayStr();
+  return [day, gsYesterday(day)].includes(st.last_must_day) ? st.must_streak : 0;
+}
+function gsMustInfo(d, day, now) {
+  const g = gsRollDay(d, day), ml = g.musts, st = g.dstats;
+  const done = ml.done.filter(Boolean).length, left = GS_MUST_COUNT - done, n = gsMustStreak(d, day);
+  const head = `Must Do Today: ${done} of ${GS_MUST_COUNT} done` +
+    (left ? `, ${left} still to do. ` : ". Everything is done for today, well done! ");
+  return head + `These are the same everyday things each day. Each one pays $${gsNum(GS_MUST_REWARD)}, and doing all ` +
+    `${GS_MUST_COUNT} pays a $${gsNum(GS_MUST_BONUS)} bonus. The list starts again in ${gsTimeLeft(now)}. ` +
+    `Must Do streak: ${gsPlural(n, "day")} in a row with everything done (best ${st.best_must_streak}). ` +
+    `Days with everything done: ${st.must_days}.`;
+}
+function gsMustLeftWords(d, day) {
+  const g = gsRollDay(d, day), ml = g.musts;
+  const left = GS_MUST_DO.filter((_m, i) => !ml.done[i]).map(m => m[1].split(":")[0]);
+  return left.length ? `Still to do today: ${left.join("; ")}.` : "Everything on today's Must Do list is done.";
+}
+function gsRecordMusts(d, g, day) {
+  const out = [], ml = gsMusts(g, day);
+  GS_MUST_DO.forEach(([_id, text, events, need], i) => {
+    if (!ml.done[i] && gsMustHave(g, ml.base, events) >= need) {
+      ml.done[i] = true;
+      gsPay(d, g, GS_MUST_REWARD);
+      out.push([`Must Do done: ${text.split(":")[0]}. You earn $${gsNum(GS_MUST_REWARD)}.`, "chime"]);
+    }
+  });
+  if (ml.done.every(Boolean) && !ml.bonus) {
+    ml.bonus = true;
+    gsPay(d, g, GS_MUST_BONUS);
+    out.push([`Everything on today's Must Do list is done! Bonus $${gsNum(GS_MUST_BONUS)}. The list starts again tomorrow.`, "fanfare"]);
+    const st = g.dstats;
+    st.must_streak = st.last_must_day === gsYesterday(day) ? st.must_streak + 1 : 1;
+    st.last_must_day = day;
+    st.must_days += 1;
+    st.best_must_streak = Math.max(st.best_must_streak, st.must_streak);
+  }
+  return out;
 }
 const gsToday = (g, base, ev) => (g.counts[ev] || 0) - (base[ev] || 0);
 const gsYesterday = day => { const t = parseIso(day); t.setDate(t.getDate() - 1); return isoDate(t); };
@@ -342,6 +402,7 @@ function gsRecord(d, ev, n = 1, day) {
     st.goal_days += 1;
     st.best_goal_streak = Math.max(st.best_goal_streak, st.goal_streak);
   }
+  out = out.concat(gsRecordMusts(d, g, day));     // 2.38.0: Must Do Today
   out = out.concat(gsRecordDaily(d, g, day));
   const cur = g.mission;
   if (cur) {
@@ -616,6 +677,12 @@ function refreshDailyTabs() {
   setText("dach-info", gsDailyAchInfo(data) + ` Cash: ${money(data.money)}.`);
   gsFillList("dach-list", gsDailyAchRows(data));
   syncButtons($("dach-actions"), [["hear", "Hear today's achievements", () => say(gsDailyAchRows(data).join(" "))]]);
+  if ($("must-list")) {
+    setText("must-info", gsMustInfo(data) + ` Cash: ${money(data.money)}.`);
+    gsFillList("must-list", gsMustRows(data));
+    syncButtons($("must-actions"), [["left", "Hear what is left", () => say(gsMustLeftWords(data))],
+                                    ["all", "Hear the whole list", () => say(gsMustRows(data).join(" "))]]);
+  }
 }
 function refreshAi() {
   if (!$("ai-food")) return;
@@ -633,9 +700,9 @@ function refreshAi() {
 refreshAll = (orig => function () { orig(); if (data) { refreshGoals(); refreshAi(); refreshDailyTabs(); } })(refreshAll);
 if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.goals = ["page_library", 0.2];
 // 2.36.0: the three daily screens
-if (typeof DAILY_TAB_SCENES !== "undefined") Object.assign(DAILY_TAB_SCENES, { dailygoals: ["page_streak", 0.2], dailymissions: ["page_map", 0.2], dailyach: ["page_stats", 0.2] });
-if (typeof FW_TAB_MUSIC !== "undefined") Object.assign(FW_TAB_MUSIC, { dailygoals: "happy_alley", dailymissions: "carefree", dailyach: "happy_alley" });
-if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") Object.assign(FW_TAB_ARRIVAL_SOUNDS, { dailygoals: "chime", dailymissions: "notification", dailyach: "arcade_win" });
+if (typeof DAILY_TAB_SCENES !== "undefined") Object.assign(DAILY_TAB_SCENES, { dailygoals: ["page_streak", 0.2], mustdo: ["page_streak", 0.2], dailymissions: ["page_map", 0.2], dailyach: ["page_stats", 0.2] });
+if (typeof FW_TAB_MUSIC !== "undefined") Object.assign(FW_TAB_MUSIC, { dailygoals: "happy_alley", mustdo: "carefree", dailymissions: "carefree", dailyach: "happy_alley" });
+if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") Object.assign(FW_TAB_ARRIVAL_SOUNDS, { dailygoals: "chime", mustdo: "chime", dailymissions: "notification", dailyach: "arcade_win" });
 if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.goals = "happy_alley";
 if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.goals = "page_turn";
 document.addEventListener("DOMContentLoaded", () => {

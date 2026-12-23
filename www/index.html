@@ -42,6 +42,7 @@
   <button data-page="streak">Daily Streak</button>
   <button data-page="goals">Goals, Missions and Story</button>
   <button data-page="dailygoals">Daily Goals</button>
+  <button data-page="mustdo">Must Do Today</button>
   <button data-page="dailymissions">Daily Missions</button>
   <button data-page="dailyach">Daily Achievements</button>
   <button data-page="pregnancy">Pregnancy</button>
@@ -462,6 +463,14 @@
     <h3>Today's missions (all three run at once)</h3>
     <ul id="dmissions-list" aria-label="Today's missions"></ul>
     <div id="dmissions-actions" class="stack" role="group" aria-label="Daily missions"></div>
+  </section>
+
+  <section id="page-mustdo" hidden>
+    <h2>Must Do Today</h2>
+    <p id="must-info"></p>
+    <h3>Things you must do today (the same list every day)</h3>
+    <ul id="must-list" aria-label="Must Do Today"></ul>
+    <div id="must-actions" class="stack" role="group" aria-label="Must Do Today"></div>
   </section>
 
   <section id="page-dailyach" hidden>
