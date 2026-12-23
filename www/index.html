@@ -49,6 +49,7 @@
   <button data-page="pets">Pets, Shelter and Vet</button>
   <button data-page="classes">Classes: Archery and College</button>
   <button data-page="crafts">Craft Center: Learn Crafts</button>
+  <button data-page="bowling">Bowling Alley</button>
   <button data-page="lifepulse">Daily Journal and Life</button>
   <button data-page="family">Family and Joint Banking</button>
   <button data-page="children" hidden>Children</button>
@@ -520,6 +521,32 @@
     <div id="rf-gig" class="stack" role="group" aria-label="Driving job"></div>
   </section>
 
+  <section id="page-bowling" hidden>
+    <h2>Bowling Alley</h2>
+    <p id="bw-info"></p>
+    <h3>Bowling lanes</h3>
+    <div id="bw-lane" class="stack" role="group" aria-label="Lane"></div>
+    <p id="bw-status" aria-live="polite"></p>
+    <h3>Aim</h3>
+    <div id="bw-aim" class="stack" role="group" aria-label="Where to aim"></div>
+    <h3>Roll</h3>
+    <div id="bw-roll" class="stack" role="group" aria-label="Roll the ball"></div>
+    <h3>Score sheet</h3>
+    <ul id="bw-sheet"></ul>
+    <h3>Pro shop</h3>
+    <div id="bw-shop" class="stack" role="group" aria-label="Pro shop"></div>
+    <h3>Pinball</h3>
+    <div id="bw-pinball" class="stack" role="group" aria-label="Pinball"></div>
+    <h3>Laser tag</h3>
+    <div id="bw-laser" class="stack" role="group" aria-label="Laser tag"></div>
+    <h3>Karaoke</h3>
+    <div id="bw-karaoke" class="stack" role="group" aria-label="Karaoke"></div>
+    <p id="task-bowling-info" aria-live="polite">No task started.</p>
+    <div id="task-bowling" class="stack"></div>
+    <h3>Snack bar</h3>
+    <div id="bw-snacks" class="stack" role="group" aria-label="Snack bar"></div>
+  </section>
+
   <section id="page-lifepulse" hidden>
     <h2>Daily Journal and Life</h2>
     <p id="lp-info"></p>
@@ -901,6 +928,7 @@
 <script src="visits.js"></script>
 <script src="goals.js"></script>
 <script src="crafts.js"></script>
+<script src="bowling.js"></script>
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>

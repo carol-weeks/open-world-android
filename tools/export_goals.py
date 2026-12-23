@@ -41,3 +41,14 @@ import crafts as cr  # noqa: E402
 with open(out, "a", encoding="utf-8") as f:
     for n in ["LEVELS", "CLASS_PRICES", "MATERIALS", "SELL_VALUES", "CRAFTS", "COOKING"]:
         f.write(f"const CR_{n} = {json.dumps(getattr(cr, n), ensure_ascii=False)};\n")
+
+# 2.37.0: the Bowling Alley, from bowling.py.
+import bowling as bw  # noqa: E402
+
+with open(out, "a", encoding="utf-8") as f:
+    for n in ["PIN_X", "PIN_ROW", "ALL_PINS", "AIMS", "POCKET", "POWERS", "GUTTER_X", "BALL_REACH", "LANE_FEE", "SHOE_FEE",
+              "OWN_SHOES_PRICE", "OWN_BALL_PRICE", "OWN_BALL_SKILL", "HIGH_GAME", "HIGH_GAME_PRIZE", "PERFECT_PRIZE",
+              "WIN_PRIZE", "RIVALS", "PINBALL_PRICE", "PINBALL_REPLAY", "PINBALL_SIDES", "PINBALL_SHOTS", "PINBALL_SLIP",
+              "LASER_PRICE", "LASER_ROUNDS", "LASER_WIN", "LASER_PRIZE", "LASER_SPOTS", "KARAOKE_PRICE", "SONGS", "SNACKS"]:
+        f.write(f"const BW_{n} = {json.dumps(getattr(bw, n), ensure_ascii=False)};\n")
+    f.write(f"const BW_KARAOKE_STEPS = {json.dumps([bw.karaoke_steps(i) for i in range(len(bw.SONGS))], ensure_ascii=False)};\n")

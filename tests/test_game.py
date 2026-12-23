@@ -1099,6 +1099,44 @@ with sync_playwright() as p:
     check("earned shown", pg.inner_text("#dach-list").count("Earned:") == 4, pg.inner_text("#dach-list"))
     js("(() => { const d = {money: 0}; gsRecord(d, 'task', 1, '2026-12-23'); gsRecord(d, 'task', 1, '2026-12-24'); window._dt = d.goals.counts.task - d.goals.dmissions.base.task; })()")
     check("the first thing after midnight counts for the new day", js("window._dt") == 1)
+    # 2.37.0: the Bowling Alley.
+    js("data.money = 50000; window.BW_ROLL_MS = 0; refreshAll()")
+    go("bowling")
+    check("Bowling Alley screen opens", pg.is_visible("#page-bowling") and "Twelve lanes" in pg.inner_text("#bw-info"), pg.inner_text("#bw-info"))
+    check("six aims and three rolls", js("document.querySelectorAll('#bw-aim button').length") == 6 and js("document.querySelectorAll('#bw-roll button').length") == 3)
+    bowls_before = js("data.goals.counts.bowl || 0")
+    key("bw-lane", "start")
+    check("bowling game starts", js("!!data.bowling.game") and "shoes" in status(), status())
+    for _ in range(25):
+        if not js("data.bowling.game"):
+            break
+        key("bw-roll", "r1")
+        pg.wait_for_function("!bwBusy", timeout=5000)
+    check("ten frames bowled", js("data.bowling.game") is None and js("data.bowling.games") == 1 and "Game over" in status(), status())
+    check("bowling counts for goals", js("data.goals.counts.bowl") == bowls_before + 1)
+    check("the 300 game scores 300", js("bwTotal(Array.from({length: 9}, () => [10]).concat([[10, 10, 10]]))") == 300)
+    key("bw-pinball", "play")
+    check("pinball starts", js("!!data.bowling.pinball"), status())
+    for _ in range(40):
+        if not js("data.bowling.pinball"):
+            break
+        key("bw-pinball", "f2")
+    check("pinball game ends", js("data.bowling.pinball") is None and js("data.bowling.pinball_games") == 1, status())
+    key("bw-laser", "play")
+    for _ in range(20):
+        if not js("data.bowling.laser"):
+            break
+        key("bw-laser", "z1")
+    check("laser tag game ends", js("data.bowling.laser") is None and js("data.bowling.laser_games") == 1, status())
+    key("bw-karaoke", "sing")
+    check("karaoke starts with step buttons", js("task && task.page") == "bowling" and js("document.querySelectorAll('#task-bowling button').length") > 0, status())
+    for i in range(js("task.steps.length")):
+        key("task-bowling", f"st-{i}")
+    check("karaoke song sung", js("data.bowling.songs") == 1 and js("task") is None, status())
+    key("bw-snacks", "s0")
+    check("snack bar sells", js("data.bowling.snacks") == 1, status())
+    key("bw-shop", "shoes")
+    check("own bowling shoes bought", js("data.bowling.own_shoes"), status())
     go("goals")
     pg.fill("#story-name", "Test Tale")
     key("goals-write", "new")
@@ -1113,7 +1151,7 @@ with sync_playwright() as p:
     check("own story followed", js("data.goals.story.kind") == "own", status())
     pg.reload()
     check("goals saved", js("data.goals.counts.food_order") >= 2 and js("data.goals.my_stories.length") == 1)
-    js("window.RF_WAIT_MS = undefined; window.GS_WAIT_MS = undefined; window.HV_STEP_MS = undefined")
+    js("window.RF_WAIT_MS = undefined; window.GS_WAIT_MS = undefined; window.HV_STEP_MS = undefined; window.BW_ROLL_MS = undefined")
     check("city life saved", js("data.city_life.card.has && data.city_life.trips.length === 2 && data.life.energy >= 0"))
     check("no script errors", not errs, str(errs))
     b.close()

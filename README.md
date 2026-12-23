@@ -6,6 +6,14 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.37.0: the Bowling Alley
+
+- New Bowling Alley screen. Bowl ten frames with real ten-pin scoring, by yourself or against a friend or one of the regulars.
+- Choose where to aim, 1 to 6 (4 is the pocket, the best spot for strikes), and roll soft, medium or hard. After your first ball the game tells you which pins are still standing and where to aim for the spare.
+- You hear the ball roll and the pins crash, from a real bowling alley recording, and the crowd cheers your strikes and spares.
+- Buy your own shoes and ball at the pro shop. Also at the alley: pinball, laser tag (listen for the other team and fire that way), karaoke and a snack bar.
+- Fixed: some newer sounds, such as the doorbell, the delivery drone and the craft sounds, stayed silent on the phone. They now load the first time they are needed.
+
 ## New in 2.36.0: Daily Goals, Daily Missions and Daily Achievements
 
 - Daily Goals tab (Ctrl+Shift+G on the computer): today's three goals, your goal streak (days in a row with every goal done) and the last 7 days.
