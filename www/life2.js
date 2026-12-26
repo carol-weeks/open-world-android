@@ -833,6 +833,7 @@ function lifeChecks() {
   if (!data.joined) data.joined = todayStr();
   finishPendingRequests();
   const msg = checkDailyStreak();
+  for (const line of hbAutopay(data, todayStr())) notify(line);   // 2.39.0: payment plans
   checkPregnancyUpdates();
   for (const p of data.pets) {
     decayPet(p);
