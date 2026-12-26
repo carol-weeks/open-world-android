@@ -93,6 +93,10 @@ function refreshHome() {
     ["smoke", usingVape() ? `Have a vape (${data.vape_shop.puffs} puffs left)` : `Have a smoke (${inv.smokes} left)`, doSmoke],
     ["drink", `Have a drink (${inv.drinks} left)`, doDrink]);
   syncButtons($("home-actions"), items);
+  setText("door-info", doorText());                 // 2.40.0: visitors at your door
+  syncButtons($("door-actions"), doorItems());
+  setText("elev-info", elText());                   // 2.40.0: the elevator
+  syncButtons($("elev-actions"), elItems());
   const street = [];
   for (const v of STREET_VEHICLES) {
     const open = data.broken_in.includes(v.id);
@@ -116,6 +120,7 @@ function rentApartment() {
   h.apt_rented = true;
   if (!h.owned.includes("apt")) h.owned.push("apt");
   Object.assign(h, { active: "apt", inside: true, locked: true, fingerprint_enrolled: true, room: 0 });
+  elArriveHome("apt");
   sfx("lease_sign");
   roomSound(1200);
   return done(`Signed apartment lease for ${money(rent)} and enrolled your Biometric Fingerprint Smart Lock! You are inside Starter Apartment with the door locked.`);
@@ -160,13 +165,19 @@ function toggleInside() {
     if (snd()) Sfx.buzz([90, 40, 90]);
     return no("Access denied! Front door fingerprint lock is engaged. Scan your fingerprint to unlock first.");
   }
+  const [rideSecs, rideMsg] = !h.inside ? elRideHome(data, h.active) : [0, ""];   // 2.40.0: up in the elevator first
   h.inside = !h.inside;
   h.room = 0;
-  sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
-  sfx(h.inside ? "light_switch" : "keys_jingle", h.inside ? 1700 : 1600);
-  Sfx.hush("room"); roomSound(1700);
-  return done(h.inside ? `You step inside ${activeHome().name} and close the door.`
-                       : "You step outside onto the porch. Lock your fingerprint smart door before leaving to drive!");
+  if (rideSecs) playElevator(rideSecs);
+  else {
+    sfx("door_open"); sfx(h.inside ? "indoor_step" : "footstep", 700); sfx("door_close", 1150);
+    sfx(h.inside ? "light_switch" : "keys_jingle", h.inside ? 1700 : 1600);
+    Sfx.hush("room"); roomSound(1700);
+  }
+  const b = elBuilding(h.active);
+  if (h.inside) return done((rideMsg ? rideMsg + " " : "") + `You step inside ${activeHome().name} and close the door.`);
+  if (b && !b.private) return done(`You step out into the hallway of ${b.name}, on your floor. Lock your fingerprint smart door, then take the elevator down to the lobby below, or just go: the elevator takes you down.`);
+  return done("You step outside onto the porch. Lock your fingerprint smart door before leaving to drive!");
 }
 
 function walkRoom() {
@@ -252,6 +263,7 @@ function buyHome(hs) {
     msg = `Congratulations! You bought ${hs.name} in ${hs.city}! `;
   }
   Object.assign(h, { active: hs.id, inside: true, locked: true, fingerprint_enrolled: true, room: 0 });
+  elArriveHome(hs.id);
   data.city = hs.city;
   newJobs();
   roomSound(1200);

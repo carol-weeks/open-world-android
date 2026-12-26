@@ -380,3 +380,12 @@ Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 4
 Real recordings from BigSoundBank.com by Joseph Sardin (CC0 1.0), uncompressed 48000 Hz 24-bit stereo WAV:
 - `craft_sew`: #1115 Sewing machine, slow speed. `craft_scissors`: #0008 Scissors.
 - `craft_match`: #1271 Match 2. `craft_sand`: #1119 Grinder, sanding. `craft_anvil`: #3589 Anvil 1.
+## 2.40.0: elevators
+
+Real recordings by stephan on Wikimedia Commons, Public Domain, cut and saved as uncompressed 48 kHz 24-bit stereo WAV:
+
+- `elevator_doors.wav`: `File:Elevator door closing.ogg` (the doors sliding shut).
+- `elevator_ride.wav`, `elevator_ride_short.wav`: `File:Elevator ride.ogg` (the hum of the ride, 8 and 3 seconds).
+- `elevator_arrive.wav`: `File:Elevator ride.ogg` (stopping at the floor and the doors).
+
+The doorbell and the knock for visitors at your door are the game's own `door_bell.wav` and `door_knock.wav`, and the floor chime is `ding.wav`.

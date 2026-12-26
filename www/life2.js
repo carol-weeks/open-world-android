@@ -834,6 +834,7 @@ function lifeChecks() {
   finishPendingRequests();
   const msg = checkDailyStreak();
   for (const line of hbAutopay(data, todayStr())) notify(line);   // 2.39.0: payment plans
+  checkDoorVisitors();                                               // 2.40.0
   checkPregnancyUpdates();
   for (const p of data.pets) {
     decayPet(p);
