@@ -67,7 +67,8 @@ function refreshHome() {
   const mallOwned = MALL_ITEMS.filter(i => (inv.mall_items || []).includes(i.id)).map(i => i.name);
   setText("home-title", hasResidence() ? `Home: ${cur.name}` : "Home: none yet");
   setText("home-info",
-    (hasResidence() ? "" : "You have no home yet. The Starter Apartment costs $350. ") +
+    (hasResidence() ? "" : "You have no home yet. Rent the Starter Apartment for $350 a month, or buy it or a house, also with a payment plan. ") +
+    (hbAptOwned(data) ? "You own the Starter Apartment, no rent to pay. " : "") +
     `You are ${h.inside ? "inside, in the " + HOME_ROOMS[h.room] : "outside"}. ` +
     `Front door: ${h.locked ? "Locked (Biometric Fingerprint)" : "Unlocked (Fingerprint Verified)"}, ` +
     `Fingerprint ID: ${h.fingerprint_enrolled ? "Enrolled" : "Not enrolled yet"}. ` +
@@ -75,9 +76,9 @@ function refreshHome() {
     `Furniture: ${furn.join(", ") || "none yet, visit the Store"}. ` +
     (usingVape() ? `Vape: ${vapeName()}, ${data.vape_shop.puffs} puffs left.` : `Smokes: ${inv.smokes}.`) +
     (mallOwned.length ? ` Mall gear: ${mallOwned.join(", ")}.` : "") +
-    (data.spouse ? ` Married to ${data.spouse}.` : ""));
+    (data.spouse ? ` Married to ${data.spouse}.` : "") + (hbSummary(data) ? " " + hbSummary(data) : ""));
   const items = [];
-  if (!h.apt_rented) items.push(["rent", `Rent Starter Apartment (${money(h.rent_due)})`, rentApartment]);
+  if (!h.apt_rented && !hbAptOwned(data)) items.push(["rent", `Rent Starter Apartment (${money(h.rent_due)})`, rentApartment]);
   items.push(
     ["lock", h.locked ? "Scan Fingerprint to Unlock" : "Lock Door (Fingerprint)", toggleLock],
     ["fingerprint", "Check Fingerprint Lock", checkFingerprintLock],
@@ -101,20 +102,14 @@ function refreshHome() {
   syncButtons($("street-list"), street);
   setText("routine-info", routineText());
   syncButtons($("routine-actions"), routineItems());
-  syncButtons($("houses"), allHomes().map(hs => {
-    const owned = h.owned.includes(hs.id), here = owned && hs.id === cur.id;
-    let label = `Buy ${hs.name} in ${hs.city} for ${money(hs.price)}`;
-    if (hs.id === "apt" && !owned) label = `Rent ${hs.name} in ${hs.city} for ${money(h.rent_due)}`;
-    if (here) label = `${hs.name} in ${hs.city}, your current home`;
-    else if (owned) label = `Move to ${hs.name} in ${hs.city}` + (hs.built ? " (you built it)" : "");
-    return [hs.id, label, () => (here ? say("You already live there.") : hs.id === "apt" && !owned ? rentApartment() : buyHome(hs)), hs.desc];
-  }));
+  syncButtons($("houses"), hbHouseItems());   // 2.39.0: rent, buy, or buy with a payment plan (home_buying.js)
 }
 
 function rentApartment() {
   if (trip) return no("Finish your drive before moving in.");
   if (!notHandcuffed()) return false;
   const h = data.home, rent = h.rent_due;
+  if (hbAptOwned(data)) return no("You own the Starter Apartment, so there is no rent to pay.");
   if (h.apt_rented) return no("Your Starter Apartment lease is already active.");
   if (tooDear("The Starter Apartment", rent)) return false;
   data.money -= rent;
@@ -858,7 +853,10 @@ function refreshBank() {
     ["save", "Move $100 from checking to savings", () => bankMove("save", 100)],
     ["unsave", "Move $100 from savings to checking", () => bankMove("unsave", 100)],
   ] : [["open", "Open bank account", openBank]];
-  if (data.home.apt_rented) items.push(["rent", `Pay rent (${money(data.home.rent_due)})`, payRent]);
+  if (data.home.apt_rented && !hbAptOwned(data)) items.push(["rent", `Pay rent (${money(data.home.rent_due)})`, payRent]);
+  for (const [hid, p] of Object.entries(hbPlans(data))) {
+    items.push(["homepay-" + hid, `Make a home payment on ${p.name} (${hbMoney(p.payment)}, ${p.payments_left} left)`, () => homePlanPay(hid)]);
+  }
   syncButtons($("bank-actions"), items);
   setText("phone-info", ph.model ? `Your phone: ${ph.model_name}, number ${ph.number}. Latest text: ${ph.messages[0] || "none"}`
                                  : "You have no phone yet. Buy one at the Store.");
@@ -904,6 +902,7 @@ function bankMove(kind, amt) {
 }
 
 function payRent() {
+  if (hbAptOwned(data)) return no("You own the Starter Apartment, so there is no rent to pay.");
   const rent = data.home.rent_due, b = data.bank;
   let via;
   if (b.opened && b.checking >= rent) { b.checking -= rent; bankLog(`Rent paid, ${money(rent)}`); sfx("bank_atm"); via = `checking, ${money(b.checking)} left`; }

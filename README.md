@@ -6,6 +6,12 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+## New in 2.39.0: buy your first apartment, and payment plans
+
+- Rent the Starter Apartment as before, or buy it outright for $25,000, with no more rent.
+- Buy the apartment or any house with a payment plan: 10 percent down, move in at once, then 24 monthly payments with a 6 percent finance charge.
+- Payments come out by themselves when due, from checking or else cash. Pay early or pay off the rest on the Home screen or the Bank screen.
+
 ## New in 2.38.0: Must Do Today, and $800,000,000 for developers
 
 - New Must Do Today screen (Ctrl+Shift+D on the computer). It lists the everyday things you must do each day, the same six every day: collect your Daily Streak reward, eat a meal, go to work, get some exercise, get out of the house and spend time with someone.
