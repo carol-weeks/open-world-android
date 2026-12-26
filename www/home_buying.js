@@ -113,6 +113,7 @@ function hbSummary(d) {
 function hbMoveIn(hid) {
   const hs = allHomes().find(x => x.id === hid);
   Object.assign(data.home, { active: hid, inside: true, locked: true, fingerprint_enrolled: true, room: 0 });
+  elArriveHome(hid);
   if (data.city !== hs.city) { data.city = hs.city; newJobs(); }
   roomSound(1200);
   return hs;

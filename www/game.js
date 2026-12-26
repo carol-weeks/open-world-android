@@ -194,6 +194,7 @@ function refreshJobs() {
 // Start and end a drive or a driving lesson.
 function beginTrip(t) {
   trip = t;
+  if (typeof elLeaveBuilding === "function") elLeaveBuilding();   // 2.40.0: back in the lobby after a drive
   paused = false;
   keepAwake(true);
   show("drive", false);
@@ -412,6 +413,7 @@ const CHECKS = [
   ["large", "Large text", ""],
   ["contrast", "High contrast", "Yellow on black"],
   ["greetings", "Greetings when you walk into a screen", "A short, funny welcome a moment after you open a screen"],
+  ["door_visitors", "Visitors at your door", "Neighbors and people from town knock or ring while you are home, offering food, jobs and services"],
   ["everyday", "Everyday neighborhood sounds", "Church bells, kids at the playground, dogs, traffic and more, now and then when you are not driving"],
 ];
 
