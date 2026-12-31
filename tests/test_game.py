@@ -1296,6 +1296,15 @@ with sync_playwright() as p:
         want = [[s.replace(" screen", "").replace(" tab", "") for s in said], d["money"], int(bots.level(d, "apt", T + 90000)), int(bots.level(d, "house1", T + 90000)), d["stats"]["earned"]]
         got = json.loads(js(story))
         check("same rules as the computer version", got == want, f"{got} / {want}")
+    tired = json.loads(js("""(() => { const keep = [data.life.energy, combatState().stamina, combatState().active], out = [];
+        data.life.energy = 6; combatState().stamina = 4; combatState().active = null;
+        const said = f => { f(); return document.getElementById("status").textContent; };
+        const pass = daily().gym_member_until; daily().gym_member_until = todayStr();
+        out.push(said(() => gymStart(DAILY_GYM_EQUIPMENT[0])), said(trainGym));
+        refreshTopbar(); out.push(document.getElementById("topbar").textContent, document.getElementById("energy-bar").value);
+        [data.life.energy, combatState().stamina, combatState().active] = keep; daily().gym_member_until = pass; refreshTopbar(); return JSON.stringify(out); })()"""))
+    check("tired messages read the energy meter", "Energy meter: 6 of 100." in tired[0] and "Stamina meter: 4 of 100." in tired[1], str(tired))
+    check("the energy meter is in the top line, and drawn", "Energy meter: 6 of 100." in tired[2] and tired[3] == 6, str(tired))
     check("no script errors", not errs, str(errs))
     b.close()
 print("FAILED: " + ", ".join(bad) if bad else "All tests passed.")

@@ -285,7 +285,7 @@ const GIG_NAMES = ["Maria", "James", "Aisha", "Tom", "Grace", "Luis", "Priya", "
 function takeGig() {
   if (trip) return no("Finish your drive on the Drive screen first.");
   if (carBroken()) return no(`Your car is too worn out to deliver, at ${data.commute.condition} percent. Fix it on the Commute and Car Care screen.`);
-  if (data.life && data.life.energy < 8) return no("You are too tired to drive. Rest first.");
+  if (data.life && data.life.energy < 8) return no(`You are too tired to drive. ${energyMeter(data.life.energy)} Rest first.`);
   const i = Math.floor(Math.random() * GIG_PLACES.length), place = GIG_PLACES[i], item = GIG_ITEMS[i], who = pick(GIG_NAMES);
   const miles = 2 + Math.floor(Math.random() * 9), rush = rushHour();
   let pay = 25 + miles * 5;
@@ -325,7 +325,7 @@ const GYM_WORKOUTS = [
 function gymWorkout(w) {
   const g = data.gym;
   if (!g.member) return no("Buy a gym membership first, below.");
-  if (data.life && w.energy > 0 && data.life.energy < w.energy) return no("You are too tired for that. Try stretching, or rest at home.");
+  if (data.life && w.energy > 0 && data.life.energy < w.energy) return no(`You are too tired for that. ${energyMeter(data.life.energy)} Try stretching, or rest at home.`);
   const steps = [[0, `${w.name}. ${w.text}`, w.loop ? "" : "weights_clank", w.loop || ""]];
   const beats = Math.floor(w.ms / 1500);
   for (let i = 0; i < beats; i++) steps.push([1500, "", w.loop ? "gym_breath" : (i % 2 ? "weights_clank" : "gym_breath"), ""]);

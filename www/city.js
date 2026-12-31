@@ -80,6 +80,8 @@ function journalRecord(text, kind = "event", always = false) {
 say = (orig => function (text, urgent = true) { try { journalRecord(text); } catch (e) { /* never block speech */ } return orig(text, urgent); })(say);
 
 // ---------------------------------------------------------------- LifePulse (2.11.0)
+// 2.42.0: said with every message that you are tired.
+function energyMeter(value, name = "Energy") { return `${name} meter: ${clamp(Math.floor(value))} of 100.`; }
 function useEnergy(life, n) { life.energy = clamp(life.energy - n); if (life.energy < 20) life.mental = clamp(life.mental - 2); }
 function restLife(kind) {
   const life = data.life;
@@ -623,7 +625,7 @@ workShift = (orig => function () {
   const res = orig();
   if (data.employment.shifts > before) {
     useEnergy(data.life, 15);
-    if (data.life.energy < 20) say("You are worn out. Take a nap on the Daily Journal and Life screen.", false);
+    if (data.life.energy < 20) say(`You are worn out. ${energyMeter(data.life.energy)} Take a nap on the Daily Journal and Life screen.`, false);
     save();
   }
   return res;
