@@ -755,10 +755,10 @@ with sync_playwright() as p:
     check("custom clock", js("gameNow().getHours()") == 7 and js("mealForTime(gameNow())") == "breakfast")
     js("setClock(false)")
     go("settings"); pg.click("#sr-mode")
-    check("screen reader mode off shows captions", js("data.settings.talkback") is False and pg.is_visible("#captions")
+    check("screen reader speech off shows captions", js("data.settings.talkback") is False and pg.is_visible("#captions")
           and js("document.getElementById('status').getAttribute('aria-live')") == "off")
     pg.click("#sr-mode")
-    check("screen reader mode on", js("data.settings.talkback") is True)
+    check("screen reader speech on", js("data.settings.talkback") is True)
     check("YEAH! Store and new shops", js("['yeah', 'kitchen', 'pcplanet'].every(id => MALL_STORES.some(s => s.id === id))")
           and js("['autoparts', 'grocery'].every(id => TOWN_SHOPS.some(s => s.id === id))"))
     check("every new sound file is there", js("""async () => {
@@ -1241,6 +1241,61 @@ with sync_playwright() as p:
     check("setting off means nobody comes", js("""(() => { for (let i = 0; i < 80; i++) { checkDoorVisitors(); if (dvCurrent(data)) return false; } return true; })()"""))
     js("data.settings.door_visitors = true")
     check("same visitors as the computer version", js("DV_VISITORS.length") == 16 and js("Object.keys(EL_BUILDINGS).length") == 4)
+    # 2.41.0: worker bots and cleaner bots
+    js("""data.bots = undefined; data.money = 100000; data.life.mental = 50; data.home.owned = ['apt', 'house1'];
+          data.home.apt_rented = true; data.home.active = 'apt'; refreshAll()""")
+    go("bots")
+    check("bots screen", pg.is_visible("#page-bots") and "Dash the Delivery Bot" in pg.inner_text("#bots-workers"), pg.inner_text("#page-bots")[:300])
+    key("bots-workers", "hire-dash")
+    check("hired a worker bot", js("data.money") == 99940 and "goes to work" in status(), status())
+    key("bots-workers", "collect-dash")
+    check("no pay in the first minutes", js("data.money") == 99940 and "first shift" in status(), status())
+    js("botHave(data, 'dash').sent -= 3 * 900; refreshAll()")
+    key("bots-workers", "collect-dash")
+    check("collected three shifts", js("data.money") == 100030 and "3 shifts" in status(), status())
+    key("bots-workers", "buy-dash")
+    check("bought the worker bot", js("data.money") == 96030 and js("botHave(data, 'dash').own") is True, status())
+    check("nothing left to buy", js("!document.querySelector('#bots-workers [data-key=buy-dash]')"))
+    js("botHave(data, 'dash').sent -= 90000; checkBots()")
+    check("empty battery is told once", js("data.notifications.filter(n => n.text.includes('Dash the Delivery Bot has an empty battery')).length") == 1)
+    js("checkBots()")
+    check("not told again", js("data.notifications.filter(n => n.text.includes('Dash the Delivery Bot has an empty battery')).length") == 1)
+    key("bots-workers", "collect-all")
+    check("collected from all", js("data.money") == 96270 and "8 shifts" in status(), status())
+    key("bots-cleaners", "hire-dusty")
+    check("hired a cleaner bot", "Dusty looks after Starter Apartment" in status(), status())
+    key("bots-cleaners", "clean-dusty")
+    check("cleaned right away", "vacuums" in status() and "spotless" in status() and js("data.life.mental") == 53, status())
+    key("bots-cleaners", "move-dusty-house1")
+    check("moved to the house", "now looks after Lakeside Cottage" in status(), status())
+    go("home")
+    check("home says how clean it is", "Starter Apartment is spotless" in pg.inner_text("#home-clean-info"), pg.inner_text("#home-clean-info"))
+    js("botGet(data, 'polly', true, botHomes(), 'apt'); botState(data).clean.apt.level = 30; refreshAll()")
+    key("home-clean-actions", "clean")
+    check("cleaned from the home screen", "every room" in status() and "spotless" in status(), status())
+    js("botHave(data, 'dusty').until = botNow() - 1; checkBots()")
+    check("a hired bot leaves after its day", js("botHave(data, 'dusty')") is None and "Your day with Dusty" in js("data.notifications[0].text"))
+    pg.keyboard.press("Control+y")
+    check("Ctrl+Y opens the bots screen", pg.is_visible("#page-bots"))
+    check("bots saved", js("JSON.stringify(load().bots) === JSON.stringify(data.bots)") or js("save(), JSON.stringify(load().bots) === JSON.stringify(data.bots)"))
+    # The same story gives the same money and the same clean homes as bots.py on the computer.
+    story = """(() => { const d = { money: 100000, life: { mental: 50 }, stats: { earned: 0 } }, H = [['apt', 'Starter Apartment'], ['house1', 'Lakeside Cottage']], T = 1000000;
+      const said = []; botUpdate(d, H, T);
+      said.push(botGet(d, 'dash', true, H, 'apt', T)[1], botGet(d, 'rivet', false, H, 'apt', T)[1], botGet(d, 'suds', false, H, 'house1', T)[1]);
+      said.push(botCollect(d, 'dash', T + 2250)[1], ...botUpdate(d, H, T + 50000), botCollectAll(d, T + 50000)[1], botCleanNow(d, 'suds', H, 'apt', T + 51000)[1]);
+      said.push(...botUpdate(d, H, T + 90000)); return JSON.stringify([said.map(s => s.replace(/ (screen|tab)/g, '')), d.money, Math.floor(botLevel(d, 'apt', T + 90000)), Math.floor(botLevel(d, 'house1', T + 90000)), d.stats.earned]); })()"""
+    desktop = os.environ.get("OPEN_WORLD_DESKTOP", os.path.join(os.path.dirname(WWW), "..", "open-world"))
+    if os.path.exists(os.path.join(desktop, "bots.py")):
+        sys.path.insert(0, desktop)
+        import bots
+        d, H, T, said = {"money": 100000, "life": {"mental": 50}, "stats": {"earned": 0}}, [("apt", "Starter Apartment"), ("house1", "Lakeside Cottage")], 1000000, []
+        bots.update(d, H, T)
+        said += [bots.get_bot(d, "dash", True, H, "apt", T)[1], bots.get_bot(d, "rivet", False, H, "apt", T)[1], bots.get_bot(d, "suds", False, H, "house1", T)[1]]
+        said += [bots.collect(d, "dash", T + 2250)[1], *bots.update(d, H, T + 50000), bots.collect_all(d, T + 50000)[1], bots.clean_now(d, "suds", H, "apt", T + 51000)[1]]
+        said += bots.update(d, H, T + 90000)
+        want = [[s.replace(" screen", "").replace(" tab", "") for s in said], d["money"], int(bots.level(d, "apt", T + 90000)), int(bots.level(d, "house1", T + 90000)), d["stats"]["earned"]]
+        got = json.loads(js(story))
+        check("same rules as the computer version", got == want, f"{got} / {want}")
     check("no script errors", not errs, str(errs))
     b.close()
 print("FAILED: " + ", ".join(bad) if bad else "All tests passed.")
