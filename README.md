@@ -8,6 +8,12 @@ It is the Android version of [Open World](https://github.com/sona-groop/open-wor
 
 Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdrummer3).
 
+## New in 2.42.0: AI Work, and an energy meter
+
+- Everything the bots and Sona AI do is now on one screen, AI Work (Ctrl+Y on a keyboard). It has five parts: Worker Bots, Cleaner Bots, AI Helicopters, Vehicle Delivery, and Missions and Achievements. One is shown at a time.
+- Under Missions and Achievements, send a worker bot to do your daily missions, your daily achievements, or the mission you started. It does one thing every five minutes, also while the game is closed (up to 12 things), and you get the rewards. While it does this it earns no shift pay. Only you can make friends and collect your Daily Streak.
+- An energy meter is now at the top of the screen, and the game reads it whenever you are too tired.
+
 ## New in 2.41.0: the game speaks for itself, touch reading, and robot voices
 
 - Self-voicing: the game reads every button, list, box, screen and message with its own voice, with no screen reader. Turn it on or off in Settings, or with F7. F3 reads the words on the screen, F4 repeats the last message, and Control stops the voice.
@@ -17,13 +23,13 @@ Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdr
 
 ## New in 2.41.0: AI helicopters and vehicle delivery
 
-- AI Helicopters and Vehicle Delivery (Ctrl+Shift+H): buy Hopper, Skye, Atlas or Nova, helicopters that fly themselves to any city, also with cargo for pay.
+- AI Helicopters and Vehicle Delivery, on the AI Work screen (Ctrl+Shift+H): buy Hopper, Skye, Atlas or Nova, helicopters that fly themselves to any city, also with cargo for pay.
 - Sona AI delivers 48 vehicles: buy one, or try it for three days. It drives itself to you, a cargo helicopter brings it, or you pick it up. Return a bought vehicle within seven days for all of its price, or return or buy the one you try. Food can come by AI helicopter too.
 - The helicopter sounds are real recordings from BigSoundBank (CC0).
 
 ## New in 2.41.0: worker bots and cleaner bots
 
-- New screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard). Six worker bots earn money for you: hire one for a day, or buy it to keep. A shift takes 15 minutes, also while the game is closed. After 8 shifts the bot waits: collect the pay and it goes out again.
+- Worker Bots and Cleaner Bots, on the AI Work screen (Ctrl+Y on a keyboard). Six worker bots earn money for you: hire one for a day, or buy it to keep. A shift takes 15 minutes, also while the game is closed. After 8 shifts the bot waits: collect the pay and it goes out again.
 - Three cleaner bots look after your apartment or houses: Dusty the Floor Bot, Suds the Kitchen and Bathroom Bot, and Polly the Whole-Home Bot, who takes care of all of your homes at once. Choose which home each one looks after, or have it clean right now.
 - Homes now slowly get dusty. The Home screen says how clean your home is.
 

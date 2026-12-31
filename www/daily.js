@@ -399,7 +399,7 @@ function gymJoin(monthly) {
 function gymStart(e) {
   if (trip) return no("Stop driving first.");
   if (!gymMember()) return no("Buy a day pass or a month first.");
-  if (data.life.energy < 10 && e.energy > 0) return no("You are too tired to work out. Eat something or rest first.");
+  if (data.life.energy < 10 && e.energy > 0) return no(`You are too tired to work out. ${energyMeter(data.life.energy)} Eat something or rest first.`);
   if (snd()) Sfx.scene("room", "gym_ambience", 0.18, true);
   const steps = e.rounds.map(r => ({ key: "space", prompt: r + " Keep going.", sound: e.sound, done: r }));
   startTask("gym", e.name, steps, () => {
@@ -525,7 +525,8 @@ function refreshTopbar() {
   if (!$("topbar")) return;
   const c = daily().commute;
   const state = trip ? `driving to ${trip.job.to}` : `${placeName(c.place)}, ${{ inside: "inside", at_vehicle: "by your vehicle", seated: "in your vehicle", running: "engine on" }[c.stage]}`;
-  setText("topbar", `${timeWords(gameNow())}, ${DAY_NAMES[gameNow().getDay()]}. ${money(data.money)} cash. ${state}. ${hungerWords(daily().hunger)[0].toUpperCase() + hungerWords(daily().hunger).slice(1)}. Energy ${data.life.energy}.`);
+  setText("topbar", `${timeWords(gameNow())}, ${DAY_NAMES[gameNow().getDay()]}. ${money(data.money)} cash. ${state}. ${hungerWords(daily().hunger)[0].toUpperCase() + hungerWords(daily().hunger).slice(1)}. ${energyMeter(data.life.energy)}`);
+  $("energy-bar").value = clamp(data.life.energy);
   $("captions").hidden = !data.settings.captions;
   // Screen reader mode: when it is off, the status line stops talking to TalkBack and other screen readers.
   $("status").setAttribute("aria-live", NATIVE || !data.settings.talkback ? "off" : "polite");

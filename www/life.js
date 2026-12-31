@@ -544,7 +544,7 @@ function combatMove(move) {
   const notes = [];
 
   if (move === "jab") {
-    if (c.stamina < 10) return no("Not enough stamina for Jab! Tap Block & Recover.");
+    if (c.stamina < 10) return no(`Not enough stamina for Jab! ${energyMeter(c.stamina, "Stamina")} Tap Block & Recover.`);
     c.stamina -= 10;
     let dmg = 12 + 3 * (lvl - 1) + b.punch;
     if (intent === "guard") {
@@ -558,7 +558,7 @@ function combatMove(move) {
     sfx("whoosh"); fightPunch(80);
     if (snd()) Sfx.buzz(40);
   } else if (move === "kick") {
-    if (c.stamina < 22) return no("Not enough stamina for Heavy Kick! Tap Block & Recover.");
+    if (c.stamina < 22) return no(`Not enough stamina for Heavy Kick! ${energyMeter(c.stamina, "Stamina")} Tap Block & Recover.`);
     c.stamina -= 22;
     let dmg = 22 + 4 * (lvl - 1) + b.kick;
     if (intent === "guard") {
@@ -573,7 +573,7 @@ function combatMove(move) {
     if (snd()) Sfx.buzz(75);
   } else if (move === "finisher") {
     if ((c.combo || 0) < 2) return no("Build Combo 2 or higher with Jabs or Kicks before using Combo Finisher!");
-    if (c.stamina < 25) return no("Need 25% stamina for Combo Finisher! Block & Recover first.");
+    if (c.stamina < 25) return no(`Need 25% stamina for Combo Finisher! ${energyMeter(c.stamina, "Stamina")} Block & Recover first.`);
     c.stamina -= 25;
     c.combo = 0;
     const dmg = 38 + 6 * (lvl - 1) + b.all;
@@ -587,7 +587,7 @@ function combatMove(move) {
     sfx("block");
     if (snd()) Sfx.buzz(30);
   } else if (move === "dodge") {
-    if (c.stamina < 15) return no("Not enough stamina to Dodge! Tap Block & Recover.");
+    if (c.stamina < 15) return no(`Not enough stamina to Dodge! ${energyMeter(c.stamina, "Stamina")} Tap Block & Recover.`);
     c.stamina -= 15;
     if (intent === "heavy" || intent === "jab") {
       const counter = 16 + 3 * (lvl - 1) + b.punch;
@@ -672,7 +672,7 @@ function combatMove(move) {
 function trainGym() {
   const c = combatState();
   if (c.active) return no("Finish your active fight first.");
-  if (c.stamina < 15) return no("Too tired to spar! Brew coffee or Rest & Heal first.");
+  if (c.stamina < 15) return no(`Too tired to spar! ${energyMeter(c.stamina, "Stamina")} Brew coffee or Rest & Heal first.`);
   c.stamina -= 15;
   const leveled = applyCombatXp(20);
   sfx("whoosh"); fightPunch(100);

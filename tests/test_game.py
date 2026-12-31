@@ -1244,8 +1244,9 @@ with sync_playwright() as p:
     # 2.41.0: worker bots and cleaner bots
     js("""data.bots = undefined; data.money = 100000; data.life.mental = 50; data.home.owned = ['apt', 'house1'];
           data.home.apt_rented = true; data.home.active = 'apt'; refreshAll()""")
-    go("bots")
-    check("bots screen", pg.is_visible("#page-bots") and "Dash the Delivery Bot" in pg.inner_text("#bots-workers"), pg.inner_text("#page-bots")[:300])
+    go("aiwork")
+    check("AI Work has five parts, one shown", js("document.querySelectorAll('[id^=aiw-tab-]').length") == 5 and js("[...document.querySelectorAll('#page-aiwork > div[id]')].filter(x => !x.hidden).length") == 1)
+    check("bots screen", pg.is_visible("#aiw-workers") and "Dash the Delivery Bot" in pg.inner_text("#bots-workers"), pg.inner_text("#page-aiwork")[:300])
     key("bots-workers", "hire-dash")
     check("hired a worker bot", js("data.money") == 99940 and "goes to work" in status(), status())
     key("bots-workers", "collect-dash")
@@ -1262,6 +1263,8 @@ with sync_playwright() as p:
     check("not told again", js("data.notifications.filter(n => n.text.includes('Dash the Delivery Bot has an empty battery')).length") == 1)
     key("bots-workers", "collect-all")
     check("collected from all", js("data.money") == 96270 and "8 shifts" in status(), status())
+    pg.click("#aiw-tab-cleaners")
+    check("the other parts are hidden", pg.is_visible("#aiw-cleaners") and not pg.is_visible("#aiw-workers") and "AI Work. Cleaner Bots." in status(), status())
     key("bots-cleaners", "hire-dusty")
     check("hired a cleaner bot", "Dusty looks after Starter Apartment" in status(), status())
     key("bots-cleaners", "clean-dusty")
@@ -1276,7 +1279,19 @@ with sync_playwright() as p:
     js("botHave(data, 'dusty').until = botNow() - 1; checkBots()")
     check("a hired bot leaves after its day", js("botHave(data, 'dusty')") is None and "Your day with Dusty" in js("data.notifications[0].text"))
     pg.keyboard.press("Control+y")
-    check("Ctrl+Y opens the bots screen", pg.is_visible("#page-bots"))
+    check("Ctrl+Y opens AI Work", pg.is_visible("#page-aiwork") and pg.is_visible("#aiw-workers"))
+    js("data.goals.dmissions = {}; data.goals.dach = {}; refreshAll()")      # as if a new day began
+    pg.click("#aiw-tab-missions")
+    pg.select_option("#aim-job", "missions")
+    key("aim-bots", "send-dash")
+    check("a bot is sent to do missions", "now does your daily missions" in status() and js("botHave(data, 'dash').job.what") == "missions", status())
+    check("the button calls it back", "Call Dash back" in pg.inner_text("#aim-bots") and "Doing missions for you" in js("botLine(data, BOT_WORKERS[0], [])"))
+    js("botHave(data, 'dash').job.last -= 300; checkBots()")
+    check("it does one thing after five minutes", "Dash the Delivery Bot did this for you: 1 " in js("data.notifications.map(n => n.text).join(' ')"))
+    js("if (!botHave(data, 'dash').job) aimSend(data, 'dash', 'ach'); refreshAll()")
+    pg.select_option("#aim-job", js("botHave(data, 'dash').job.what"))
+    key("aim-bots", "back-dash")
+    check("called back", "goes back to its own work" in status() and js("botHave(data, 'dash').job") is None, status())
     check("bots saved", js("JSON.stringify(load().bots) === JSON.stringify(data.bots)") or js("save(), JSON.stringify(load().bots) === JSON.stringify(data.bots)"))
     # The same story gives the same money and the same clean homes as bots.py on the computer.
     story = """(() => { const d = { money: 100000, life: { mental: 50 }, stats: { earned: 0 } }, H = [['apt', 'Starter Apartment'], ['house1', 'Lakeside Cottage']], T = 1000000;
@@ -1296,6 +1311,36 @@ with sync_playwright() as p:
         want = [[s.replace(" screen", "").replace(" tab", "") for s in said], d["money"], int(bots.level(d, "apt", T + 90000)), int(bots.level(d, "house1", T + 90000)), d["stats"]["earned"]]
         got = json.loads(js(story))
         check("same rules as the computer version", got == want, f"{got} / {want}")
+        # 2.42.0: bots that do missions give the same result on 60 different days as ai_missions.py.
+        import ai_missions, goals_story, datetime
+        days = [(datetime.date(2026, 11, 1) + datetime.timedelta(days=i)).isoformat() for i in range(60)]
+        want = []
+        for i, day in enumerate(days):
+            d = {"money": 100000, "stats": {"earned": 0}}
+            H, W2 = [("apt", "Starter Apartment")], ai_missions.JOBS[i % 4][0]
+            bots.get_bot(d, "dash", True, H, "apt", T), bots.get_bot(d, "penny", False, H, "apt", T)
+            goals_story.start_mission(d, i % len(goals_story.MISSIONS))
+            said = [ai_missions.send(d, "dash", W2, T + 1000, day)[1], ai_missions.send(d, "penny", "both", T + 10, day)[1]]
+            for t in (400, 2000, 9000, 90000):
+                lines, rewards = ai_missions.update(d, T + t, day)
+                said += lines + [r[0] for r in rewards] + bots.update(d, H, T + t) + [ai_missions.line(d, bots.find("dash"), T + t).split(". ", 1)[1]]
+            want.append([[s.replace(" screen", "").replace(" tab", "") for s in said], d["money"]])
+        got = json.loads(js("""days => JSON.stringify(days.map((day, i) => { const d = { money: 100000, stats: { earned: 0 } }, H = [['apt', 'Starter Apartment']], T = 1000000, W2 = AIM_JOBS[i % 4][0];
+          botGet(d, 'dash', true, H, 'apt', T); botGet(d, 'penny', false, H, 'apt', T); gsStartMission(d, GS_MISSIONS[i % GS_MISSIONS.length]);
+          const said = [aimSend(d, 'dash', W2, T + 1000, day)[1], aimSend(d, 'penny', 'both', T + 10, day)[1]];
+          for (const t of [400, 2000, 9000, 90000]) { const [l, r] = aimUpdate(d, T + t, day); said.push(...l, ...r.map(x => x[0]), ...botUpdate(d, H, T + t), aimLine(d, BOT_WORKERS[0], T + t)); }
+          return [said.map(s => s.replace(/ (screen|tab)/g, '')), d.money]; }))""", days))
+        bad_day = next((f"{days[i]}: {g} / {w}" for i, (g, w) in enumerate(zip(got, want)) if g != w), "")
+        check("bots do missions the same way as on the computer, 60 days", got == want, bad_day[:1500])
+    tired = json.loads(js("""(() => { const keep = [data.life.energy, combatState().stamina, combatState().active], out = [];
+        data.life.energy = 6; combatState().stamina = 4; combatState().active = null;
+        const said = f => { f(); return document.getElementById("status").textContent; };
+        const pass = daily().gym_member_until; daily().gym_member_until = todayStr();
+        out.push(said(() => gymStart(DAILY_GYM_EQUIPMENT[0])), said(trainGym));
+        refreshTopbar(); out.push(document.getElementById("topbar").textContent, document.getElementById("energy-bar").value);
+        [data.life.energy, combatState().stamina, combatState().active] = keep; daily().gym_member_until = pass; refreshTopbar(); return JSON.stringify(out); })()"""))
+    check("tired messages read the energy meter", "Energy meter: 6 of 100." in tired[0] and "Stamina meter: 4 of 100." in tired[1], str(tired))
+    check("the energy meter is in the top line, and drawn", "Energy meter: 6 of 100." in tired[2] and tired[3] == 6, str(tired))
     check("no script errors", not errs, str(errs))
     b.close()
 print("FAILED: " + ", ".join(bad) if bad else "All tests passed.")

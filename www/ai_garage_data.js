@@ -9,4 +9,4 @@ const AIG_TRY_DAYS = 3;
 const AIG_TRY_SHARE = 0.02;
 const AIG_SELL_SHARE = 0.6;
 const AIG_CHARGE_PRICE = 4;
-const AIG_TAB_TITLE = "AI Helicopters and Vehicle Delivery";
+const AIG_TAB_TITLE = "AI Work";

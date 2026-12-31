@@ -214,7 +214,7 @@ function aigDoFly(h, cargo) {
     if (data.home.inside && activeHome().city !== dest) { data.home.inside = false; data.home.room = 0; }
     newJobs();
     Sfx.hush("room");
-    setTimeout(() => { if (snd() && !trip && page === "aigarage") Sfx.scene("room", PLACE_SOUNDS[dest] || "outdoors"); }, 11000);
+    setTimeout(() => { if (snd() && !trip && page === "aiwork") Sfx.scene("room", PLACE_SOUNDS[dest] || "outdoors"); }, 11000);
   }
   return aigDid(res, [["heli_start", 0], ["heli_fly", 3000], ["heli_land", 7500], ...(cargo ? [["cash", 9500]] : [])],
     dest !== here ? [h.id, res[0] ? "work" : "wait"] : null);
@@ -256,7 +256,7 @@ function aigDoDrive(n) {
 function refreshAiGarage() {
   if (!$("aig-helis")) return;
   const st = aigState(data), trucks = aigTrucks();
-  setText("aig-info", `AI helicopters fly themselves to any city. Sona AI also brings vehicles to buy or to try, and takes them back. You are in ${data.city}. ` +
+  setText("aig-info", `AI helicopters fly themselves to any city, also with cargo for pay. You are in ${data.city}. ` +
     `Cash ${money(data.money)}. Your helicopters: ${Object.keys(st.helis).length}. Flights: ${st.flights}, ${st.air_km} km.`);
   aigFill("aig-city", Object.keys(CITIES).sort().map(c => [c, c]));
   const dest = $("aig-city").value;
@@ -285,9 +285,6 @@ function refreshAiGarage() {
 if ($("aig-order")) $("aig-order").addEventListener("click", aigDoOrder);
 if ($("aig-city")) $("aig-city").addEventListener("change", refreshAiGarage);
 refreshAll = (orig => function () { orig(); if (data) refreshAiGarage(); })(refreshAll);
-if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.aigarage = ["page_garage", 0.2];
-if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.aigarage = "carefree";
-if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.aigarage = "heli_land";
 document.addEventListener("keydown", e => {
-  if (data && e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "h" || e.key === "H")) { e.preventDefault(); e.stopImmediatePropagation(); show("aigarage"); }
+  if (data && e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "h" || e.key === "H")) { e.preventDefault(); e.stopImmediatePropagation(); aiwOpen("helis"); }
 }, true);
