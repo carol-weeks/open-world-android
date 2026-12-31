@@ -112,7 +112,7 @@ def play(p, label, voice):
         c("and on again", pg.get_attribute("#status", "aria-live") == "polite")
 
     # touch: off, a tap presses at once
-    js("show('bots'); window.PRESSED = 0; document.addEventListener('click', e => { if (e.target.closest('#page-bots button')) PRESSED++; }, true)")
+    js("aiwOpen('workers'); window.PRESSED = 0; document.addEventListener('click', e => { if (e.target.closest('#page-aiwork button')) PRESSED++; }, true)")
     tap('#bots-workers [data-key="collect-all"]')
     pg.wait_for_timeout(100)
     c("without touch reading a tap presses", js("PRESSED") == 1)

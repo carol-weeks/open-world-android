@@ -465,7 +465,9 @@ function gsAchievementRows(d) {
 // Count something you did, and tell the player what it finished or unlocked, one message at a time.
 function goalsTrack(ev, n = 1) {
   if (!data || window.GS_OFF) return;      // GS_OFF: only the tests turn goals off
-  const msgs = gsRecord(data, ev, n);
+  goalsTell(gsRecord(data, ev, n));
+}
+function goalsTell(msgs) {
   if (!msgs.length) return;
   save();
   msgs.forEach(([text, sound], i) => setTimeout(() => {

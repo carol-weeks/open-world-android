@@ -12,6 +12,7 @@ let greetTimer = 0;
 let greetAudio = null;
 const greetLast = {};
 const greetTurn = {};
+OW_GREETINGS.aiwork = OW_GREETINGS.bots;            // 2.42.0: the bots greet you on the AI Work screen
 
 function greetingsOn() { return !!data && data.settings.greetings !== false; }
 

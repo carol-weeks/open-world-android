@@ -5,7 +5,7 @@
 "use strict";
 
 const BOTS_ALL = [...BOT_WORKERS, ...BOT_CLEANERS];
-const BOTS_TAB = "Worker Bots and Cleaner Bots screen";
+const BOTS_TAB = "AI Work screen";
 function botNow() { return Date.now() / 1000; }
 function botCents(v) { return Math.round(v * 100) / 100; }
 function botFind(id) { return BOTS_ALL.find(b => b.id === id) || null; }
@@ -53,11 +53,13 @@ function botGet(d, id, buy, homes, active, now = botNow()) {
 
 // ---- worker bots ----
 function botShifts(rec, now) {
+  if (rec.job) return 0;                          // 2.42.0: doing missions, not shifts
   const end = rec.until ? Math.min(now, rec.until) : now;
   return Math.max(0, Math.min(BOT_BATTERY, Math.floor((end - rec.sent) / BOT_SHIFT)));
 }
 function botWaiting(d, id, now = botNow()) { const rec = botHave(d, id); return rec ? botShifts(rec, now) * botFind(id).pay : 0; }
 function botShiftWords(n) { return `${n} shift${n === 1 ? "" : "s"}`; }
+function botThings(n) { return `${n} thing${n === 1 ? "" : "s"}`; }
 function botBankPay(d, id, now) {
   const rec = botHave(d, id), n = botShifts(rec, now), pay = n * botFind(id).pay;
   rec.sent = n >= BOT_BATTERY ? now : rec.sent + n * BOT_SHIFT;   // a shift that has begun still counts
@@ -71,6 +73,7 @@ function botCollect(d, id, now = botNow()) {
   const b = botFind(id), rec = b && botHave(d, id);
   if (!b || botIsCleaner(id)) return [false, "Only worker bots earn pay."];
   if (!rec) return [false, `${b.name} does not work for you yet. Hire or buy it first.`];
+  if (rec.job) return [false, `${b.name} is doing missions for you, so it has no pay to collect. Call it back under Missions and Achievements if you want it to earn pay.`];
   if (!botShifts(rec, now)) {
     const left = Math.max(1, Math.floor((rec.sent + BOT_SHIFT - now + 59) / 60));
     return [false, `${b.name} is still on its first shift. Pay is ready in ${left} minute${left === 1 ? "" : "s"}.`];
@@ -83,6 +86,7 @@ function botCollectAll(d, now = botNow()) {
   if (!mine.length) return [false, "You have no worker bots yet. Hire or buy one first."];
   let total = 0, shifts = 0;
   for (const b of mine) if (botShifts(botHave(d, b.id), now)) { const [n, pay] = botBankPay(d, b.id, now); shifts += n; total += pay; }
+  if (!shifts && mine.every(b => botHave(d, b.id).job)) return [false, "Your worker bots are doing missions for you, so they have no pay to collect."];
   if (!shifts) return [false, "Your worker bots are still on their first shift. A shift takes 15 minutes."];
   return [true, `Your worker bots did ${botShiftWords(shifts)} and brought you ${money(total)}. They go back to work.`];
 }
@@ -166,7 +170,7 @@ function botUpdate(d, homes, now = botNow(), voices = []) {   // voices gets [bo
     const rec = mine[b.id];
     if (!rec || !rec.until || rec.until > now) continue;
     let brought = "";
-    if (!botIsCleaner(b.id)) { const [n, pay] = botBankPay(d, b.id, now); brought = ` It worked ${botShiftWords(n)} and brought you ${money(pay)}.`; }
+    if (!botIsCleaner(b.id)) { const [n, pay] = botBankPay(d, b.id, now); if (!rec.job) brought = ` It worked ${botShiftWords(n)} and brought you ${money(pay)}.`; }
     delete mine[b.id];
     voices.push([b.id, "bye"]);
     out.push(`Your day with ${b.name} is over.${brought} Hire it again any time.`);
@@ -188,6 +192,7 @@ function botLine(d, b, homes, now = botNow()) {
   const m = rec.until ? Math.max(1, Math.floor((rec.until - now) / 60)) : 0;
   const whose = rec.own ? "Yours" : `Hired, ${m >= 120 ? `${Math.floor(m / 60)} hours` : `${m} minutes`} left`;
   if (botIsCleaner(b.id)) return `${whose}. Looks after ${b.everywhere ? "all of your homes" : botHomeName(homes, rec.home) || "no home"}.`;
+  if (rec.job) return `${whose}. Doing missions for you, ${botThings(rec.job.done)} done.`;
   const n = botShifts(rec, now);
   return `${whose}. ${n >= BOT_BATTERY ? "Battery empty" : `At work, ${botShiftWords(n)} done`}, ${money(n * b.pay)} ready to collect.`;
 }
@@ -232,13 +237,13 @@ function botButtons(b, homes) {
 function refreshBots() {
   if (!$("bots-workers")) return;
   const homes = botHomes(), ready = BOT_WORKERS.reduce((t, b) => t + botWaiting(data, b.id), 0);
-  setText("bots-info", `Worker bots earn money for you, also while the game is closed. A shift takes 15 minutes, and after ${BOT_BATTERY} shifts the bot waits until you collect the pay. Cleaner bots keep your apartment and houses clean. Pay ready to collect: ${money(ready)}. Earned by your bots so far: ${money(botState(data).earned)}.`);
+  setText("bots-info", `Worker bots earn money for you, also while the game is closed. A shift takes 15 minutes, and after ${BOT_BATTERY} shifts the bot waits until you collect the pay. Pay ready to collect: ${money(ready)}. Earned by your bots so far: ${money(botState(data).earned)}.`);
   syncButtons($("bots-workers"), [["collect-all", "Collect pay from all bots", botDoCollectAll], ...BOT_WORKERS.flatMap(b => botButtons(b, homes))]);
   setText("bots-homes", homes.length ? homes.map(([h, n]) => botHomeText(data, h, n)).join(" ") : "You have no home yet. Rent the apartment or buy a home on the Home screen.");
   syncButtons($("bots-cleaners"), BOT_CLEANERS.flatMap(b => botButtons(b, homes)));
   const name = botHomeName(homes, data.home.active), mine = botCleanersOf(data, data.home.active);
   setText("home-clean-info", name ? botHomeText(data, data.home.active, name) : "Cleaner bots can look after your apartment or house once you have one.");
-  syncButtons($("home-clean-actions"), name && mine.length ? [["clean", "Have a cleaner bot clean now", () => botDoClean(mine[mine.length - 1])]] : [["bots", "Worker bots and cleaner bots", () => show("bots")]]);
+  syncButtons($("home-clean-actions"), name && mine.length ? [["clean", "Have a cleaner bot clean now", () => botDoClean(mine[mine.length - 1])]] : [["bots", "Cleaner bots, on the AI Work screen", () => aiwOpen("cleaners")]]);
 }
 function checkBots() {
   const voices = [];
@@ -247,9 +252,6 @@ function checkBots() {
   refreshBots();
 }
 refreshAll = (orig => function () { orig(); if (data) refreshBots(); })(refreshAll);
-if (typeof DAILY_TAB_SCENES !== "undefined") DAILY_TAB_SCENES.bots = ["page_garage", 0.2];
-if (typeof FW_TAB_MUSIC !== "undefined") FW_TAB_MUSIC.bots = "funky_chunk";
-if (typeof FW_TAB_ARRIVAL_SOUNDS !== "undefined") FW_TAB_ARRIVAL_SOUNDS.bots = "computer_on_2";
 document.addEventListener("keydown", e => {
-  if (data && e.ctrlKey && !e.altKey && (e.key === "y" || e.key === "Y")) { e.preventDefault(); show("bots"); }
+  if (data && e.ctrlKey && !e.altKey && (e.key === "y" || e.key === "Y")) { e.preventDefault(); aiwOpen("workers"); }
 });

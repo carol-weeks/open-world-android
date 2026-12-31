@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg.click("#start-game")
     js("data.settings.greetings = false; window.GS_OFF = true; data.settings.door_visitors = false; data.settings.everyday = false; data.money = 5000000; data.city = 'Maple Ridge'; refreshAll(); window.WAY_SECONDS = AIG_WAYS.map(w => w.seconds); AIG_WAYS.forEach(w => { w.seconds = 0; })")
     pg.keyboard.press("Control+Shift+H")
-    check("Ctrl+Shift+H opens the screen", pg.is_visible("#page-aigarage"))
+    check("Ctrl+Shift+H opens the screen", pg.is_visible("#aiw-helis") and not pg.is_visible("#aiw-workers"))
     press = lambda box, k: pg.click(f'#{box} [data-key="{k}"]')
     press("aig-helis", "buy-hopper")
     check("a helicopter is bought", "You bought Hopper" in status(), status())
@@ -49,6 +49,7 @@ with sync_playwright() as p:
     check("cargo pays", "you earned" in status(), status())
     press("aig-helis", "charge-hopper")
     check("it charges", "fully charged" in status(), status())
+    pg.click("#aiw-tab-vehicles")
     for way, deal in (("drive", "buy"), ("heli", "try"), ("pickup", "buy")):
         name = pg.input_value("#aig-car")
         pg.select_option("#aig-deal", deal); pg.select_option("#aig-way", way)
