@@ -233,7 +233,7 @@ function botVoiceFor(d, id, did, ok) {
 }
 function botSpeak(line, id) {
   if (!line || !data.settings.bot_voices) return;
-  const b = botFind(id), who = b ? botShort(b) : id === "car" ? "The robot car" : "The drone";
+  const b = botFind(id), who = b ? botShort(b) : BOT_COURIERS[id];
   addCaption(`${who} says: ${line[1]}`);
   clearTimeout(svBotTimer);
   // After the message about it: the time the game's voice, or the screen reader, needs to read it.

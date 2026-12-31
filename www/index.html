@@ -32,6 +32,7 @@
   <button data-page="office">Home Office</button>
   <button data-page="cleaning">Aqua Sona and Sona Cleaning Services</button>
   <button data-page="bots">Worker Bots and Cleaner Bots</button>
+  <button data-page="aigarage">AI Helicopters and Vehicle Delivery</button>
   <button data-page="kitchen">Kitchen</button>
   <button data-page="gym">Gym</button>
   <button data-page="store">Store</button>
@@ -745,6 +746,26 @@
     <div id="bots-cleaners" class="stack" role="group" aria-label="Cleaner bots"></div>
   </section>
 
+  <section id="page-aigarage" hidden>
+    <h2>AI Helicopters and Vehicle Delivery</h2>
+    <p id="aig-info"></p>
+    <h3>AI helicopters. They fly themselves</h3>
+    <label for="aig-city">Fly to</label>
+    <select id="aig-city"></select>
+    <div id="aig-helis" class="stack" role="group" aria-label="AI helicopters"></div>
+    <h3>Order a vehicle, delivered by Sona AI</h3>
+    <label for="aig-car">Vehicle</label>
+    <select id="aig-car"></select>
+    <label for="aig-deal">Buy or try</label>
+    <select id="aig-deal"></select>
+    <label for="aig-way">How you get it</label>
+    <select id="aig-way"></select>
+    <button id="aig-order" class="big">Order this vehicle</button>
+    <h3>Your vehicles from Sona AI</h3>
+    <p id="aig-mine-info"></p>
+    <div id="aig-mine" class="stack" role="group" aria-label="Your vehicles from Sona AI"></div>
+  </section>
+
   <section id="page-cleaning" hidden>
     <h2>Aqua Sona and Sona Cleaning Services</h2>
     <p id="cleaning-info"></p>
@@ -814,7 +835,10 @@
     <h3>New in 2.41.0: the game speaks for itself, touch reading, and robot voices</h3>
     <p>Self-voicing: the game reads every button, list, box, screen and message with its own voice, with no screen reader. Turn it on or off in Settings. On a keyboard, F7 turns it on or off, F3 reads the words on the screen, F4 repeats the last message, and Control stops the voice. Settings also has Screen reader speech, which sends game messages to your screen reader or not, and Speak game messages when self-voicing is off.</p>
     <p>Touch reading, for blind players without TalkBack or VoiceOver: tap with three fingers to turn it on or off. Slide one finger to hear what is under it, and double tap to press it. Swipe right or left for the next or previous thing, up or down to change a value or scroll, with two fingers for the next or previous screen, and tap with two fingers to stop the voice. When it is off, a tap presses a button right away.</p>
-    <p>Every robot now talks in a voice of its own: the worker bots, the cleaner bots, and the robot car and drone that bring your food. Turn this off with Robots talk with their own voices.</p>
+    <p>Every robot now talks in a voice of its own: the worker bots, the cleaner bots, the AI helicopters, the vehicles that drive to you, and the robot car, drone and helicopter that bring your food. Turn this off with Robots talk with their own voices.</p>
+    <h3>New in 2.41.0: AI helicopters and vehicle delivery</h3>
+    <p>On the new screen AI Helicopters and Vehicle Delivery (Ctrl+Shift+H on a keyboard), buy one of four AI helicopters: Hopper, Skye, Atlas or Nova. They fly themselves to any city, and you can take cargo along for pay. Charge them when the battery is low.</p>
+    <p>Sona AI also delivers 48 vehicles. Buy one, or try it for three days for 2 percent of its price. It drives itself to you, a cargo helicopter brings it, or you pick it up. You can return a bought vehicle within seven days and get all of its price back, or return the one you try, or buy it for the rest of the price. Sona AI can also send your food by helicopter.</p>
     <h3>New in 2.41.0: worker bots and cleaner bots</h3>
     <p>On the new screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard), six worker bots earn money for you: Dash delivers, Penny runs a shop, Sprout farms, Lifty loads trucks, Byte does office work and Rivet builds. Hire one for a day, or buy it to keep. A shift takes 15 minutes, and bots work while the game is closed too. After 8 shifts the battery is empty and the bot waits: collect the pay and it goes out again.</p>
     <p>Cleaner bots look after your apartment or houses: Dusty does the floors, Suds the kitchen and bathroom, and Polly cleans every room in all of your homes. Homes now slowly get dusty, and the Home screen says how clean yours is. Choose which home each cleaner bot looks after, or have it clean right now.</p>
@@ -974,6 +998,8 @@
 <script src="bots_data.js"></script>
 <script src="bots.js"></script>
 <script src="shop_jobs.js"></script>
+<script src="ai_garage_data.js"></script>
+<script src="ai_garage.js"></script>
 <script src="cafe.js"></script>
 <script src="goals_data.js"></script>
 <script src="visits.js"></script>

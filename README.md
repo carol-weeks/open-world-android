@@ -15,6 +15,12 @@ Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdr
 - Touch reading, for blind players on a touchscreen without a screen reader: tap with three fingers to turn it on or off. Slide a finger to hear what is under it, double tap to press it, swipe right or left for the next or previous thing, up or down to change a value or scroll, and with two fingers for the next or previous screen. Tap with two fingers to stop the voice.
 - Every robot talks in a voice of its own: the worker bots, the cleaner bots, and the robot car and drone that bring your food. The recordings are made with Piper: Kristin and LJSpeech (LibriVox recordings, public domain) and Joe (CC0).
 
+## New in 2.41.0: AI helicopters and vehicle delivery
+
+- AI Helicopters and Vehicle Delivery (Ctrl+Shift+H): buy Hopper, Skye, Atlas or Nova, helicopters that fly themselves to any city, also with cargo for pay.
+- Sona AI delivers 48 vehicles: buy one, or try it for three days. It drives itself to you, a cargo helicopter brings it, or you pick it up. Return a bought vehicle within seven days for all of its price, or return or buy the one you try. Food can come by AI helicopter too.
+- The helicopter sounds are real recordings from BigSoundBank (CC0).
+
 ## New in 2.41.0: worker bots and cleaner bots
 
 - New screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard). Six worker bots earn money for you: hire one for a day, or buy it to keep. A shift takes 15 minutes, also while the game is closed. After 8 shifts the bot waits: collect the pay and it goes out again.

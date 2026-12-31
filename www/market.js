@@ -76,6 +76,7 @@ function sellables() {
   const out = [], h = data.home;
   for (const i of [...new Set(data.owned)].sort((a, b) => a - b)) {
     if (i === data.truck || !TRUCKS[i]) continue;
+    if ((((data.ai_garage || {}).deals || {})[TRUCKS[i].name] || {}).deal === "try") continue;   // 2.41.0: only on trial
     const t = TRUCKS[i], price = t.price || (t.name === RF_CORVETTE_NAME ? RF_CORVETTE_VALUE : MK_STARTER_VALUE);
     out.push({ key: `veh:${i}`, kind: isEvName(t.name) ? "Electric vehicle" : "Vehicle", name: t.name, value: mkValue(price, MK_SELL_BIG) });
   }
