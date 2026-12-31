@@ -94,3 +94,6 @@ canvas, img, select, input, textarea { max-width: 100%; box-sizing: border-box; 
   nav button { flex: 1 1 auto; }
   .stack .big { width: 100%; }
 }
+
+/* 2.41.0: what touch reading is on */
+.sv-at { outline: 4px solid #d9480f; outline-offset: 2px; }

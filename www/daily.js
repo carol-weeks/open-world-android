@@ -514,10 +514,13 @@ applyItem = (orig => function (store, it) {
 let captionLines = [];
 say = (orig => function (text, urgent = true) {
   orig(text, urgent);
+  addCaption(text);
+})(say);
+function addCaption(text) {
   if (!data) return;
   captionLines = [`${String(gameNow().getHours()).padStart(2, "0")}:${String(gameNow().getMinutes()).padStart(2, "0")}  ${text}`, ...captionLines].slice(0, 8);
   if ($("captions")) { $("captions").textContent = captionLines.join("\n"); }
-})(say);
+}
 function refreshTopbar() {
   if (!$("topbar")) return;
   const c = daily().commute;
@@ -555,21 +558,13 @@ function refreshDailySettings() {
   if (!$("sr-mode")) return;
   const on = !!data.settings.talkback;
   $("sr-mode").setAttribute("aria-checked", on ? "true" : "false");
-  $("sr-mode").textContent = `Screen reader mode: ${on ? "On" : "Off"}`;
+  $("sr-mode").textContent = `Screen reader speech: ${on ? "On" : "Off"}`;
   $("open-a11y").hidden = !(NATIVE && NATIVE.openAccessibilitySettings);
   setText("clock-now", clockText());
 }
-function toggleScreenReaderMode() {
-  const s = data.settings;
-  s.talkback = !s.talkback;
-  if (!s.talkback) { s.captions = true; }
-  save(); refreshAll();
-  buildSettings();
-  say(s.talkback ? "Screen reader mode on. Game messages go to TalkBack and your screen reader." :
-                   "Screen reader mode off. Messages show on screen as captions. Turn the game voice on or off below.");
-}
+function toggleScreenReaderMode() { setSetting("talkback", !data.settings.talkback); }   // self_voice.js says it
 if ($("sr-mode")) $("sr-mode").addEventListener("click", toggleScreenReaderMode);
-if ($("sr-mode-welcome")) $("sr-mode-welcome").addEventListener("click", () => { toggleScreenReaderMode(); $("sr-mode-welcome").textContent = `Screen reader mode: ${data.settings.talkback ? "On" : "Off"}`; });
+if ($("sr-mode-welcome")) $("sr-mode-welcome").addEventListener("click", () => { toggleScreenReaderMode(); $("sr-mode-welcome").textContent = `Screen reader speech: ${data.settings.talkback ? "On" : "Off"}`; });
 if ($("open-a11y")) $("open-a11y").addEventListener("click", () => { try { NATIVE.openAccessibilitySettings(); } catch (e) { /* old app */ } });
 if ($("clock-set")) $("clock-set").addEventListener("click", () => {
   const custom = $("clock-mode").value === "custom", [hh, mm] = ($("clock-time").value || "08:00").split(":").map(Number);

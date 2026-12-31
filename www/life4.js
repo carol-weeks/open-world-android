@@ -100,14 +100,6 @@ function useRealClock() {
 function mealOfDay() { const h = gameNow().getHours(); return h < 11 ? "breakfast" : h < 16 ? "lunch" : "dinner"; }
 function rushHour() { const h = gameNow().getHours(); return (h >= 11 && h < 14) || (h >= 17 && h < 21); }
 
-// ---------------------------------------------------------------- screen reader on or off
-// With screen reader support off, the game is silent of speech: sighted players read the screen.
-say = (orig => function (text, urgent = true) {
-  if (data && data.settings.reader === false) { $("status").textContent = text; return; }
-  return orig(text, urgent);
-})(say);
-CHECKS.unshift(["reader", "Screen reader support", "Speak game messages and send them to TalkBack, NVDA, JAWS or Narrator. Turn off to play by sight only."]);
-
 // ---------------------------------------------------------------- timed scenes with sound
 // Plays a list of steps one after another: [delay ms, text or "", sound or "", loop sound or ""].
 let busy = null;

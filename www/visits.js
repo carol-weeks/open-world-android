@@ -92,6 +92,8 @@ function hvFoodSteps(o, ai) {
 }
 function hvEat(o) { const dl = daily(); dl.hunger = Math.min(100, (dl.hunger || 0) + (o.hunger || 0)); }
 function hvTell(text, sound) { if (sound) sfx(sound); notify(text, null); save(); refreshAll(); say(text, false); }
+// 2.41.0: the robot car or the drone says something in its own voice.
+function hvRobot(ai, o, what) { if (ai) { const id = o.courier === "drone" ? "drone" : "car"; botSpeak(botVoice(id, what), id); } return true; }
 function hvFoodOnTheWay(o, ai) {
   hvFoodSteps(o, ai).forEach((line, i) => setTimeout(() => hvTell(line, "phone_text"), HV_STEP_MS() * (i + 1)));
   setTimeout(() => {
@@ -103,11 +105,13 @@ function hvFoodOnTheWay(o, ai) {
         ? `Ding dong! The delivery drone is hovering at your front door with your ${o.item.toLowerCase()}. Answer the door to get your food: Ctrl+R on the computer, or Answer the door on the Rooms screen.`
         : `Ding dong! The doorbell rings. ${who[0].toUpperCase() + who.slice(1)} is at your front door with your ${o.item.toLowerCase()} from ${o.place}. Answer the door to get your food: Ctrl+R on the computer, or Answer the door on the Rooms screen.`;
       sfx("door_bell"); notify(text, null); done(text);
+      hvRobot(ai, o, "hi");
     } else {
       hvEat(o); v.answered += 1;
       sfx("notification"); sfx("eat_meal", 1500);
       const text = `Your phone buzzes: ${who.replace(/,$/, "")} found you. You take the bag. Your order was successful! Your ${o.item.toLowerCase()} from ${o.place} is here, and you eat it while it is hot.`;
       notify(text, null); done(text);
+      hvRobot(ai, o, "work");
     }
   }, HV_STEP_MS() * 5);
 }
@@ -142,7 +146,8 @@ function hvAnswerDoor() {
     sfx("eat_meal", 1200);
     const text = `You open the front door. ${hand} Your order was successful! Your ${o.item.toLowerCase()} from ${o.place} is here. You eat it while it is hot.`;
     notify(text, null);
-    return done(text);
+    done(text);
+    return hvRobot(who.ai, o, "work");
   }
   const name = who.name;
   if (v.guest) {

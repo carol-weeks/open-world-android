@@ -11,6 +11,7 @@ import bots  # noqa: E402
 out = ["// Made by tools/export_bots.py from Open World for Linux. Do not edit by hand.",
        "// Copyright (C) 2026 Carol and Josh (jhdrummer3). GNU AGPL v3 or later.",
        "const BOT_WORKERS = " + json.dumps(bots.WORKERS) + ";",
+       "const BOT_VOICES = " + json.dumps(bots.VOICES) + ";",
        "const BOT_CLEANERS = " + json.dumps(bots.CLEANERS) + ";",
        f"const BOT_DAY = {bots.DAY}, BOT_SHIFT = {bots.SHIFT}, BOT_BATTERY = {bots.BATTERY}, BOT_CLEAN_EVERY = {bots.CLEAN_EVERY}, "
        f"BOT_DIRT = {bots.DIRT_PER_HOUR}, BOT_MESSY = {bots.MESSY}, BOT_MOOD = {bots.GOOD_MOOD};", ""]

@@ -134,7 +134,7 @@ function botCleanNow(d, id, homes, active, now = botNow()) {
 }
 
 // ---- once a minute, and when the game starts ----
-function botUpdate(d, homes, now = botNow()) {
+function botUpdate(d, homes, now = botNow(), voices = []) {   // voices gets [bot, line] for bots that have something to say
   const out = [], st = botState(d), mine = st.mine;
   for (const b of BOT_CLEANERS) {                 // a home that is no longer yours needs no bot
     const rec = mine[b.id];
@@ -158,6 +158,7 @@ function botUpdate(d, homes, now = botNow()) {
     const rec = mine[b.id];
     if (rec && !rec.until && botShifts(rec, now) >= BOT_BATTERY && !rec.told) {
       rec.told = true;
+      voices.push([b.id, "wait"]);
       out.push(`${b.name} has an empty battery and ${money(BOT_BATTERY * b.pay)} for you. Collect the pay on the ${BOTS_TAB} to send it out again.`);
     }
   }
@@ -167,6 +168,7 @@ function botUpdate(d, homes, now = botNow()) {
     let brought = "";
     if (!botIsCleaner(b.id)) { const [n, pay] = botBankPay(d, b.id, now); brought = ` It worked ${botShiftWords(n)} and brought you ${money(pay)}.`; }
     delete mine[b.id];
+    voices.push([b.id, "bye"]);
     out.push(`Your day with ${b.name} is over.${brought} Hire it again any time.`);
   }
   for (const [hid, name] of homes) {
@@ -201,15 +203,26 @@ function botSay([ok, msg], ...sounds) {
   sounds.forEach((s, i) => sfx(s, i * 900));
   return done(msg);
 }
-function botDoGet(b, buy) { return botSay(botGet(data, b.id, buy, botHomes(), data.home.active), "cash", b.sound); }
-function botDoClean(b) { return botSay(botCleanNow(data, b.id, botHomes(), data.home.active), b.sound); }
+// Do something with a bot, then the bot says something about it in its own voice (self_voice.js).
+function botDid(b, did, res, ...sounds) {
+  const out = botSay(res, ...sounds);
+  botSpeak(botVoiceFor(data, b.id, did, res[0]), b.id);
+  return out;
+}
+function botDoGet(b, buy) { return botDid(b, "get", botGet(data, b.id, buy, botHomes(), data.home.active), "cash", b.sound); }
+function botDoClean(b) { return botDid(b, "clean", botCleanNow(data, b.id, botHomes(), data.home.active), b.sound); }
+function botDoCollectAll() {
+  const mine = BOT_WORKERS.filter(b => botWaiting(data, b.id)), out = botSay(botCollectAll(data), "cash");
+  if (mine.length) { const b = mine[Math.floor(Math.random() * mine.length)]; botSpeak(botVoice(b.id, "work"), b.id); }
+  return out;
+}
 function botButtons(b, homes) {
   const rec = botHave(data, b.id), out = [];
   if (rec && botIsCleaner(b.id)) {
     out.push([`clean-${b.id}`, `Have ${botShort(b)} clean now`, () => botDoClean(b), botLine(data, b, homes)]);
     if (!b.everywhere) for (const [hid, name] of homes) if (hid !== rec.home)
-      out.push([`move-${b.id}-${hid}`, `Send ${botShort(b)} to look after ${name}`, () => botSay(botAssign(data, b.id, hid, botHomes()), "computer_on")]);
-  } else if (rec) out.push([`collect-${b.id}`, `Collect pay from ${b.name}`, () => botSay(botCollect(data, b.id), "cash"), botLine(data, b, homes)]);
+      out.push([`move-${b.id}-${hid}`, `Send ${botShort(b)} to look after ${name}`, () => botDid(b, "assign", botAssign(data, b.id, hid, botHomes()), "computer_on")]);
+  } else if (rec) out.push([`collect-${b.id}`, `Collect pay from ${b.name}`, () => botDid(b, "collect", botCollect(data, b.id), "cash"), botLine(data, b, homes)]);
   if (!rec || !rec.own) {
     out.push([`hire-${b.id}`, rec ? `Keep ${botShort(b)} one more day for ${money(b.hire)}` : `Hire ${b.name} for ${money(b.hire)} a day`, () => botDoGet(b, false), rec ? "" : botLine(data, b, homes)]);
     out.push([`buy-${b.id}`, `Buy ${b.name} for ${money(b.price)}`, () => botDoGet(b, true), "Yours to keep"]);
@@ -220,7 +233,7 @@ function refreshBots() {
   if (!$("bots-workers")) return;
   const homes = botHomes(), ready = BOT_WORKERS.reduce((t, b) => t + botWaiting(data, b.id), 0);
   setText("bots-info", `Worker bots earn money for you, also while the game is closed. A shift takes 15 minutes, and after ${BOT_BATTERY} shifts the bot waits until you collect the pay. Cleaner bots keep your apartment and houses clean. Pay ready to collect: ${money(ready)}. Earned by your bots so far: ${money(botState(data).earned)}.`);
-  syncButtons($("bots-workers"), [["collect-all", "Collect pay from all bots", () => botSay(botCollectAll(data), "cash")], ...BOT_WORKERS.flatMap(b => botButtons(b, homes))]);
+  syncButtons($("bots-workers"), [["collect-all", "Collect pay from all bots", botDoCollectAll], ...BOT_WORKERS.flatMap(b => botButtons(b, homes))]);
   setText("bots-homes", homes.length ? homes.map(([h, n]) => botHomeText(data, h, n)).join(" ") : "You have no home yet. Rent the apartment or buy a home on the Home screen.");
   syncButtons($("bots-cleaners"), BOT_CLEANERS.flatMap(b => botButtons(b, homes)));
   const name = botHomeName(homes, data.home.active), mine = botCleanersOf(data, data.home.active);
@@ -228,7 +241,9 @@ function refreshBots() {
   syncButtons($("home-clean-actions"), name && mine.length ? [["clean", "Have a cleaner bot clean now", () => botDoClean(mine[mine.length - 1])]] : [["bots", "Worker bots and cleaner bots", () => show("bots")]]);
 }
 function checkBots() {
-  for (const line of botUpdate(data, botHomes())) notify(line);
+  const voices = [];
+  for (const line of botUpdate(data, botHomes(), botNow(), voices)) notify(line);
+  if (voices.length) botSpeak(botVoice(...voices[0]), voices[0][0]);
   refreshBots();
 }
 refreshAll = (orig => function () { orig(); if (data) refreshBots(); })(refreshAll);

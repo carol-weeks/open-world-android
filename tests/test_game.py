@@ -755,10 +755,10 @@ with sync_playwright() as p:
     check("custom clock", js("gameNow().getHours()") == 7 and js("mealForTime(gameNow())") == "breakfast")
     js("setClock(false)")
     go("settings"); pg.click("#sr-mode")
-    check("screen reader mode off shows captions", js("data.settings.talkback") is False and pg.is_visible("#captions")
+    check("screen reader speech off shows captions", js("data.settings.talkback") is False and pg.is_visible("#captions")
           and js("document.getElementById('status').getAttribute('aria-live')") == "off")
     pg.click("#sr-mode")
-    check("screen reader mode on", js("data.settings.talkback") is True)
+    check("screen reader speech on", js("data.settings.talkback") is True)
     check("YEAH! Store and new shops", js("['yeah', 'kitchen', 'pcplanet'].every(id => MALL_STORES.some(s => s.id === id))")
           and js("['autoparts', 'grocery'].every(id => TOWN_SHOPS.some(s => s.id === id))"))
     check("every new sound file is there", js("""async () => {
