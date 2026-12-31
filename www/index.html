@@ -31,6 +31,7 @@
   <button data-page="rooms">Rooms, Front Door and Visitors</button>
   <button data-page="office">Home Office</button>
   <button data-page="cleaning">Aqua Sona and Sona Cleaning Services</button>
+  <button data-page="bots">Worker Bots and Cleaner Bots</button>
   <button data-page="kitchen">Kitchen</button>
   <button data-page="gym">Gym</button>
   <button data-page="store">Store</button>
@@ -158,6 +159,9 @@
     <div id="home-nav" class="stack" aria-label="Home tabs"></div>
     <p id="home-info"></p>
     <div id="home-actions" class="stack"></div>
+    <h3>Clean home</h3>
+    <p id="home-clean-info"></p>
+    <div id="home-clean-actions" class="stack" role="group" aria-label="Clean home"></div>
     <h3>At your door</h3>
     <p id="door-info" aria-live="polite"></p>
     <div id="door-actions" class="stack" role="group" aria-label="At your door"></div>
@@ -728,6 +732,16 @@
     <div id="office-list" class="stack"></div>
   </section>
 
+  <section id="page-bots" hidden>
+    <h2>Worker Bots and Cleaner Bots</h2>
+    <p id="bots-info"></p>
+    <h3>Worker bots</h3>
+    <div id="bots-workers" class="stack" role="group" aria-label="Worker bots"></div>
+    <h3>Cleaner bots</h3>
+    <p id="bots-homes"></p>
+    <div id="bots-cleaners" class="stack" role="group" aria-label="Cleaner bots"></div>
+  </section>
+
   <section id="page-cleaning" hidden>
     <h2>Aqua Sona and Sona Cleaning Services</h2>
     <p id="cleaning-info"></p>
@@ -792,6 +806,9 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <h3>New in 2.41.0: worker bots and cleaner bots</h3>
+    <p>On the new screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard), six worker bots earn money for you: Dash delivers, Penny runs a shop, Sprout farms, Lifty loads trucks, Byte does office work and Rivet builds. Hire one for a day, or buy it to keep. A shift takes 15 minutes, and bots work while the game is closed too. After 8 shifts the battery is empty and the bot waits: collect the pay and it goes out again.</p>
+    <p>Cleaner bots look after your apartment or houses: Dusty does the floors, Suds the kitchen and bathroom, and Polly cleans every room in all of your homes. Homes now slowly get dusty, and the Home screen says how clean yours is. Choose which home each cleaner bot looks after, or have it clean right now.</p>
     <h3>New in 2.40.0: elevators, and visitors at your door</h3>
     <p>The Starter Apartment, the Ironport Loft and the Granite City Penthouse are in buildings with an elevator. When you go home you ride it up to your floor, and you hear the doors, the ride and the ding. On the Home screen, step outside your front door and ride to the other floors, such as the lobby, the laundry room, the rooftop garden, or the penthouse's fitness center and sky lounge. The Ocean Bay Mansion has a private elevator from the garage to the rooftop terrace.</p>
     <p>While you are home, now and then someone knocks or rings the doorbell: neighbors and people from town who offer food (pizza, tacos, groceries, a latte, free cookies or soup), work (a moving job, babysitting, handing out flyers, or a recruiter with a job, no interview needed) and services (cleaning, repairs, lawn care, a dog walker, a massage, window washing). Under At your door on the Home screen, Answer the door to hear them, then Take the offer or Say no thanks. Visitors go away after three minutes. Turn them off in Settings with Visitors at your door.</p>
@@ -945,6 +962,8 @@
 <script src="gas.js"></script>
 <script src="vape.js"></script>
 <script src="cleaning.js"></script>
+<script src="bots_data.js"></script>
+<script src="bots.js"></script>
 <script src="shop_jobs.js"></script>
 <script src="cafe.js"></script>
 <script src="goals_data.js"></script>
