@@ -38,6 +38,7 @@ function stopGreeting() {
 function greet(name) {
   greetTimer = 0;
   if (page !== name || (trip && !paused) || !greetingsOn() || !greetingDue(name)) return;
+  if (talkUntil > Date.now()) { greetTimer = setTimeout(() => greet(name), talkUntil - Date.now() + 200); return; } // the game is still speaking
   const g = nextGreeting(name);
   if (g.clip && snd()) {
     stopGreeting();

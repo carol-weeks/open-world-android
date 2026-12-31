@@ -83,7 +83,7 @@ function hvVisits() {
 function hvFoodSteps(o, ai) {
   const item = o.item.toLowerCase(), place = o.place;
   if (ai) {
-    const c = o.courier === "drone" ? "drone" : "robot car";
+    const c = { drone: "drone", heli: "helicopter" }[o.courier] || "robot car";
     return [`Sona AI sent your order to ${place}. The restaurant accepted it.`, `The kitchen at ${place} is cooking your ${item}.`,
             `Your food is packed and loaded into the delivery ${c}. It is on the way.`, `The ${c} is almost at your place, about one minute away.`];
   }
@@ -92,22 +92,26 @@ function hvFoodSteps(o, ai) {
 }
 function hvEat(o) { const dl = daily(); dl.hunger = Math.min(100, (dl.hunger || 0) + (o.hunger || 0)); }
 function hvTell(text, sound) { if (sound) sfx(sound); notify(text, null); save(); refreshAll(); say(text, false); }
+// 2.41.0: the robot car or the drone says something in its own voice.
+function hvRobot(ai, o, what) { if (ai) { const id = ["drone", "heli"].includes(o.courier) ? o.courier : "car"; botSpeak(botVoice(id, what), id); } return true; }
 function hvFoodOnTheWay(o, ai) {
   hvFoodSteps(o, ai).forEach((line, i) => setTimeout(() => hvTell(line, "phone_text"), HV_STEP_MS() * (i + 1)));
   setTimeout(() => {
     const v = hvVisits();
-    const who = ai ? (o.courier === "drone" ? "the delivery drone" : "the robot car") : `your driver, ${o.driver},`;
+    const who = ai ? ({ drone: "the delivery drone", heli: "the AI helicopter" }[o.courier] || "the robot car") : `your driver, ${o.driver},`;
     if (hvAtHome()) {
       v.door.push({ kind: "food", order: o, ai });
       const text = ai && o.courier === "drone"
         ? `Ding dong! The delivery drone is hovering at your front door with your ${o.item.toLowerCase()}. Answer the door to get your food: Ctrl+R on the computer, or Answer the door on the Rooms screen.`
         : `Ding dong! The doorbell rings. ${who[0].toUpperCase() + who.slice(1)} is at your front door with your ${o.item.toLowerCase()} from ${o.place}. Answer the door to get your food: Ctrl+R on the computer, or Answer the door on the Rooms screen.`;
       sfx("door_bell"); notify(text, null); done(text);
+      hvRobot(ai, o, "hi");
     } else {
       hvEat(o); v.answered += 1;
       sfx("notification"); sfx("eat_meal", 1500);
       const text = `Your phone buzzes: ${who.replace(/,$/, "")} found you. You take the bag. Your order was successful! Your ${o.item.toLowerCase()} from ${o.place} is here, and you eat it while it is hot.`;
       notify(text, null); done(text);
+      hvRobot(ai, o, "work");
     }
   }, HV_STEP_MS() * 5);
 }
@@ -137,12 +141,14 @@ function hvAnswerDoor() {
     const o = who.order;
     hvEat(o);
     const hand = who.ai ? (o.courier === "drone" ? "The drone lowers a warm bag into your hands on its cable, then hums away."
+                         : o.courier === "heli" ? "The AI helicopter waits on the street, and its robot arm holds out a warm bag."
                                                  : "The robot car beeps, its food locker pops open, and you lift out a warm bag.")
                         : `Order for you? asks ${o.driver || "the driver"}, and hands you a warm bag. You say thank you.`;
     sfx("eat_meal", 1200);
     const text = `You open the front door. ${hand} Your order was successful! Your ${o.item.toLowerCase()} from ${o.place} is here. You eat it while it is hot.`;
     notify(text, null);
-    return done(text);
+    done(text);
+    return hvRobot(who.ai, o, "work");
   }
   const name = who.name;
   if (v.guest) {

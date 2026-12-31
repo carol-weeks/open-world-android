@@ -94,20 +94,29 @@ function say(text, urgent = true) {
   const st = $("status");
   st.textContent = text;
   const s = data ? data.settings : { speech: true, talkback: true, rate: 1 };
+  if (NATIVE && s.talkback) {
+    try { if (NATIVE.isScreenReaderOn()) NATIVE.announce(text); } catch (e) { /* bridge missing a function */ }
+  }
+  if (s.speech || s.self_voice) talk(text, urgent);
+}
+
+// 2.41.0: the game's own voice, for messages and for self-voicing (self_voice.js).
+let talkUntil = 0;              // about when it will be finished
+function talk(text, urgent = true) {
+  const rate = data ? data.settings.rate : 1;
   if (NATIVE) {
-    try {
-      if (s.talkback && NATIVE.isScreenReaderOn()) NATIVE.announce(text);
-      if (s.speech) NATIVE.speak(text, s.rate, !!urgent);
-    } catch (e) { /* bridge missing a function */ }
-  } else if (s.speech && window.speechSynthesis) {
+    try { NATIVE.speak(text, rate, !!urgent); } catch (e) { return; }
+  } else if (window.speechSynthesis) {
     if (urgent) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = s.rate;
+    u.rate = rate;
     speechSynthesis.speak(u);
-  }
+  } else return;
+  talkUntil = (urgent ? Date.now() : Math.max(Date.now(), talkUntil)) + 300 + text.length * 65 / rate;
 }
 
 function stopSpeech() {
+  talkUntil = 0;
   if (NATIVE) { try { NATIVE.stop(); } catch (e) { /* ignore */ } }
   else if (window.speechSynthesis) speechSynthesis.cancel();
 }
@@ -443,7 +452,7 @@ function setSetting(key, value) {
   Sfx.setVibrate(data.settings.vibrate);
   if (key === "engine" && !value) Sfx.engineOff();
   if (key === "sounds" && value && !trip) show(page, false);
-  if (key === "speech" && !value) stopSpeech();
+  if (key === "speech" && !value && !data.settings.self_voice) stopSpeech();
   save();
 }
 

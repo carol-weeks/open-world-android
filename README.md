@@ -6,6 +6,27 @@ An accessible driving and life game for blind and sighted players.
 Start with $50,000 minimum cash ($50,467.49 after starter grant), your own SkyRunner Prop Plane, a full-size kitchen with a Coffee Pot and Fridge and a Biometric Fingerprint Smart Lock on every home front door, Mall & grocery shopping, Fighting & Combat, and 160 seamless constant stereo soundscapes & realistic effects.
 It is the Android version of [Open World](https://github.com/sona-groop/open-world).
 
+Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdrummer3).
+
+## New in 2.41.0: the game speaks for itself, touch reading, and robot voices
+
+- Self-voicing: the game reads every button, list, box, screen and message with its own voice, with no screen reader. Turn it on or off in Settings, or with F7. F3 reads the words on the screen, F4 repeats the last message, and Control stops the voice.
+- Screen reader speech: a separate switch in Settings that sends the game's messages to your screen reader (TalkBack, NVDA, JAWS, Narrator or VoiceOver) or not. Speak game messages when self-voicing is off is a third switch, for messages only.
+- Touch reading, for blind players on a touchscreen without a screen reader: tap with three fingers to turn it on or off. Slide a finger to hear what is under it, double tap to press it, swipe right or left for the next or previous thing, up or down to change a value or scroll, and with two fingers for the next or previous screen. Tap with two fingers to stop the voice.
+- Every robot talks in a voice of its own: the worker bots, the cleaner bots, and the robot car and drone that bring your food. The recordings are made with Piper: Kristin and LJSpeech (LibriVox recordings, public domain) and Joe (CC0).
+
+## New in 2.41.0: AI helicopters and vehicle delivery
+
+- AI Helicopters and Vehicle Delivery (Ctrl+Shift+H): buy Hopper, Skye, Atlas or Nova, helicopters that fly themselves to any city, also with cargo for pay.
+- Sona AI delivers 48 vehicles: buy one, or try it for three days. It drives itself to you, a cargo helicopter brings it, or you pick it up. Return a bought vehicle within seven days for all of its price, or return or buy the one you try. Food can come by AI helicopter too.
+- The helicopter sounds are real recordings from BigSoundBank (CC0).
+
+## New in 2.41.0: worker bots and cleaner bots
+
+- New screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard). Six worker bots earn money for you: hire one for a day, or buy it to keep. A shift takes 15 minutes, also while the game is closed. After 8 shifts the bot waits: collect the pay and it goes out again.
+- Three cleaner bots look after your apartment or houses: Dusty the Floor Bot, Suds the Kitchen and Bathroom Bot, and Polly the Whole-Home Bot, who takes care of all of your homes at once. Choose which home each one looks after, or have it clean right now.
+- Homes now slowly get dusty. The Home screen says how clean your home is.
+
 ## New in 2.40.0: elevators, and visitors at your door
 
 - The Starter Apartment, the Ironport Loft and the Granite City Penthouse have elevators. Going home, you ride up to your floor, with the real sounds of the doors, the ride and the ding. On the Home screen, ride to the other floors: the lobby, the laundry room, the rooftop garden, the fitness center and more. The Ocean Bay Mansion has a private elevator.

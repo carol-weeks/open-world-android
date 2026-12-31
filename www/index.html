@@ -31,6 +31,8 @@
   <button data-page="rooms">Rooms, Front Door and Visitors</button>
   <button data-page="office">Home Office</button>
   <button data-page="cleaning">Aqua Sona and Sona Cleaning Services</button>
+  <button data-page="bots">Worker Bots and Cleaner Bots</button>
+  <button data-page="aigarage">AI Helicopters and Vehicle Delivery</button>
   <button data-page="kitchen">Kitchen</button>
   <button data-page="gym">Gym</button>
   <button data-page="store">Store</button>
@@ -91,8 +93,11 @@
     <p>You arrive in Maple Ridge with $50,467.49, a starter truck, and your own SkyRunner Prop Plane. Every home has a full-size kitchen with a Coffee Pot and Fridge, plus a Biometric Fingerprint Smart Lock on the front door. Shop and get groceries at the Mall, train and fight in the Combat Arena, rent an apartment, get a job, open a bank account, buy a phone, make friends, and explore the open world.</p>
     <label for="driver-name">What is your player name?</label>
     <input id="driver-name" type="text" value="Driver" autocomplete="off" maxlength="30">
-    <button id="sr-mode-welcome" class="big" role="switch">Screen reader mode: On</button>
-    <p>Screen reader mode sends game messages to TalkBack or your screen reader. Sighted players can turn it off; messages then show on screen.</p>
+    <button id="sr-mode-welcome" class="big" role="switch">Screen reader speech: On</button>
+    <p>Screen reader speech sends game messages to TalkBack or your screen reader. Turned off, messages show on screen.</p>
+    <button id="sv-welcome" class="big">Turn self-voicing on or off</button>
+    <button id="touch-welcome" class="big">Turn touch reading on or off</button>
+    <p>With self-voicing the game reads everything itself, with no screen reader. Touch reading is for blind players on a touchscreen without TalkBack or VoiceOver: tap with three fingers at any time to turn it on or off.</p>
     <button id="start-game" class="big primary">Start</button>
   </section>
 
@@ -158,6 +163,9 @@
     <div id="home-nav" class="stack" aria-label="Home tabs"></div>
     <p id="home-info"></p>
     <div id="home-actions" class="stack"></div>
+    <h3>Clean home</h3>
+    <p id="home-clean-info"></p>
+    <div id="home-clean-actions" class="stack" role="group" aria-label="Clean home"></div>
     <h3>At your door</h3>
     <p id="door-info" aria-live="polite"></p>
     <div id="door-actions" class="stack" role="group" aria-label="At your door"></div>
@@ -728,6 +736,36 @@
     <div id="office-list" class="stack"></div>
   </section>
 
+  <section id="page-bots" hidden>
+    <h2>Worker Bots and Cleaner Bots</h2>
+    <p id="bots-info"></p>
+    <h3>Worker bots</h3>
+    <div id="bots-workers" class="stack" role="group" aria-label="Worker bots"></div>
+    <h3>Cleaner bots</h3>
+    <p id="bots-homes"></p>
+    <div id="bots-cleaners" class="stack" role="group" aria-label="Cleaner bots"></div>
+  </section>
+
+  <section id="page-aigarage" hidden>
+    <h2>AI Helicopters and Vehicle Delivery</h2>
+    <p id="aig-info"></p>
+    <h3>AI helicopters. They fly themselves</h3>
+    <label for="aig-city">Fly to</label>
+    <select id="aig-city"></select>
+    <div id="aig-helis" class="stack" role="group" aria-label="AI helicopters"></div>
+    <h3>Order a vehicle, delivered by Sona AI</h3>
+    <label for="aig-car">Vehicle</label>
+    <select id="aig-car"></select>
+    <label for="aig-deal">Buy or try</label>
+    <select id="aig-deal"></select>
+    <label for="aig-way">How you get it</label>
+    <select id="aig-way"></select>
+    <button id="aig-order" class="big">Order this vehicle</button>
+    <h3>Your vehicles from Sona AI</h3>
+    <p id="aig-mine-info"></p>
+    <div id="aig-mine" class="stack" role="group" aria-label="Your vehicles from Sona AI"></div>
+  </section>
+
   <section id="page-cleaning" hidden>
     <h2>Aqua Sona and Sona Cleaning Services</h2>
     <p id="cleaning-info"></p>
@@ -756,10 +794,11 @@
   <!-- Settings -->
   <section id="page-settings" hidden>
     <h2>Settings</h2>
-    <button id="sr-mode" class="big" role="switch" aria-checked="true">Screen reader mode: On</button>
-    <p>On: game messages go to TalkBack or your screen reader. Off: for sighted players; messages show on screen as captions.</p>
+    <button id="sr-mode" class="big" role="switch" aria-checked="true">Screen reader speech: On</button>
+    <p>On: game messages go to TalkBack or your screen reader. Off: messages show on screen as captions.</p>
     <button id="open-a11y" class="big" hidden>Open Android accessibility settings, to turn TalkBack on or off</button>
-    <h3>Sound and music</h3>
+    <button id="read-screen" class="big">Read this screen aloud</button>
+    <h3>Speech, touchscreen, sound and music</h3>
     <p>Sound effects and music are both on to start. Uncheck either one to turn it off.</p>
     <div class="stack" id="settings-checks"></div>
     <h3>Game clock</h3>
@@ -792,6 +831,17 @@
   <!-- Help -->
   <section id="page-help" hidden>
     <h2>How to play</h2>
+    <p>Developers: Carol and Josh (jhdrummer3). Copyright (C) 2026 Carol and Josh (jhdrummer3).</p>
+    <h3>New in 2.41.0: the game speaks for itself, touch reading, and robot voices</h3>
+    <p>Self-voicing: the game reads every button, list, box, screen and message with its own voice, with no screen reader. Turn it on or off in Settings. On a keyboard, F7 turns it on or off, F3 reads the words on the screen, F4 repeats the last message, and Control stops the voice. Settings also has Screen reader speech, which sends game messages to your screen reader or not, and Speak game messages when self-voicing is off.</p>
+    <p>Touch reading, for blind players without TalkBack or VoiceOver: tap with three fingers to turn it on or off. Slide one finger to hear what is under it, and double tap to press it. Swipe right or left for the next or previous thing, up or down to change a value or scroll, with two fingers for the next or previous screen, and tap with two fingers to stop the voice. When it is off, a tap presses a button right away.</p>
+    <p>Every robot now talks in a voice of its own: the worker bots, the cleaner bots, the AI helicopters, the vehicles that drive to you, and the robot car, drone and helicopter that bring your food. Turn this off with Robots talk with their own voices.</p>
+    <h3>New in 2.41.0: AI helicopters and vehicle delivery</h3>
+    <p>On the new screen AI Helicopters and Vehicle Delivery (Ctrl+Shift+H on a keyboard), buy one of four AI helicopters: Hopper, Skye, Atlas or Nova. They fly themselves to any city, and you can take cargo along for pay. Charge them when the battery is low.</p>
+    <p>Sona AI also delivers 48 vehicles. Buy one, or try it for three days for 2 percent of its price. It drives itself to you, a cargo helicopter brings it, or you pick it up. You can return a bought vehicle within seven days and get all of its price back, or return the one you try, or buy it for the rest of the price. Sona AI can also send your food by helicopter.</p>
+    <h3>New in 2.41.0: worker bots and cleaner bots</h3>
+    <p>On the new screen Worker Bots and Cleaner Bots (Ctrl+Y on a keyboard), six worker bots earn money for you: Dash delivers, Penny runs a shop, Sprout farms, Lifty loads trucks, Byte does office work and Rivet builds. Hire one for a day, or buy it to keep. A shift takes 15 minutes, and bots work while the game is closed too. After 8 shifts the battery is empty and the bot waits: collect the pay and it goes out again.</p>
+    <p>Cleaner bots look after your apartment or houses: Dusty does the floors, Suds the kitchen and bathroom, and Polly cleans every room in all of your homes. Homes now slowly get dusty, and the Home screen says how clean yours is. Choose which home each cleaner bot looks after, or have it clean right now.</p>
     <h3>New in 2.40.0: elevators, and visitors at your door</h3>
     <p>The Starter Apartment, the Ironport Loft and the Granite City Penthouse are in buildings with an elevator. When you go home you ride it up to your floor, and you hear the doors, the ride and the ding. On the Home screen, step outside your front door and ride to the other floors, such as the lobby, the laundry room, the rooftop garden, or the penthouse's fitness center and sky lounge. The Ocean Bay Mansion has a private elevator from the garage to the rooftop terrace.</p>
     <p>While you are home, now and then someone knocks or rings the doorbell: neighbors and people from town who offer food (pizza, tacos, groceries, a latte, free cookies or soup), work (a moving job, babysitting, handing out flyers, or a recruiter with a job, no interview needed) and services (cleaning, repairs, lawn care, a dog walker, a massage, window washing). Under At your door on the Home screen, Answer the door to hear them, then Take the offer or Say no thanks. Visitors go away after three minutes. Turn them off in Settings with Visitors at your door.</p>
@@ -856,7 +906,7 @@
     <p>No more truck deliveries or CDL trucking. On the Drive screen, walk out to your vehicle, get in, start the engine, choose where to drive (work, home, the gym, the mall, the grocery store, the mechanic, church or the park), and tap Drive there to hear the whole drive, or Quick drive to get there in a few seconds. Your car always drives itself. When you arrive, turn off the engine, get out and walk inside. Walk into work before your shift for a 10 percent in-person bonus.</p>
     <p>Mechanic: oil, tires, brakes, battery, air filter, washing and body work, done by the shop or by you, step by step, with a Mechanic Tool Set. Gym: treadmill, exercise bike, rowing machine, weights, punching bag and stretching. Kitchen: cook breakfast, lunch, dinner and snacks one step at a time, and plan today's menu. Home Office: set up a desk and computer, work from home if your job allows it, and apply for jobs online. New IT jobs and an Information Technology degree.</p>
     <p>On a keyboard, each step has a key, shown on its button: J to jack up the car, C to chop, Space to keep going at the gym. On a phone, tap the button for the right step. F2 says the time. Ctrl+O opens the Home Office. Ctrl+F searches for players.</p>
-    <p>Settings: Screen reader mode on or off, captions for sighted players, alerts when a player comes online, and the game clock: real time or your own time. Shops: the YEAH! Store, Kitchen Corner, PC Planet, Auto Parts, Fresh Market Grocery and more products in every shop.</p>
+    <p>Settings: Screen reader speech on or off, captions for sighted players, alerts when a player comes online, and the game clock: real time or your own time. Shops: the YEAH! Store, Kitchen Corner, PC Planet, Auto Parts, Fresh Market Grocery and more products in every shop.</p>
     <h3>Your life</h3>
     <p>You start with $50,000 minimum ($50,467.49 after player starter grant) and your own SkyRunner Prop Plane right away. Every home includes a full-size kitchen with a Coffee Pot and Fridge. Shop and buy groceries at the Mall, train and fight opponents in the Combat Arena &amp; Gym (listen for enemy stance telegraphs to Block or Dodge and unleash Combo Finishers, and recover HP and stamina at your Kitchen), rent or buy the Starter Apartment or buy any of 14 houses on the Home screen, also with a payment plan, and get hired for regular work on the Jobs screen.
        Once you have both, you can open an account on the Bank and Phone screen. The Store sells furniture, phones and more, and the Plane screen lets you start engines and fly immediately between towns.
@@ -945,7 +995,11 @@
 <script src="gas.js"></script>
 <script src="vape.js"></script>
 <script src="cleaning.js"></script>
+<script src="bots_data.js"></script>
+<script src="bots.js"></script>
 <script src="shop_jobs.js"></script>
+<script src="ai_garage_data.js"></script>
+<script src="ai_garage.js"></script>
 <script src="cafe.js"></script>
 <script src="goals_data.js"></script>
 <script src="visits.js"></script>
@@ -955,5 +1009,7 @@
 <script src="greetings_data.js"></script>
 <script src="greetings.js"></script>
 <script src="ios.js"></script>
+<script src="touch.js"></script>
+<script src="self_voice.js"></script>
 </body>
 </html>
